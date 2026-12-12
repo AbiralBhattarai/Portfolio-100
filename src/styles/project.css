@@ -380,3 +380,89 @@
   .run { border-radius: 22px; }
   .run-lines { padding: 1.1rem 1.1rem 0; min-height: 0; }
 }
+
+/* ---------- Retenos ---------- */
+.rt { display: grid; gap: clamp(1.75rem, 4vh, 2.5rem); }
+/* Two sessions: the second ask replaces the first, like the SemanticRag questions. */
+.rt-ask { position: relative; display: grid; }
+.rt-ask p {
+  grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem;
+  font-size: clamp(1.35rem, 3vw, 2.4rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.1;
+}
+.rt-ask .mono { font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--accent-ink); }
+.rt-a1 { opacity: calc(clamp(0, (0.37 - var(--p)) * 25, 1) * (1 - var(--out))); }
+.rt-a2 { opacity: calc(clamp(0, (var(--p) - 0.38) * 25, 1) * (1 - var(--out))); }
+.no-js .rt-ask, .still .rt-ask { gap: 0.5rem; }
+.no-js .rt-ask p, .still .rt-ask p { grid-area: auto; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .rt-ask { gap: 0.5rem; }
+  .rt-ask p { grid-area: auto; opacity: 1; }
+}
+
+/* The book as a strip of pages: ink once read, ultramarine once reused. */
+.rt-book { display: grid; gap: 0.9rem; padding-top: 1.25rem; }
+.rt-pages, .rt-spans { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: clamp(2px, 0.4vw, 6px); }
+.rt-pages li {
+  --re: 0;
+  height: clamp(3rem, 8vw, 5.5rem); border-radius: 4px; position: relative;
+  border: 1.5px solid;
+  background: color-mix(in srgb, var(--accent) calc(var(--re) * 100%), color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--bg)));
+  border-color: color-mix(in srgb, var(--accent) calc(var(--re) * 100%), color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--line)));
+}
+.rt-pages li.rt-old { --re: calc(clamp(0, (var(--p) - 0.4) * 25, 1) * (1 - var(--out))); }
+.rt-pages span {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 0.35rem); text-align: center;
+  font-family: var(--mono); font-size: 0.6875rem; color: var(--ink-2);
+}
+/* Only every fifth page number, so the strip stays legible on a phone. */
+.rt-pages li:not(:nth-child(5n)):not(:first-child) span { display: none; }
+.rt-spans p {
+  display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline;
+  padding-top: 0.6rem; border-top: 2px solid var(--ink);
+  font-size: 0.9375rem; color: var(--ink-2); opacity: calc(0.15 + var(--on) * 0.85);
+}
+.rt-spans b { color: var(--ink); font-weight: 750; }
+.rt-s1 { grid-column: 1 / 18; }
+.rt-s2 { grid-column: 18 / 31; }
+/* Pages 1–17 are "summary saved" in session one and "reused" in session two. */
+.rt-swap { display: grid; }
+.rt-s1a, .rt-s1b { grid-area: 1 / 1; }
+.rt-s1b { color: var(--accent-ink); font-weight: 600; }
+.rt-s1a { opacity: clamp(0, (0.4 - var(--p)) * 25, 1); }
+.rt-s1b { opacity: clamp(0, (var(--p) - 0.4) * 25, 1); }
+
+/* The cards the agent writes, each with its page and a quote. */
+.rt-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.8fr); gap: 1rem; align-items: stretch; }
+.rt-card, .rt-review {
+  display: grid; gap: 0.6rem; align-content: start;
+  padding: 1.25rem 1.35rem; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel);
+  opacity: calc(0.15 + var(--on) * 0.85); transform: translateY(calc((1 - var(--on)) * 10px));
+}
+.rt-src .mono, .rt-review > .mono { font-size: 0.8125rem; color: var(--accent-ink); }
+.rt-front { font-size: 1.125rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; }
+.rt-back { color: var(--ink-2); }
+.rt-cloze { padding: 0 0.35em; border-radius: 4px; background: var(--ink); color: var(--bg); }
+.rt-card blockquote {
+  margin-top: 0.25rem; padding-left: 0.75rem; border-left: 2px solid var(--accent);
+  font-size: 0.875rem; color: var(--ink-2); line-height: 1.45;
+}
+.rt-grades { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rt-grades li {
+  padding: 0.35rem 0.75rem; border-radius: 999px; border: 1.5px solid var(--line);
+  font-size: 0.875rem; font-weight: 600; color: var(--ink-2);
+}
+.rt-grades .rt-good {
+  background: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), transparent);
+  border-color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--line));
+  color: color-mix(in srgb, var(--bg) calc(var(--on) * 100%), var(--ink-2));
+}
+.rt-next { font-weight: 700; letter-spacing: -0.01em; opacity: var(--on); }
+@media (max-width: 860px) {
+  .rt-cards { grid-template-columns: 1fr 1fr; }
+  .rt-review { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .rt-cards { grid-template-columns: 1fr; }
+  .rt-spans { grid-template-columns: 1fr; gap: 0.75rem; }
+  .rt-s1, .rt-s2 { grid-column: auto; }
+}

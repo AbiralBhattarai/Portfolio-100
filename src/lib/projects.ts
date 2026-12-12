@@ -42,6 +42,16 @@ export const projects: Project[] = [
     href: page('marketing-agent'),
   },
   {
+    slug: 'retenos',
+    anchor: 'work',
+    title: 'Retenos',
+    line: 'An MCP server that turns study sessions with your AI into sourced flashcards and spaced reviews.',
+    kind: 'Personal project · Open source · On PyPI',
+    tags: ['MCP', 'FSRS', 'Starlette', 'SQLite', 'yt-dlp', 'Anki export'],
+    repo: 'https://github.com/AbiralBhattarai/retenos',
+    href: page('retenos'),
+  },
+  {
     slug: 'nepanglish-whisper',
     anchor: 'work',
     title: 'Nepanglish Whisper',

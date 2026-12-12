@@ -1,0 +1,67 @@
+---
+import Project from '../../layouts/Project.astro';
+import PSection from '../../components/PSection.astro';
+import RetenosFig from '../../components/graphics/RetenosFig.astro';
+
+const links: [string, string, string][] = [
+  ['Overview', '#top', 'top'],
+  ['How it works', '#how', 'how'],
+  ['Long books', '#progress', 'progress'],
+  ['Review', '#review', 'review'],
+  ['Stack', '#stack', 'stack more'],
+  ['Contact', '#contact', 'contact'],
+];
+---
+<Project
+  slug="retenos"
+  description="Retenos by Abiral Bhattarai: an MCP server that reads your study material, remembers how far you got, saves the flashcards and summaries your AI writes, and schedules reviews with FSRS in a local web app."
+  links={links}
+>
+  <RetenosFig slot="fig" />
+
+  <PSection
+    id="how" name="How it works"
+    title='You study. The <span class="hook">agent</span> writes the cards.'
+    sub="Retenos is an MCP server. You talk to Claude, or any MCP client, and it does the rest."
+    rows={[
+      ['Add the material', 'PDF, EPUB, Word, Markdown, text and images, plus online videos through their captions. Scanned PDF pages go to the agent as images, so it can still read them.'],
+      ['Say how far you got', 'Progress uses the book&rsquo;s own printed page numbers (<code>xiii</code>, <code>17</code>), chapter titles from the table of contents, or video timestamps.'],
+      ['The agent writes', 'Basic and cloze cards, each saved with its page and an exact quote from the source, so every card can be traced back. Summaries are saved per range.'],
+      ['Everything stays local', 'Cards, summaries and progress live in <code>~/.retenos</code> on your machine. No account and no cloud.'],
+    ]}
+  />
+
+  <PSection
+    id="progress" name="Long books" tone="ink"
+    title='A long book builds up, <span class="hook">session</span> by session.'
+    sub="A whole textbook doesn&rsquo;t fit in a context window, and it shouldn&rsquo;t be read twice."
+    rows={[
+      ['Read in chunks', '<code>read_section</code> reads only the range you ask for, in chunks that fit a budget, and hands back a cursor to carry on from.'],
+      ['Earlier summaries are reused', 'Retenos knows which pages already have a summary and which are missing. &ldquo;Up to page 30&rdquo; after &ldquo;up to page 17&rdquo; only reads pages 18 to 30.'],
+      ['Main content first', 'By default reads skip the front and back matter: cover, contents, preface, index and bibliography. It finds them from the table of contents, section titles and roman-numeral page labels.'],
+    ]}
+  />
+
+  <PSection
+    id="review" name="Review"
+    title='So you <span class="hook">keep</span> it.'
+    sub="Chat creates the cards. A local web app is where you review them."
+    rows={[
+      ['Spaced repetition', 'Reviews are scheduled with <b>FSRS</b>. Grade a card Again, Hard, Good or Easy, and each card shows a difficulty label: new, easy, medium or hard.'],
+      ['In the web UI or in chat', 'A local web app for reviewing, studying a deck, rereading summaries and editing cards, fully usable from the keyboard. Or say &ldquo;quiz me&rdquo; to your agent. Both share the same schedule.'],
+      ['Share a deck', 'Export a deck as one offline HTML file to send to a friend, or as an Anki <code>.apkg</code>, CSV or JSON.'],
+    ]}
+  />
+
+  <PSection
+    id="stack" name="Stack"
+    title='What it&rsquo;s <span class="hook">built</span> with.'
+    rows={[
+      ['Server', 'Python with the MCP SDK: tools for the library, reading, progress, cards, summaries, quizzes, exports and conversion, plus <code>make_flashcards</code>, <code>summarize</code> and <code>quiz_me</code> prompts.'],
+      ['Reading', 'pypdf and pypdfium2 for PDFs, python-docx for Word, EPUB and Markdown readers, and yt-dlp for video captions. Only the captions are downloaded, never the video.'],
+      ['Web UI', 'Plain HTML, CSS and JavaScript served by Starlette, with no build step and no network calls. Every font and script ships in the package, and writes need a per-launch token.'],
+      ['Storage and export', 'SQLite under <code>~/.retenos</code>, py-fsrs for scheduling and genanki for Anki decks. It also converts documents between PDF, Word, Markdown, text and images.'],
+      ['Install', 'Published on <a href="https://pypi.org/project/retenos/" target="_blank" rel="noopener">PyPI</a>. <code>claude mcp add retenos -- uvx retenos</code> adds it to Claude Code. GPL-3.0.'],
+    ]}
+  />
+</Project>

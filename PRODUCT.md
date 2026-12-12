@@ -66,6 +66,10 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
   - It plans the campaign, researches competitors and trends on the web, and generates the campaign as structured data.
   - It pauses for human review of the plan and the competitor sites.
   - Repo: https://github.com/AbiralBhattarai/marketing_agent.
+  - Retenos: an MCP server that turns AI study sessions into flashcards and summaries, reviewed in a local spaced-repetition web app (FSRS).
+  - It reads PDF, EPUB, Word, Markdown, text, images and video captions; tracks progress by printed page labels, chapters or timestamps; reads long books in chunks and reuses earlier summaries; skips front and back matter by default.
+  - Cards are basic or cloze, each with its page and an exact quote. Review in a local no-build web UI or in chat; export to offline HTML, Anki, CSV or JSON. All data stays in `~/.retenos`.
+  - Repo: https://github.com/AbiralBhattarai/retenos (GPL-3.0, on PyPI as `retenos`). Local source: `../retenos`.
   - Nepanglish Whisper (hackathon project, not public): Whisper fine-tuned with QLoRA on a Nepali-English code-switched dataset, including banking terms; scripts curated with AI, test audio recorded by Abiral.
   - SemanticRag: a banking chatbot for Nepali banking documents, with a FastAPI backend, Streamlit frontend, ChromaDB vector search, and Redis semantic caching.
   - Repo: https://github.com/AbiralBhattarai/SemanticRag.
@@ -95,7 +99,7 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
 - The contact line invites conversation ("Always up for talking AI, agents, open source and product."); no "hiring" or "open to work" language anywhere.
 - All outbound links and the CV open in a new tab.
 - The site is a personal portfolio. The home page keeps its original shape (Abiral, Nov 2026): the "AI × Product." headline and speech waveform, the Sectra chapter with its overview and live demo, AI × product research, the agent graph, the work rows, published research, tech specs and the timeline, then company work in small type, then contact.
-- Every personal project also has a page of its own: Sectra at `/sectra`, and `/work/<slug>/` for the marketing agent, Nepanglish Whisper, SemanticRag, face matching, the malicious URL detector and the binding-affinity research. Each has an explanation and an authored graphic of that project's own mechanism, and ends with previous/next links so the projects form a loop.
+- Every personal project also has a page of its own: Sectra at `/sectra`, and `/work/<slug>/` for the marketing agent, Retenos, Nepanglish Whisper, SemanticRag, face matching, the malicious URL detector and the binding-affinity research. Each has an explanation and an authored graphic of that project's own mechanism, and ends with previous/next links so the projects form a loop.
 - The landing page gives every project a one-line overview and a way in: the work rows link to their pages, the Sectra chapter's door opens `/sectra`, and the agent and research sections link to theirs. The work rows no longer link straight out to GitHub; each page does that instead.
 - Projects with a section of their own on the home page (Sectra, the agent, the research) are not repeated in the work rows.
 - Each project page carries a fixed back button in the bottom-left corner, on screen for the whole page, returning to the section of the home page where that project is named rather than to the top.
