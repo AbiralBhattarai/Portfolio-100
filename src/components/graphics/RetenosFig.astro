@@ -1,19 +1,20 @@
 ---
 // Retenos across two study sessions. Session one reads pages 1–17 and saves a
 // summary. Session two asks for "up to page 30": pages 1–17 come back from the
-// saved summary, so only 18–30 are read. Then the agent's cards land, each with
-// its page and a quote, and the first one is graded for its next review.
+// saved summary, so only 18–30 are read. The cards sit outside the loop: they
+// pop in once when the page opens and stay (rt-pop in project.css).
 const pages = 30;
 const first = 17;
-// Session one reads 1–17 over 0.08–0.28, session two reads 18–30 over 0.42–0.60.
-const at = (i: number) => {
-  const [a, span, n, k] = i < first ? [0.08, 0.2, first, i] : [0.42, 0.18, pages - first, i - first];
-  const t = a + (k / n) * span;
-  return `${t.toFixed(3)},${(t + 0.03).toFixed(3)}`;
+// Session one reads 1–17 over 0.04–0.38, session two reads 18–30 over 0.50–0.82.
+// The second ask takes over at 0.46 (see .rt-a1/.rt-a2 in project.css).
+const start = (i: number) => {
+  const [a, span, n, k] = i < first ? [0.04, 0.34, first, i] : [0.5, 0.32, pages - first, i - first];
+  return a + (k / n) * span;
 };
+const at = (i: number) => `${start(i).toFixed(3)},${(start(i) + 0.03).toFixed(3)}`;
 ---
-<div class="rt" data-timeline data-period="5500" data-rest="0.88" data-out="0.93" role="img"
-  aria-label="Diagram: in the first session the learner says they studied up to page 17, so Retenos reads pages 1 to 17 and the agent saves a summary of them. In the second session they ask for everything up to page 30. The summary of pages 1 to 17 is reused, so only pages 18 to 30 are read. The agent then saves flashcards, each carrying its page number and an exact quote from the book, and the learner grades a card Good, which schedules its next review.">
+<div class="rt" data-timeline data-period="8000" data-rest="0.9" data-out="0.94" role="img"
+  aria-label="Diagram: in the first session the learner says they studied up to page 17, so Retenos reads pages 1 to 17 and the agent saves a summary of them. In the second session they ask for everything up to page 30. The summary of pages 1 to 17 is reused, so only pages 18 to 30 are read. Alongside, the agent's flashcards are shown, each carrying its page number and an exact quote from the book, and the learner grades a card Good, which schedules its next review.">
   <div class="rt-ask" aria-hidden="true">
     <p class="rt-a1"><span class="mono">session 1</span>I studied up to page 17. Summarize it.</p>
     <p class="rt-a2"><span class="mono">session 2</span>Now summarize up to page 30.</p>
@@ -26,29 +27,29 @@ const at = (i: number) => {
       ))}
     </ol>
     <div class="rt-spans">
-      <p class="rt-s1" data-at="0.28,0.32"><b>pp. 1–17</b> <span class="rt-swap"><span class="rt-s1a">summary saved</span><span class="rt-s1b">reused, not read again</span></span></p>
-      <p class="rt-s2" data-at="0.6,0.64"><b>pp. 18–30</b> only these are read</p>
+      <p class="rt-s1" data-at="0.38,0.42"><b>pp. 1–17</b> <span class="rt-swap"><span class="rt-s1a">summary saved</span><span class="rt-s1b">reused, not read again</span></span></p>
+      <p class="rt-s2" data-at="0.82,0.85"><b>pp. 18–30</b> only these are read</p>
     </div>
   </div>
 
   <div class="rt-cards" aria-hidden="true">
-    <article class="rt-card" data-at="0.66,0.71">
-      <p class="rt-src"><span class="mono">basic · p. 24</span></p>
+    <article class="rt-card">
+      <p class="rt-src"><span class="mono">basic · p. 9</span></p>
       <p class="rt-front">What does most of a cell&rsquo;s ATP come from?</p>
       <p class="rt-back">The mitochondria.</p>
       <blockquote>&ldquo;&hellip;the mitochondria, which produce most of the cell&rsquo;s supply of ATP&hellip;&rdquo;</blockquote>
     </article>
-    <article class="rt-card" data-at="0.7,0.75">
+    <article class="rt-card">
       <p class="rt-src"><span class="mono">cloze · p. 27</span></p>
       <p class="rt-front">Ribosomes read mRNA to build <span class="rt-cloze">proteins</span>.</p>
       <blockquote>&ldquo;Ribosomes translate the mRNA sequence into a chain of amino acids&hellip;&rdquo;</blockquote>
     </article>
-    <div class="rt-review" data-at="0.76,0.8">
+    <div class="rt-review">
       <p class="mono">review · FSRS</p>
       <ul class="rt-grades">
-        <li>Again</li><li>Hard</li><li class="rt-good" data-at="0.8,0.83">Good</li><li>Easy</li>
+        <li>Again</li><li>Hard</li><li class="rt-good">Good</li><li>Easy</li>
       </ul>
-      <p class="rt-next" data-at="0.83,0.86">Next review in 4 days</p>
+      <p class="rt-next">Next review in 4 days</p>
     </div>
   </div>
   <p class="fig-note" aria-hidden="true">Illustration with a sample biology book and sample cards.</p>

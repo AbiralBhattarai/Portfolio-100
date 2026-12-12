@@ -404,8 +404,8 @@
   font-size: clamp(1.35rem, 3vw, 2.4rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.1;
 }
 .rt-ask .mono { font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--accent-ink); }
-.rt-a1 { opacity: calc(clamp(0, (0.37 - var(--p)) * 25, 1) * (1 - var(--out))); }
-.rt-a2 { opacity: calc(clamp(0, (var(--p) - 0.38) * 25, 1) * (1 - var(--out))); }
+.rt-a1 { opacity: calc(clamp(0, (0.45 - var(--p)) * 25, 1) * (1 - var(--out))); }
+.rt-a2 { opacity: calc(clamp(0, (var(--p) - 0.46) * 25, 1) * (1 - var(--out))); }
 .no-js .rt-ask, .still .rt-ask { gap: 0.5rem; }
 .no-js .rt-ask p, .still .rt-ask p { grid-area: auto; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
@@ -423,7 +423,7 @@
   background: color-mix(in srgb, var(--accent) calc(var(--re) * 100%), color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--bg)));
   border-color: color-mix(in srgb, var(--accent) calc(var(--re) * 100%), color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--line)));
 }
-.rt-pages li.rt-old { --re: calc(clamp(0, (var(--p) - 0.4) * 25, 1) * (1 - var(--out))); }
+.rt-pages li.rt-old { --re: calc(clamp(0, (var(--p) - 0.46) * 25, 1) * (1 - var(--out))); }
 .rt-pages span {
   position: absolute; left: 0; right: 0; bottom: calc(100% + 0.35rem); text-align: center;
   font-family: var(--mono); font-size: 0.6875rem; color: var(--ink-2);
@@ -442,15 +442,23 @@
 .rt-swap { display: grid; }
 .rt-s1a, .rt-s1b { grid-area: 1 / 1; }
 .rt-s1b { color: var(--accent-ink); font-weight: 600; }
-.rt-s1a { opacity: clamp(0, (0.4 - var(--p)) * 25, 1); }
-.rt-s1b { opacity: clamp(0, (var(--p) - 0.4) * 25, 1); }
+.rt-s1a { opacity: clamp(0, (0.46 - var(--p)) * 25, 1); }
+.rt-s1b { opacity: clamp(0, (var(--p) - 0.46) * 25, 1); }
 
 /* The cards the agent writes, each with its page and a quote. */
 .rt-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.8fr); gap: 1rem; align-items: stretch; }
 .rt-card, .rt-review {
   display: grid; gap: 0.6rem; align-content: start;
   padding: 1.25rem 1.35rem; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel);
-  opacity: calc(0.15 + var(--on) * 0.85); transform: translateY(calc((1 - var(--on)) * 10px));
+}
+/* The cards are not on the loop: they pop in once, one after another, as the page opens. */
+.rt-cards { --on: 1; }
+@keyframes rt-pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.still) .rt-cards > * { animation: rt-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  .js:not(.still) .rt-cards > :nth-child(1) { animation-delay: 0.15s; }
+  .js:not(.still) .rt-cards > :nth-child(2) { animation-delay: 0.27s; }
+  .js:not(.still) .rt-cards > :nth-child(3) { animation-delay: 0.39s; }
 }
 .rt-src .mono, .rt-review > .mono { font-size: 0.8125rem; color: var(--accent-ink); }
 .rt-front { font-size: 1.125rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; }
