@@ -41,7 +41,9 @@ const n = num(slug);
           <div class="p-links">
             {p.repo && <a class="pill pill-ink" href={p.repo} target="_blank" rel="noopener">View the code <Fragment set:html={arrow} /></a>}
             {p.paper && <a class="pill pill-line" href={p.paper} target="_blank" rel="noopener">Read the paper <Fragment set:html={arrow} /></a>}
+            {p.pypi && <a class="pill pill-line" href={p.pypi} target="_blank" rel="noopener">View on PyPI <Fragment set:html={arrow} /></a>}
           </div>
+          {p.install && <p class="p-install">Install: <code>{p.install}</code></p>}
           {note && <p class="p-note">{note}</p>}
         </div>
       </div>

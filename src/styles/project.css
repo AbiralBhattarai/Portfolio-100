@@ -62,6 +62,12 @@
 .p-meta { display: grid; gap: 1.1rem; justify-items: start; padding-top: 0.4rem; }
 .p-kind { font-weight: 700; letter-spacing: -0.015em; font-size: 1.0625rem; }
 .p-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.p-install { color: var(--ink-2); font-size: 0.9375rem; }
+.p-install code {
+  margin-left: 0.25rem; padding: 0.25rem 0.55rem; border-radius: 6px;
+  font-family: var(--mono); font-size: 0.875rem; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line);
+}
 .p-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 46ch; }
 .p-fig { margin-top: clamp(3.5rem, 9vh, 6rem); }
 @media (max-width: 860px) { .p-hero-row { grid-template-columns: 1fr; } }

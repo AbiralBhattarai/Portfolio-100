@@ -13,6 +13,10 @@ export interface Project {
   tags: string[];
   repo?: string;
   paper?: string;
+  /** Package page, e.g. on PyPI. */
+  pypi?: string;
+  /** The command that installs it, shown as inline code on its page. */
+  install?: string;
   href: string;
   /** The id of the home-page section this project appears in. */
   anchor: string;
@@ -49,6 +53,8 @@ export const projects: Project[] = [
     kind: 'Personal project · Open source · On PyPI',
     tags: ['MCP', 'FSRS', 'Starlette', 'SQLite', 'yt-dlp', 'Anki export'],
     repo: 'https://github.com/AbiralBhattarai/retenos',
+    pypi: 'https://pypi.org/project/retenos/',
+    install: 'pip install retenos',
     href: page('retenos'),
   },
   {
