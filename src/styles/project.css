@@ -62,12 +62,20 @@
 .p-meta { display: grid; gap: 1.1rem; justify-items: start; padding-top: 0.4rem; }
 .p-kind { font-weight: 700; letter-spacing: -0.015em; font-size: 1.0625rem; }
 .p-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.p-install { color: var(--ink-2); font-size: 0.9375rem; }
-.p-install code {
-  margin-left: 0.25rem; padding: 0.25rem 0.55rem; border-radius: 6px;
-  font-family: var(--mono); font-size: 0.875rem; color: var(--ink);
-  background: var(--panel); border: 1px solid var(--line);
+.p-install { display: grid; gap: 0.5rem; width: 100%; max-width: 34rem; }
+.p-install div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.p-install dt { font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.p-install code { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .p-install div { grid-template-columns: 1fr; gap: 0.3rem; } }
+/* Install commands are set as a highlighted terminal line: ink ground, light text. */
+.p-install code, .p-rows code.cmd {
+  display: inline-flex; align-items: baseline; gap: 0.6em;
+  padding: 0.5rem 0.9rem; border-radius: 8px;
+  font-family: var(--mono); font-size: 0.9375rem; font-weight: 400;
+  background: var(--ink); color: var(--bg);
 }
+.p-rows code.cmd { padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.85em; display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.p-prompt { color: var(--accent-on-black, #5b83ff); user-select: none; }
 .p-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 46ch; }
 .p-fig { margin-top: clamp(3.5rem, 9vh, 6rem); }
 @media (max-width: 860px) { .p-hero-row { grid-template-columns: 1fr; } }

@@ -15,8 +15,8 @@ export interface Project {
   paper?: string;
   /** Package page, e.g. on PyPI. */
   pypi?: string;
-  /** The command that installs it, shown as inline code on its page. */
-  install?: string;
+  /** Ways to install it, as [where, command], shown as terminal lines on its page. */
+  install?: [string, string][];
   href: string;
   /** The id of the home-page section this project appears in. */
   anchor: string;
@@ -54,7 +54,13 @@ export const projects: Project[] = [
     tags: ['MCP', 'FSRS', 'Starlette', 'SQLite', 'yt-dlp', 'Anki export'],
     repo: 'https://github.com/AbiralBhattarai/retenos',
     pypi: 'https://pypi.org/project/retenos/',
-    install: 'pip install retenos',
+    install: [
+      ['pip', 'pip install retenos'],
+      ['uvx', 'uvx retenos'],
+      ['Claude Code', 'claude mcp add retenos -- uvx retenos'],
+      ['Codex', 'codex mcp add retenos -- uvx retenos'],
+      ['Antigravity', 'agy mcp add retenos uvx retenos'],
+    ],
     href: page('retenos'),
   },
   {
