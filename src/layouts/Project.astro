@@ -45,8 +45,8 @@ const n = num(slug);
           </div>
           {p.install && (
             <dl class="p-install" aria-label="Install">
-              {p.install.map(([where, cmd]) => (
-                <div><dt>{where}</dt><dd><code><span class="p-prompt" aria-hidden="true">$</span>{cmd}</code></dd></div>
+              {p.install.map(([where, cmd, prompt = '$']) => (
+                <div><dt>{where}</dt><dd><code><span class="p-prompt" aria-hidden="true">{prompt}</span>{cmd}</code></dd></div>
               ))}
             </dl>
           )}

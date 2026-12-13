@@ -15,8 +15,9 @@ export interface Project {
   paper?: string;
   /** Package page, e.g. on PyPI. */
   pypi?: string;
-  /** Ways to install it, as [where, command], shown as terminal lines on its page. */
-  install?: [string, string][];
+  /** Ways to install it, as [where, command, prompt?], shown as terminal lines on
+   *  its page. The prompt defaults to $; use › for a command typed inside an app. */
+  install?: [string, string, string?][];
   href: string;
   /** The id of the home-page section this project appears in. */
   anchor: string;
@@ -62,6 +63,24 @@ export const projects: Project[] = [
       ['Antigravity', 'agy mcp add retenos uvx retenos'],
     ],
     href: page('retenos'),
+  },
+  {
+    slug: 'usus',
+    anchor: 'work',
+    title: 'Usus',
+    line: 'Workflow memory for Claude Code: do a multi-step task once, and next time Claude follows the playbook.',
+    kind: 'Personal project · Open source · On PyPI',
+    tags: ['Claude Code plugin', 'MCP', 'Hooks', 'Pydantic', 'YAML'],
+    repo: 'https://github.com/AbiralBhattarai/usus',
+    pypi: 'https://pypi.org/project/usus/',
+    install: [
+      ['uv', 'uv tool install usus'],
+      ['pipx', 'pipx install usus'],
+      ['Claude Code', '/plugin marketplace add AbiralBhattarai/usus', '›'],
+      ['then', '/plugin install usus@usus', '›'],
+      ['Manual', 'claude mcp add usus -- usus serve'],
+    ],
+    href: page('usus'),
   },
   {
     slug: 'nepanglish-whisper',

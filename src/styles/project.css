@@ -488,3 +488,17 @@
   .rt-spans { grid-template-columns: 1fr; gap: 0.75rem; }
   .rt-s1, .rt-s2 { grid-column: auto; }
 }
+
+/* ---------- usus: two sessions, side by side ---------- */
+/* Session one works the task out; session two follows the saved playbook.
+   Both reuse the marketing agent's terminal (.run). */
+.us { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+.us .fig-note { grid-column: 1 / -1; }
+.us-run .run-lines { min-height: 19rem; }
+.us-run:last-of-type .run-top span { color: #fff; }
+/* The save offer is usus itself speaking, so its pill is the site's signal. */
+.us-save .rl-you { background: #fff; color: #0b0b0d; }
+@media (max-width: 860px) {
+  .us { grid-template-columns: 1fr; }
+  .us-run .run-lines { min-height: 0; }
+}

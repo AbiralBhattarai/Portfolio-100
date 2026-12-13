@@ -1,0 +1,59 @@
+---
+// Usus across two sessions, as two terminals side by side. Session one works the
+// task out: questions, tool calls, then the offer to save it. Session two loads
+// the saved playbook, already knows the answers, and asks only before Publish.
+// Reuses the marketing agent's terminal styles (.run in project.css).
+type Line = { k: 'cmd' | 'ask' | 'out' | 'tool' | 'done' | 'save'; t: string; a?: string };
+const one: Line[] = [
+  { k: 'cmd', t: 'Post this video to YouTube with captions' },
+  { k: 'ask', t: 'Which channel?', a: 'My Dev Channel' },
+  { k: 'ask', t: 'Privacy?', a: 'unlisted' },
+  { k: 'tool', t: 'ffmpeg → add_captions', a: 'talk.mp4' },
+  { k: 'tool', t: 'playwright → navigate', a: 'studio.youtube.com' },
+  { k: 'out', t: 'Found the upload flow under Create › Upload videos' },
+  { k: 'done', t: 'Published', a: 'unlisted' },
+  { k: 'save', t: 'Save this as a workflow?', a: 'yes' },
+];
+const two: Line[] = [
+  { k: 'cmd', t: 'Post this one to yt too' },
+  { k: 'out', t: 'Loaded youtube_post_with_captions · My Dev Channel, unlisted' },
+  { k: 'tool', t: 'ffmpeg → add_captions', a: 'demo.mp4' },
+  { k: 'tool', t: 'playwright → navigate', a: 'studio.youtube.com' },
+  { k: 'ask', t: 'Click Publish? [y/n]', a: 'y' },
+  { k: 'done', t: 'Published', a: 'unlisted' },
+];
+// Session one runs over 0.03–0.45, session two over 0.52–0.84.
+const at = (start: number, step: number) => (i: number) => {
+  const s = start + i * step;
+  return `${s.toFixed(3)},${(s + 0.03).toFixed(3)}`;
+};
+const sessions = [
+  { name: 'session 1', note: 'works it out', lines: one, at: at(0.03, 0.055) },
+  { name: 'session 2', note: 'follows the playbook', lines: two, at: at(0.52, 0.064) },
+];
+const mark = { cmd: '›', out: '●', tool: '↻', done: '✓' } as const;
+---
+<div class="us" data-timeline data-period="10000" data-rest="0.9" data-out="0.94" role="img"
+  aria-label="Diagram of two Claude Code sessions. In the first, you ask Claude to post a video to YouTube with captions; it asks which channel and what privacy, adds captions with ffmpeg, finds the upload flow in YouTube Studio with Playwright and publishes, then Usus offers to save the task as a workflow and you say yes. In the second session you say post this one too; Claude loads the saved playbook, already knows the channel and privacy, runs the same steps and asks you only before clicking Publish.">
+  {sessions.map((s) => (
+    <div class="run us-run" aria-hidden="true">
+      <div class="run-top"><i></i><i></i><i></i><span>{s.name} · {s.note}</span></div>
+      <ol class="run-lines">
+        {s.lines.map((l, i) => (
+          <li class={`rl-${l.k === 'save' ? 'ask us-save' : l.k}`} data-at={s.at(i)}>
+            {l.k === 'ask' || l.k === 'save'
+              ? <span class="rl-you">{l.k === 'save' ? 'Usus' : 'You'}</span>
+              : <span class="rl-mark">{mark[l.k]}</span>}
+            <span class="rl-text">
+              {(l.k === 'ask' || l.k === 'save') && <><span class="rl-q">{l.t} ›</span> <b>{l.a}</b></>}
+              {(l.k === 'cmd' || l.k === 'out') && l.t}
+              {l.k === 'tool' && <>{l.t}<span class="rl-arg">("{l.a}")</span></>}
+              {l.k === 'done' && <>{l.t}<span class="rl-arg"> · {l.a}</span></>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+  <p class="fig-note" aria-hidden="true">Illustration with a sample task, from the Usus README.</p>
+</div>

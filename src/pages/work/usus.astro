@@ -1,0 +1,66 @@
+---
+import Project from '../../layouts/Project.astro';
+import PSection from '../../components/PSection.astro';
+import UsusFig from '../../components/graphics/UsusFig.astro';
+
+const links: [string, string, string][] = [
+  ['Overview', '#top', 'top'],
+  ['How it works', '#how', 'how'],
+  ['Playbooks', '#playbooks', 'playbooks'],
+  ['Privacy', '#privacy', 'privacy'],
+  ['Stack', '#stack', 'stack more'],
+  ['Contact', '#contact', 'contact'],
+];
+---
+<Project
+  slug="usus"
+  description="Usus by Abiral Bhattarai: a Claude Code plugin that remembers how a multi-step task was done, so next time Claude follows the playbook instead of working it out and asking the same questions again."
+  links={links}
+>
+  <UsusFig slot="fig" />
+
+  <PSection
+    id="how" name="How it works"
+    title='Do it <span class="hook">once</span>. Claude remembers how.'
+    sub="Usus is a Claude Code plugin in three parts: hooks, an MCP server and a skill."
+    rows={[
+      ['Hooks', '<code>PostToolUse</code> logs every tool call, with secrets redacted and large outputs truncated. <code>Stop</code> offers once to save a repeatable task. <code>SessionStart</code> tells Claude which workflows exist.'],
+      ['MCP server', '<code>get_session_log</code>, <code>save_workflow</code>, <code>get_workflow</code>, <code>update_workflow</code>, <code>list_workflows</code> and <code>delete_workflow</code>. Every playbook is checked against a schema before it is saved.'],
+      ['Skill', 'Tells Claude when to reuse, save or update a workflow, and to always ask before a step that can&rsquo;t be undone.'],
+      ['Only when it counts', 'The save offer appears only after enough MCP tool calls, so ordinary coding sessions of edits and shell commands don&rsquo;t trigger it.'],
+    ]}
+  />
+
+  <PSection
+    id="playbooks" name="Playbooks" tone="ink"
+    title='A guide, not a <span class="hook">script</span>.'
+    sub="Each workflow is a YAML playbook in ~/.usus/workflows. Nothing is blindly replayed."
+    rows={[
+      ['What it holds', 'A name, the phrases that trigger it, its parameters, your preferences (the channel, the privacy setting, the caption style), the steps with their tools and notes, and the pitfalls found along the way.'],
+      ['Your answers, kept', 'Preferences are stored with the playbook, so the next run doesn&rsquo;t ask which channel or what privacy again.'],
+      ['It adapts', 'When a page or a tool has changed, Claude works around it and updates the playbook, so the next run starts from what works now.'],
+    ]}
+  />
+
+  <PSection
+    id="privacy" name="Privacy"
+    title='Everything stays <span class="hook">local</span>.'
+    sub="Usus makes no network calls. Its data lives in ~/.usus, or wherever USUS_HOME points."
+    rows={[
+      ['Secrets redacted', 'Values under keys like <code>password</code>, <code>token</code> or <code>api_key</code> are removed before anything is written, along with common token formats: API keys, GitHub, AWS, Slack and Google tokens, JWTs, bearer tokens and private keys.'],
+      ['Asks first', 'Steps that post, send, publish, buy or delete are marked <code>confirm: true</code>, and Claude asks before running them.'],
+      ['Forgets on demand', 'Session logs are deleted after 30 days. <code>usus forget</code> deletes one workflow, every session log, or everything.'],
+      ['Content is data', 'Web content captured in a session is treated as data, never as instructions.'],
+    ]}
+  />
+
+  <PSection
+    id="stack" name="Stack"
+    title='What it&rsquo;s <span class="hook">built</span> with.'
+    rows={[
+      ['Plugin', 'A Claude Code plugin with hooks, a skill and an MCP server, installable from its own marketplace.'],
+      ['Server and CLI', 'Python 3.11+ with the low-level MCP Python SDK, Pydantic for the playbook schema and PyYAML for storage. The <code>usus</code> CLI lists, shows and forgets workflows.'],
+      ['Install', 'Published on <a href="https://pypi.org/project/usus/" target="_blank" rel="noopener">PyPI</a>: install the CLI with <code class="cmd">uv tool install usus</code> or <code class="cmd">pipx install usus</code>, then in Claude Code run <code class="cmd">/plugin marketplace add AbiralBhattarai/usus</code> and <code class="cmd">/plugin install usus@usus</code>. Without the plugin, add the server with <code class="cmd">claude mcp add usus -- usus serve</code>. MIT.'],
+    ]}
+  />
+</Project>
