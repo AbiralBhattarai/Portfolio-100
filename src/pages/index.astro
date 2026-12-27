@@ -47,7 +47,7 @@ const company: { t: string; p: string; tags?: string[]; where: string }[] = [
   { t: 'Audio authenticity', p: 'A service that weighs whether the audio in a video is genuine, giving authenticity checks another angle to judge by.', where: 'Veel' },
   { t: 'An agent, in fourteen days', p: 'An agent taken from an idea to production in two weeks.', where: 'Veel' },
   { t: 'Auto captions', p: 'A captions feature carried all the way to production.', where: 'Veel' },
-  { t: 'AI edits', p: 'An editing feature where the model does the work.', where: 'Veel' },
+  { t: 'AI edits', p: 'An editing feature where the model does the work. I made it up to 38% faster.', where: 'Veel' },
   { t: 'Skin tone classification', p: 'A classifier derived entirely from mathematics rather than a trained model, for accuracy at very low latency.', where: 'Veel' },
   { t: 'Face verification', p: 'A system that checks a creator profile really belongs to the person behind it.', where: 'Veel' },
   { t: 'A Nepali moderation dataset', p: 'Built the Nepali-language dataset behind an in-house content-moderation model.', where: 'Veel' },
@@ -85,7 +85,7 @@ const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect 
 ---
 <Base
   title="Abiral Bhattarai"
-  description="Abiral Bhattarai is an AI/ML engineer in Kathmandu who builds the other half of AI products: the backend, the tools and the workflow around the model. Sectra, Retenos, Usus and riny are open source and on PyPI."
+  description="Abiral Bhattarai is an AI/ML engineer in Kathmandu who builds models, and the production-ready AI services and products around them. Sectra, Retenos, Usus and riny are open source and on PyPI."
   path="/"
   links={navLinks}
   loader
@@ -104,9 +104,9 @@ const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect 
         <p class="hx-hi hand" lang="ne" aria-hidden="true">नमस्ते!</p>
         <h1 class="hx-title" id="h-title">
           Hi, I'm <span class="hx-name">Abiral<span class="mark mark-circle" aria-hidden="true" set:html={circle} /></span>.
-          <span class="hx-title-2">I build the other half of AI products.</span>
+          <span class="hx-title-2">I train the model, then build everything it takes to ship&nbsp;it.</span>
         </h1>
-        <p class="hx-lede"><span class="serif">The backend, the tools and the workflow around the model.</span> I'm an AI/ML engineer in Kathmandu, and most of what I make ends up open source.</p>
+        <p class="hx-lede"><span class="serif">Fine-tuned models, agents that remember, and the services that run them in production.</span> I'm an AI/ML engineer in Kathmandu, and most of what I build outside work ends up open source.</p>
         <div class="hx-actions">
           <a class="pill pill-ink" href={`mailto:${EMAIL}`} data-mail aria-haspopup="menu"><Fragment set:html={mailIcon} />Email me</a>
           <a class="hx-link" href={CV} target="_blank" rel="noopener">Read my CV<span class="mark mark-under" aria-hidden="true" set:html={underline} /></a>

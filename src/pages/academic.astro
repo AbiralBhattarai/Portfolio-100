@@ -1,0 +1,243 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import '../styles/project.css';
+import '../styles/home.css';
+import '../styles/academic.css';
+import { PAPER, CV, EMAIL, GITHUB, LINKEDIN, to, arrow, mailIcon, dlIcon } from '../lib/site';
+import { project } from '../lib/projects';
+import PeptideFig from '../components/graphics/PeptideFig.astro';
+
+// The academic side, laid out like a researcher's homepage: statement, what I'm on now,
+// directions, results, the publication (citation, abstract, BibTeX), research tools,
+// education and methods, with an "at a glance" card and a contents list beside it.
+// Paper metadata is from Crossref (doi:10.3126/jacem.v11i1.84250).
+const paperP = project('binding-affinity');
+const paper = {
+  title: 'Comparative Analysis of LSTM, Transformer, and TCN in Predicting Peptide-MHC Class II Binding Affinity',
+  authors: ['Dhiraj Pyakurel', 'Aayush Dangol', 'Abiral Bhattarai', 'Dipesh Thapa'],
+  venue: 'Journal of Advanced College of Engineering and Management',
+  meta: 'vol. 11, pp. 1–13, 2025',
+  abstract: 'Accurate prediction of Major Histocompatibility Complex (MHC) class II-peptide binding affinity remains a critical challenge in immunotherapy and vaccine development due to the complexity of molecular interactions and allele-specific binding preferences. While existing computational approaches have shown promise, identifying the optimal deep learning architecture for this task remains an open question. This study addresses this gap by systematically comparing three state-of-the-art deep learning architectures: Long Short-Term Memory Networks (LSTM), Transformers, and Temporal Convolutional Networks (TCN) using the IEDB2016 dataset containing 134,281 MHC class II-peptide binding records. Our comprehensive evaluation employed five-fold cross-validation and ensemble modeling to assess both regression and classification performance. Results demonstrate that TCN consistently outperforms competing architectures, achieving superior regression metrics with R² of 0.6208 (vs. LSTM: 0.5923, Transformer: 0.5706) and classification performance with AUROC of 0.8766 (vs. LSTM: 0.8736, Transformer: 0.8707). Cross-validation confirmed TCN’s robustness (average R²: 0.6229), while ensemble methods further validated its superiority (R²: 0.6805). These findings establish TCN as the most effective architecture for peptide-MHC binding prediction, offering significant implications for computational immunology and therapeutic design.',
+};
+const bibtex = `@article{pyakurel2025comparative,
+  title   = {Comparative Analysis of LSTM, Transformer, and TCN in
+             Predicting Peptide-MHC Class II Binding Affinity},
+  author  = {Pyakurel, Dhiraj and Dangol, Aayush and Bhattarai, Abiral
+             and Thapa, Dipesh},
+  journal = {Journal of Advanced College of Engineering and Management},
+  volume  = {11},
+  pages   = {1--13},
+  year    = {2025},
+  doi     = {10.3126/jacem.v11i1.84250}
+}`;
+const results: [string, string, string, string][] = [
+  ['TCN, regression', 'R²', '0.6208', 'vs. LSTM 0.5923, Transformer 0.5706'],
+  ['TCN, classification', 'AUROC', '0.8766', 'vs. LSTM 0.8736, Transformer 0.8707'],
+  ['TCN, five-fold cross-validation', 'Average R²', '0.6229', 'IEDB2016, 134,281 records'],
+  ['TCN ensemble', 'R²', '0.6805', 'best overall'],
+];
+const areas = ['NLP', 'Low-resource NLP', 'AI agents', 'Agent memory', 'Agent orchestration', 'Retrieval & RAG', 'Content moderation', 'AI for healthcare'];
+const directions: [string, string, string[]][] = [
+  ['NLP for low-resource languages', 'models and data for languages with little labelled text, starting with Nepali, Romanized Nepali, and Nepali and English mixed in one sentence.', ['nepanglish-whisper', 'semantic-rag']],
+  ['Memory management for agents', 'what an agent should keep between sessions, and how it finds it again without rereading everything.', ['usus', 'retenos']],
+  ['Agent orchestration', 'splitting a task across steps and agents, with clear hand-offs and a human able to step in.', ['marketing-agent', 'sectra']],
+  ['AI agents and tool use', 'tool-using agents built on the Model Context Protocol, given tools only as a task needs them, and context kept small as a task grows.', ['usus', 'retenos']],
+  ['Retrieval and RAG', 'grounded answers from documents, and caches that recognise a question asked before.', ['semantic-rag']],
+  ['Content moderation', 'models that hold up in low-resource languages; I built the Nepali-language dataset behind an in-house moderation model at Veel.', []],
+  ['AI for healthcare', 'where reliable models matter most, such as computational immunology; my peer-reviewed work predicts peptide-MHC class II binding.', ['binding-affinity']],
+];
+const tools = ['sectra', 'riny', 'usus', 'retenos', 'nepanglish-whisper', 'semantic-rag'].map(project);
+const methods: [string, string][] = [
+  ['Agents & LLMs', 'LangGraph, LangChain, MCP, Google Gen AI SDK, OpenAI SDK'],
+  ['Deep learning', 'PyTorch, Keras, LSTM, TCN, Transformers, ESM-2, Whisper, Siamese networks'],
+  ['NLP', 'SpaCy, NLTK, retrieval-augmented generation, semantic caching'],
+  ['Evaluation', 'Five-fold cross-validation, ensembles, Optuna hyperparameter search'],
+  ['Languages', 'Python, C++, C, SQL'],
+];
+const certs = ['Machine Learning Scientist in Python (DataCamp)', 'Deep Learning with PyTorch (DataCamp)', 'Natural Language Processing in Python (DataCamp)', 'Data Science Foundations (IBM)'];
+const toc: [string, string][] = [['now', 'Currently'], ['directions', 'Research interests'], ['results', 'Results'], ['publications', 'Publications'], ['tools', 'Software'], ['education', 'Education'], ['methods', 'Methods'], ['cite', 'Cite']];
+const navLinks: [string, string, string][] = [
+  ['Research', '#directions', 'directions results'],
+  ['Publications', '#publications', 'publications cite'],
+  ['Education', '#education', 'education methods'],
+  ['Contact', '#contact', 'contact'],
+];
+const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.75" stroke="currentColor" stroke-width="1.4"/><path d="M10.75 5.25V3.5A1.25 1.25 0 0 0 9.5 2.25h-6A1.25 1.25 0 0 0 2.25 3.5v6a1.25 1.25 0 0 0 1.25 1.25h1.75" stroke="currentColor" stroke-width="1.4"/></svg>';
+const by = (a: string) => a === 'Abiral Bhattarai' ? `<b>${a}</b>` : a;
+---
+<Base
+  title="Abiral Bhattarai"
+  description="Abiral Bhattarai's research homepage: NLP, AI agents, memory management and orchestration for agents. Peer-reviewed work on peptide-MHC class II binding affinity (JACEM 2025). B.E. Computer Engineering, Tribhuvan University."
+  path="/academic/"
+  links={navLinks}
+  home={to('/')}
+>
+  <div class="wrap ac">
+    <!-- Title block, set like the first page of a paper -->
+    <header class="ac-top" id="top" data-name="Academic">
+      <p class="ac-run"><span>Research homepage</span><span>Kathmandu, Nepal</span><span>Updated December 2026</span></p>
+      <h1 class="ac-name" id="ac-title">Abiral Bhattarai</h1>
+      <p class="ac-affil">Jr. AI/ML Engineer, <a href="https://veelapp.com" target="_blank" rel="noopener">Veel</a> <span aria-hidden="true">·</span> B.E. Computer Engineering, Tribhuvan University <span aria-hidden="true">·</span> <a href={`mailto:${EMAIL}`} data-mail aria-haspopup="menu">{EMAIL}</a></p>
+      <div class="ac-abstract">
+        <p class="ac-statement"><span class="ac-label">Abstract.</span> I study how AI agents work over time: <b>what they remember</b>, <b>what they forget</b>, and <b>how several of them share one task</b>. Alongside that, <b>NLP for low-resource languages</b> like Nepali, where labelled data is scarce, and retrieval that keeps answers grounded. I'm a Jr. AI/ML engineer at Veel, and most of what I build outside work ends up as open-source tools.</p>
+        <p class="ac-areas"><span class="ac-label">Keywords:</span> {areas.join(' · ')}</p>
+      </div>
+      <p class="ac-margin hand" aria-hidden="true"><span lang="ne">अनुसन्धान</span>, research</p>
+    </header>
+
+    <div class="ac-grid">
+      <main class="ac-main">
+        <section class="ac-sec" id="now" data-name="Currently" aria-labelledby="now-h">
+          <h2 class="ac-h" id="now-h">Currently</h2>
+          <p>I build AI features that ship to real users as a Jr. AI/ML engineer at <a href="https://veelapp.com" target="_blank" rel="noopener">Veel</a>, including an AI edit feature I made up to 38% faster and a Nepali-language moderation dataset. Outside work, I'm exploring <b>memory for coding agents</b> through <a href={project('usus').href}>Usus</a>, which lets Claude Code reuse how a task was done last time, and <a href={project('retenos').href}>Retenos</a>, which reuses summaries so a long book is never read twice.</p>
+        </section>
+
+        <section class="ac-sec" id="directions" data-name="Research directions" aria-labelledby="dir-h">
+          <h2 class="ac-h" id="dir-h">Research interests</h2>
+          <ul class="ac-dirs">
+            {directions.map(([t, p, w]) => (
+              <li><b>{t}</b>: {p} {w.length > 0 && <span class="ac-in"><span class="hand">see</span> {w.map((s, j) => { const q = project(s); return <>{j > 0 && ', '}<a href={q.href}>{q.title}</a></>; })}</span>}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="ac-sec" id="results" data-name="Results" aria-labelledby="res-h">
+          <h2 class="ac-h" id="res-h">Results</h2>
+          <p class="ac-lead">Temporal convolutional networks came out ahead on both tasks in the comparison reported in [1].</p>
+          <p class="ac-cap"><b>Table 1.</b> Results on the IEDB2016 MHC class II binding data, from [1].</p>
+          <div class="ac-table-wrap">
+            <table class="ac-table">
+              <thead><tr><th scope="col">Model</th><th scope="col">Metric</th><th scope="col" class="num">Value</th><th scope="col">Context</th></tr></thead>
+              <tbody>{results.map(([m, k, v, c]) => <tr><td>{m}</td><td>{k}</td><td class="num">{v}</td><td>{c}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ac-sec" id="publications" data-name="Publications" aria-labelledby="pub-h">
+          <h2 class="ac-h" id="pub-h">Publications</h2>
+          <article class="ac-pub">
+            <span class="ac-pub-n">[1]</span>
+            <div>
+              <p class="ac-ref"><span set:html={paper.authors.map(by).join(', ')} />. <a class="ac-pub-t" href={PAPER} target="_blank" rel="noopener">{paper.title}.</a> <i>{paper.venue}</i>, {paper.meta}. <a href={PAPER} target="_blank" rel="noopener">doi:10.3126/jacem.v11i1.84250</a></p>
+              <p class="ac-pub-v">Peer-reviewed. Final-year research, B.E. Computer Engineering, Tribhuvan University.</p>
+              <p class="ac-btns">
+                <a href={PAPER} target="_blank" rel="noopener">DOI <Fragment set:html={arrow} /></a>
+                {paperP.repo && <a href={paperP.repo} target="_blank" rel="noopener">Code <Fragment set:html={arrow} /></a>}
+                <a href={paperP.href}>Write-up</a>
+                <a href="#cite">BibTeX</a>
+              </p>
+              <details class="ac-abs">
+                <summary>Abstract</summary>
+                <p>{paper.abstract}</p>
+              </details>
+            </div>
+          </article>
+          <figure class="ac-fig" data-still>
+            <div class="px-world pc-research"><span class="px-fig"><span class="px-fig-in"><PeptideFig /></span></span></div>
+            <figcaption><b>Figure 1.</b> The setup in [1], as an illustration: a peptide and an MHC class II pseudo-sequence, tokenized with ESM-2, read by an LSTM, a TCN and a Transformer, each scored on regression and classification.</figcaption>
+          </figure>
+        </section>
+
+        <section class="ac-sec" id="tools" data-name="Research tools" aria-labelledby="tools-h">
+          <h2 class="ac-h" id="tools-h">Software</h2>
+          <p class="ac-lead">Open-source work that grew out of the interests above.</p>
+          <ol class="ac-tools">
+            {tools.map((t) => (
+              <li style={`--hue:${t.hue}`}>
+                <h3><a href={t.href}>{t.title}</a><span class="ac-dot">.</span> <span class="ac-kind serif">{t.kind}</span></h3>
+                <p>{t.line}</p>
+                <p class="ac-btns">
+                  {t.repo && <a href={t.repo} target="_blank" rel="noopener">Code <Fragment set:html={arrow} /></a>}
+                  {t.pypi && <a href={t.pypi} target="_blank" rel="noopener">PyPI <Fragment set:html={arrow} /></a>}
+                  {t.docs && <a href={t.docs} target="_blank" rel="noopener">Docs <Fragment set:html={arrow} /></a>}
+                  <a href={t.href}>Write-up</a>
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="ac-sec" id="education" data-name="Education" aria-labelledby="edu-h">
+          <h2 class="ac-h" id="edu-h">Education</h2>
+          <div class="ac-edu">
+            <span class="ac-when serif">2021 – 2025</span>
+            <div>
+              <h3>B.E. Computer Engineering</h3>
+              <p class="ac-org">Tribhuvan University, Nepal</p>
+              <p>Final-year research on peptide-MHC class II binding affinity prediction, published in JACEM in 2025.</p>
+            </div>
+          </div>
+          <h3 class="ac-sub">Certifications</h3>
+          <ul class="ac-certs">{certs.map((c) => <li>{c}</li>)}</ul>
+        </section>
+
+        <section class="ac-sec" id="methods" data-name="Methods" aria-labelledby="met-h">
+          <h2 class="ac-h" id="met-h">Methods &amp; tools</h2>
+          <dl class="ac-methods">{methods.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </section>
+
+        <section class="ac-sec" id="cite" data-name="Cite" aria-labelledby="cite-h">
+          <h2 class="ac-h" id="cite-h">Cite</h2>
+          <div class="ac-bib">
+            <pre><code>{bibtex}</code></pre>
+            <button type="button" class="ac-copy" data-copy-cmd={bibtex} aria-label="Copy BibTeX"><Fragment set:html={copyIcon} /> Copy BibTeX<span class="h-copied" aria-live="polite"></span></button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="ac-side" aria-label="At a glance">
+        <div class="ac-card">
+          <img class="ac-avatar" src={to('/images/abiral-avatar-180.png')} alt="" width="72" height="72" />
+          <dl class="ac-meta">
+            <div><dt>Affiliation</dt><dd>Jr. AI/ML Engineer, <a href="https://veelapp.com" target="_blank" rel="noopener">Veel</a></dd></div>
+            <div><dt>Degree</dt><dd>B.E. Computer Engineering, Tribhuvan University, 2025</dd></div>
+            <div><dt>Based in</dt><dd>Kathmandu, Nepal</dd></div>
+          </dl>
+          <div class="ac-counts">
+            <div><b class="serif">1</b><span>peer-reviewed</span></div>
+            <div><b class="serif">3</b><span>MCP servers</span></div>
+            <div><b class="serif">4</b><span>on PyPI</span></div>
+          </div>
+          <a class="pill pill-ink ac-cta" href={`mailto:${EMAIL}?subject=Research`} data-mail aria-haspopup="menu"><Fragment set:html={mailIcon} />Email about research</a>
+          <a class="pill pill-line ac-cta" href={CV} target="_blank" rel="noopener"><Fragment set:html={dlIcon} />CV, PDF</a>
+          <p class="ac-ext"><a href={GITHUB} target="_blank" rel="noopener">GitHub</a><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="ac-toc" aria-label="On this page">
+          <p class="ac-toc-h hand">on this page</p>
+          {toc.map(([id, l]) => <a href={`#${id}`} data-toc={id}>{l}</a>)}
+        </nav>
+      </aside>
+    </div>
+    <p class="ac-updated"><sup>†</sup> Last updated December 2026. Results and abstract as published in [1].</p>
+  </div>
+
+  <Contact />
+</Base>
+
+<script>
+  import '../scripts/timeline';
+  const fit = (inner: HTMLElement) => {
+    const box = inner.parentElement!;
+    const w = inner.offsetWidth, h = inner.offsetHeight;
+    if (!w || !h) return;
+    inner.style.setProperty('--s', Math.min(1, box.clientWidth / w, box.clientHeight / h).toFixed(4));
+  };
+  const figs = Array.from(document.querySelectorAll<HTMLElement>('.px-fig-in'));
+  const ro = new ResizeObserver(() => figs.forEach(fit));
+  figs.forEach((f) => { ro.observe(f.parentElement!); ro.observe(f); fit(f); });
+
+  // Contents list: mark the section in view.
+  const links = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc]')).map((a) => [a.dataset.toc!, a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.classList.remove('on'));
+    links.get(e.target.id)?.classList.add('on');
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  const marks = document.querySelectorAll<HTMLElement>('.mark');
+  if (!document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('marks-on');
+    requestAnimationFrame(() => marks.forEach((m) => m.classList.add('drawn')));
+  }
+</script>

@@ -276,3 +276,5 @@
 
 .hx-now a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
 .hx-now a:hover { color: var(--pen); }
+
+.hx-title-2 { text-wrap: balance; max-width: 22ch; }

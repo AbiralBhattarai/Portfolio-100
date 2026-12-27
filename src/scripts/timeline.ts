@@ -6,8 +6,8 @@
 //
 // Every [data-at="a,b"] inside gets --on, easing 0 → 1 between a and b, then
 // everything fades back together from data-out to the end of the loop.
-// Under reduced motion or ?still the timeline stops at data-rest, where the
-// whole graphic is visible. It only runs while it is on screen.
+// Under reduced motion or ?still, or inside a [data-still] wrapper, the timeline
+// stops at data-rest, where the whole graphic is visible. It only runs while it is on screen.
 const root = document.documentElement;
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('still');
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -32,7 +32,7 @@ document.querySelectorAll<HTMLElement>('[data-timeline]').forEach((el) => {
     }
   };
 
-  if (calm) { draw(rest); return; }
+  if (calm || el.closest('[data-still]')) { draw(rest); return; }
 
   let raf = 0, start = 0, offset = 0, running = false;
   const frame = (now: number) => {

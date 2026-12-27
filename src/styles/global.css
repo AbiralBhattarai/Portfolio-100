@@ -1,8 +1,9 @@
-/* Hand: Kalam (OFL), Latin and Devanagari, for margin notes. Serif: Newsreader italic (OFL), for numbers and asides. */
+/* Hand: Kalam (OFL), Latin and Devanagari, for margin notes. Serif: Newsreader (OFL), italic for numbers and asides, upright for the academic page. */
 @font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: url("/fonts/kalam-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212; }
 @font-face { font-family: "Kalam"; font-weight: 700; font-display: swap; src: url("/fonts/kalam-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212; }
 @font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: url("/fonts/kalam-devanagari-400-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
 @font-face { font-family: "Kalam"; font-weight: 700; font-display: swap; src: url("/fonts/kalam-devanagari-700-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
 @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); }
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -1234,3 +1235,25 @@ body { background-color: var(--bg); }
 
 /* The grain is one big sheet, fixed to the viewport, so it never shows a tile seam. */
 body { background-repeat: no-repeat; background-size: cover; background-attachment: fixed; }
+
+/* Academic, highlighted in every navbar: handwritten, ringed in pen. */
+.nav-ac { position: relative; display: inline-grid; place-items: center; margin-left: 0.75rem; padding: 0.15rem 0.8rem; font-family: var(--hand); font-size: 1.15rem; font-weight: 700; line-height: 1; color: var(--pen); white-space: nowrap; }
+.nav-ac span { position: relative; top: 0.08em; }
+.nav-ac svg { position: absolute; inset: -0.2rem -0.15rem; width: calc(100% + 0.3rem); height: calc(100% + 0.4rem); color: var(--pen); opacity: 0.85; transition: transform 0.35s var(--ease); }
+.nav-ac:hover svg { transform: rotate(-3deg) scale(1.05); }
+.nav-ac[aria-current="page"] { color: var(--ink); }
+.nav-links + .nav-ac { margin-left: 0.5rem; }
+.sheet-links .sheet-ac { color: var(--pen); font-family: var(--hand); font-weight: 700; }
+@media (max-width: 1100px) { .nav-ac { margin-left: auto; } .nav-links ~ .nav-ac { margin-left: 0.5rem; } }
+@media (max-width: 900px) { .nav-ac { margin-left: auto; margin-right: 0.25rem; } }
+@media (max-width: 600px) { .nav-ac { font-size: 1.05rem; padding-inline: 0.6rem; } .nav-cv { margin-left: 0.25rem; } }
+@media (max-width: 380px) { .nav-ac { display: none; } }
+@media (max-width: 480px) { .nav-cv { display: none; } .nav-ac { margin-right: 0; } }
+@media (max-width: 380px) { .nav-ac { display: inline-grid; font-size: 0.98rem; padding-inline: 0.5rem; } .theme { margin-left: 0.25rem; } }
+.nav-ac .nav-ac-long, .nav-ac .nav-ac-short { position: static; }
+.nav-ac .nav-ac-short { display: none; }
+.nav-ac-wide { padding-inline: 1.6rem; }
+.nav-ac-wide svg { inset: auto; left: -0.3rem; top: -0.3rem; width: calc(100% + 0.6rem); height: calc(100% + 0.6rem); }
+@media (max-width: 480px) { .nav-ac .nav-ac-long { display: none; } .nav-ac .nav-ac-short { display: inline; } .nav-ac-wide { padding-inline: 0.7rem; } }
+
+

@@ -72,6 +72,7 @@ const url = SITE + path;
           <span class="nav-pill" aria-hidden="true"></span>
           {links.map(([label, href, ids]) => <a href={href} data-for={ids}>{label}</a>)}
         </nav>
+        <a class:list={["nav-ac", path === "/academic/" && "nav-ac-wide"]} href={path === '/academic/' ? to('/') : to('/academic/')}><span>{path === '/academic/' ? <><span class="nav-ac-long">Professional portfolio</span><span class="nav-ac-short">Portfolio</span></> : 'Academic'}</span><svg viewBox="0 0 120 44" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M92 6 C 70 1, 24 3, 9 15 C -2 25, 18 41, 62 41 C 104 41, 122 30, 113 18 C 106 9, 84 4, 56 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
         <div class="nav-ext">
           <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub"><Fragment set:html={ghIcon} /></a>
           <a href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn"><Fragment set:html={inIcon} /></a>
@@ -96,6 +97,7 @@ const url = SITE + path;
       </div>
       <nav class="sheet-links" aria-label="Sections">
         {links.map(([label, href], i) => <a href={href} data-menu-link><span>{String(i + 1).padStart(2, '0')}</span>{label}</a>)}
+        <a class="sheet-ac" href={path === '/academic/' ? to('/') : to('/academic/')} data-menu-link><span>✎</span>{path === '/academic/' ? 'Professional portfolio' : 'Academic'}</a>
       </nav>
       <div class="sheet-foot">
         <div class="sheet-ext">
