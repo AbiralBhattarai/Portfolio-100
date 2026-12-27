@@ -1,232 +1,185 @@
 ---
 name: Abiral Bhattarai — AI/ML Engineer
-description: An engineer's working home page at night, lit by marigold, where each featured project steps out of the dark in its own colour and world, one copy away from installing.
+description: A page from an engineer's notebook. Warm paper, ink type and a blue ballpoint, with each project taped in as a snapshot of its own world, and an academic page set like the first page of a paper.
 colors:
-  ground: "#0b0b0c"
-  panel: "#131315"
-  ink: "#f4f4f1"
-  ink-muted: "#b3b3ba"
-  hairline: "#26262b"
+  paper: "#f4f0e6"
+  paper-panel: "#ebe5d6"
+  ink: "#1b1915"
+  ink-muted: "#5d574c"
+  rule: "#d8d0bd"
+  pen: "#2347b5"
+  print: "#fffdf7"
+  tape: "#ecdeb4"
   marigold: "#ffb627"
   marigold-hover: "#ffc54f"
   on-marigold: "#1a1206"
-  light-ground: "#ffffff"
-  light-panel: "#f6f5f2"
-  light-ink: "#0b0b0c"
-  light-ink-muted: "#4a4a52"
-  light-hairline: "#e3e2de"
-  marigold-ink-light: "#9a5800"
-  terminal: "#0d0d0f"
-  terminal-ink: "#f2f2ee"
-  terminal-muted: "#8d8d96"
-  band-ground: "#ffc13f"
-  band-panel: "#ffcd5c"
-  band-ink-muted: "#4a3410"
-  glow-marigold: "#ffc23a"
-  glow-vermilion: "#ff7a1f"
-  glow-rose: "#ff3d4f"
-  glow-magenta: "#e0338f"
+  marigold-ink: "#9a5800"
+  night: "#0b0b0c"
+  night-panel: "#131315"
+  night-ink: "#f4f4f1"
+  night-ink-muted: "#b3b3ba"
+  night-rule: "#26262b"
+  night-pen: "#8fb0ff"
+  stage: "#000000"
+  sectra-olive: "#5c7400"
   on-hue: "#0b0b0c"
   hue-sectra: "#c8ff2e"
-  hue-marketing-agent: "#ff5fa2"
+  hue-riny: "#4fe0a0"
   hue-retenos: "#2ed3b7"
   hue-usus: "#a78bfa"
-  hue-riny: "#4fe0a0"
+  hue-malicious-url: "#ffd400"
+  hue-marketing-agent: "#ff5fa2"
+  hue-face-matching: "#ff8a5b"
   hue-nepanglish-whisper: "#ff4d6d"
   hue-semantic-rag: "#22d3ee"
-  hue-face-matching: "#ff8a5b"
-  hue-malicious-url: "#ffd400"
   hue-binding-affinity: "#f0abfc"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 7.4vw, 7.25rem)"
-    fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "-0.05em"
-  project-title:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(3.5rem, 12vw, 11.5rem)"
-    fontWeight: 800
-    lineHeight: 0.86
-    letterSpacing: "-0.055em"
-  bigname:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 13.2vw, 13.5rem)"
-    fontWeight: 800
-    lineHeight: 0.8
-    letterSpacing: "-0.055em"
-  headline:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 5rem)"
+    fontSize: "clamp(2.9rem, 7vw, 6.5rem)"
     fontWeight: 800
     lineHeight: 0.95
     letterSpacing: "-0.05em"
-  featured-title:
+  headline:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 5.4vw, 5rem)"
+    fontSize: "clamp(2.25rem, 4.6vw, 3.75rem)"
     fontWeight: 800
-    lineHeight: 0.9
+    lineHeight: 0.98
+    letterSpacing: "-0.045em"
+  project-name:
+    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 5vw, 4.25rem)"
+    fontWeight: 800
+    lineHeight: 0.92
     letterSpacing: "-0.05em"
-  paper-title:
+  case-title:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.9rem, 3.4vw, 3rem)"
+    fontSize: "clamp(2.5rem, 4.6vw, 3.75rem)"
     fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.04em"
-  title:
+    lineHeight: 0.95
+    letterSpacing: "-0.045em"
+  question:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.3rem, 2vw, 1.75rem)"
-    fontWeight: 800
-    lineHeight: 1.1
-    letterSpacing: "-0.035em"
-  row-title:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.3rem, 2.2vw, 1.85rem)"
-    fontWeight: 800
+    fontSize: "clamp(1.25rem, 1.8vw, 1.5rem)"
+    fontWeight: 750
     lineHeight: 1.15
-    letterSpacing: "-0.035em"
-  sub:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 400
-    lineHeight: 1.55
+    letterSpacing: "-0.03em"
   body:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
-  label:
-    fontFamily: "Fragment Mono, ui-monospace, monospace"
-    fontSize: "0.6875rem"
+  aside:
+    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
+    fontSize: "1.12em"
     fontWeight: 400
     lineHeight: 1.4
-    letterSpacing: "0.06em"
+    letterSpacing: "-0.01em"
+  hand:
+    fontFamily: "Kalam, Segoe Print, Bradley Hand, cursive"
+    fontSize: "1.35rem"
+    fontWeight: 400
+    lineHeight: 1.2
+  paper-name:
+    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(2.75rem, 5.6vw, 4.5rem)"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  paper-body:
+    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  paper-head:
+    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(1.5rem, 2.1vw, 1.75rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.02em"
   mono:
     fontFamily: "Fragment Mono, ui-monospace, monospace"
-    fontSize: "0.8125rem"
+    fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
-    fontFeature: "tnum"
 rounded:
-  tag: "6px"
-  control: "10px"
+  print: "0px"
+  tag: "3px"
+  control: "6px"
   action: "12px"
-  panel: "16px"
-  figure: "18px"
   round: "999px"
 spacing:
   gutter: "clamp(1.25rem, 4vw, 3.5rem)"
   container: "1320px"
-  section: "clamp(4.5rem, 11vh, 7.5rem)"
-  project-section: "clamp(3rem, 7vh, 4.75rem)"
-  featured-figure: "clamp(19rem, 30vw, 27rem)"
-  cell: "clamp(1.4rem, 2.6vw, 2rem)"
-  figure: "clamp(1rem, 3vw, 2.5rem)"
-  head-gap: "clamp(2rem, 5vh, 3rem)"
+  section: "clamp(4rem, 10vh, 6.5rem)"
+  project: "clamp(3rem, 8vh, 5rem)"
+  case-section: "clamp(3.25rem, 7vh, 4.75rem)"
+  paper-section: "clamp(2rem, 5vh, 2.75rem)"
+  print-border: "0.7rem"
 components:
   button-primary:
-    backgroundColor: "{colors.marigold}"
-    textColor: "{colors.on-marigold}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
     rounded: "{rounded.action}"
     padding: "0 1.6rem"
     height: "3rem"
-  button-primary-hover:
-    backgroundColor: "{colors.marigold-hover}"
-    textColor: "{colors.on-marigold}"
-  button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.action}"
-    padding: "0 1.6rem"
-    height: "3rem"
-  button-quiet:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 1rem"
-    height: "2.5rem"
-  button-quiet-hover:
-    backgroundColor: "{colors.panel}"
-  button-project:
-    backgroundColor: "{colors.hue-usus}"
-    textColor: "{colors.on-hue}"
-    rounded: "{rounded.action}"
-    padding: "0 1rem"
-    height: "2.6rem"
   nav-resume:
     backgroundColor: "{colors.marigold}"
     textColor: "{colors.on-marigold}"
     rounded: "{rounded.control}"
     padding: "0 1rem"
     height: "2.25rem"
-  install-chip:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    typography: "{typography.mono}"
-    rounded: "{rounded.control}"
-    padding: "0.35rem 0.35rem 0.35rem 0.8rem"
-  tag:
+  nav-academic:
     backgroundColor: "transparent"
-    textColor: "{colors.ink-muted}"
-    typography: "{typography.label}"
-    rounded: "{rounded.tag}"
-    padding: "0.2rem 0.5rem"
-  tag-lead:
-    backgroundColor: "{colors.hue-usus}"
-    textColor: "{colors.on-hue}"
-    typography: "{typography.label}"
-    rounded: "{rounded.tag}"
-    padding: "0.25rem 0.55rem"
-  panel-cell:
-    backgroundColor: "{colors.ground}"
+    textColor: "{colors.pen}"
+    typography: "{typography.hand}"
+    padding: "0.15rem 0.8rem"
+  snapshot:
+    backgroundColor: "{colors.print}"
+    rounded: "{rounded.print}"
+    padding: "{spacing.print-border}"
+  install-line:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    padding: "{spacing.cell}"
-  figure-frame:
-    rounded: "{rounded.figure}"
-    padding: "clamp(0.75rem, 1.6vw, 1.25rem)"
-    height: "{spacing.featured-figure}"
-  terminal:
-    backgroundColor: "{colors.terminal}"
-    textColor: "{colors.terminal-ink}"
     typography: "{typography.mono}"
-    rounded: "{rounded.action}"
+    padding: "0.35rem 0 0.45rem"
+  paper-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.paper-body}"
+    rounded: "{rounded.tag}"
+    padding: "0 0.7rem"
+    height: "1.9rem"
 ---
 
 # Design System: Abiral Bhattarai — AI/ML Engineer
 
 <!-- impeccable:design-map -->
 Name: Abiral Bhattarai — AI/ML Engineer
-Colors: primary: marigold #ffb627; secondary: hue-sectra #c8ff2e; tertiary: glow-marigold #ffc23a; neutral: ground #0b0b0c; primary: marigold-hover #ffc54f; primary: on-marigold #1a1206 (+29 more in the sidecar)
-Fonts: Schibsted Grotesk (display, project-title, bigname, headline, featured-title, paper-title, title, row-title, sub, body); Fragment Mono (label, mono)
-Spacing: gutter clamp(1.25rem, 4vw, 3.5rem), container 1320px, section clamp(4.5rem, 11vh, 7.5rem), project-section clamp(3rem, 7vh, 4.75rem), featured-figure clamp(19rem, 30vw, 27rem), cell clamp(1.4rem, 2.6vw, 2rem), figure clamp(1rem, 3vw, 2.5rem), head-gap clamp(2rem, 5vh, 3rem)
-Radius: tag 6px, control 10px, action 12px, panel 16px, figure 18px, round 999px
-North Star: "The Workbench at Night"
+Colors: primary: marigold #ffb627; secondary: hue-sectra #c8ff2e; tertiary: band-ground oklch(84.6% 0.155 81.7); neutral: ground oklch(15.0% 0.002 286.1); primary: marigold-hover #ffc54f (+30 more in the sidecar)
+Fonts: Schibsted Grotesk (display, headline, project-name, case-title, question, body); Newsreader (aside, paper-name, paper-body, paper-head); Kalam (hand); Fragment Mono (mono)
+Spacing: gutter clamp(1.25rem, 4vw, 3.5rem), container 1320px, section clamp(4rem, 10vh, 6.5rem), project clamp(3rem, 8vh, 5rem), case-section clamp(3.25rem, 7vh, 4.75rem) (+2 more in the frontmatter)
+Radius: print 0px, tag 3px, control 6px, action 12px, round 999px
+North Star: "The Engineer's Notebook."** The site is a page from a working notebook, not a product template. The ground is warm paper with a faint lokta-fibre grain; type is set in ink; the only hand on the page is a blue ballpoint that circles, underlines, points and writes m...
 Rules:
-- The Frame and Worlds Rule. The person's frame is the night workbench lit by marigold; each featured project carries its own world.
-- The Fixed World Rule. A project section's palette is the project's identity and holds in both themes.
-- The Hue Remap Rule. A project's colour enters only as `--hue` on a page root or an element, and everything derives from it: `--hue-ink` for text, on-hue for anything set on a fill.
-- The Shadow Text Rule. Anything set on marigold uses on-marigold; anything set on a bright hue uses on-hue.
-- The Coloured Stop Rule. Every big name ends in a full stop in colour: marigold for the person, the hue for a project.
-- The Machine Voice Rule. Mono is for what a machine would print: commands, counts, dates, times, package facts.
-- The Sentence Head Rule. Section headlines are sentences in sentence case with a full stop, not slogans or labels.
-- The Hairline Grid Rule. Grouped panels are separated by 1px gaps over the hairline colour, never by shadows or margins.
-- The Own Identity Rule. A featured band's theme comes from the project itself (its brand where it has one, otherwise the colour of its material), carried by the palette and the live figure, never by a backdrop pattern or a ticker.
+- The One Pen Rule. Every hand-made mark is the same blue ink.
+- The Taped-In World Rule. A project's palette lives inside its snapshot.
+- The Olive Rule. Sectra's lime is unreadable on paper: on paper it deepens to olive (#5c7400 text, #4f6400 ink); inside dark prints it stays lime.
+- The Three Voices Rule. Grotesk builds, serif speaks, hand annotates.
+- (+3 more)
 Elevation:
-- Floating control: 0 6px 20px rgba(0, 0, 0, 0.18)
-- Popover: 0 16px 40px rgba(0, 0, 0, 0.18)
-Don't:
-- Don't use marigold inside a project section, or a project palette in the frame.
-- Don't let a project section's palette change with the site theme.
-- Don't use the marigold-to-magenta gradient anywhere but the hero; project pages get only a soft radial wash of their hue.
-- Don't set white text on marigold or on a bright hue.
-- Don't add drop shadows to panels, cards or figure frames; only fixed buttons and popovers float.
-- Don't put mono uppercase labels above headings as eyebrows; counters and tags sit beside or after the name.
+- Print: 0 1px 1px rgba(60,45,20,0.08), 0 14px 32px −18px rgba(60,45,20,0.45), for snapshots, case figures and the academic card.
 - (+2 more)
-Do:
-- Do keep the frame (nav, hero, Thinking, About, On the job, Contact) on the night workbench with marigold, and give each project its own world.
-- Do define a project's colour once as its hue in projects.ts and let it flow through `--hue`, `--hue-ink` and on-hue.
-- Do give a new featured band a full palette remap from the project's own identity, held in both themes, and its live figure (or its own brand mark) in the fixed frame.
-- Do end every big name with a full stop in colour: marigold for the person, the hue for a project.
-- (+5 more)
+Don't:
+- Don't bring back the dark gradient terminal, rounded card stacks, rows of mono tag chips, "01" or "No.
+- Don't use orange, rust or any Claude-like orange for the pen, and no star or asterisk marks.
+- Don't put the avatar in the navbar.
+- Don't animate the name between scripts; the name stays as written.
+- Don't use more than one hand mark per block, or set headings in the hand.
+- Don't let a project's palette leak onto the paper beyond its full stop, underline and dots.
+- Don't put lime text on paper; deepen it to olive.
+- Don't invent academic facts (co-authors, grades, ORCID, Scholar) that are not supplied.
+Map: src/lib/projects.ts
+Map: src/lib/marks.ts
+Map: src/pages/academic.astro
 Full: .impeccable/design-full.md (read a section when you need its detail)
