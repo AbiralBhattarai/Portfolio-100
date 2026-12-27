@@ -31,7 +31,10 @@ The build output goes to `dist/`.
 ## Structure
 
 ```
-src/pages/index.astro       Landing page
+src/pages/index.astro       Home page (styles in src/styles/home.css)
+src/pages/sectra.astro      Sectra case study
+src/pages/work/*.astro      A page per project (Retenos, Usus, riny, …)
+src/lib/projects.ts         Every project: title, line, links, install commands
 src/pages/404.astro         Not-found page
 src/components/Loader.astro Intro loader
 src/styles/global.css       Global styles and design tokens

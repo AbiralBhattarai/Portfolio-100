@@ -20,7 +20,7 @@ const applyTheme = (next: string) => {
   void root.offsetWidth;
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switch')));
   try { localStorage.setItem('theme', next); } catch (e) {}
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#08080a' : '#ffffff'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0b0b0c' : '#f4f0e6'));
   label();
 };
 btn?.addEventListener('click', () => {
@@ -329,4 +329,29 @@ if (jump || back) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     glide(next ? Math.min(max, next.getBoundingClientRect().top + window.scrollY - offset) : max);
   });
+}
+
+// Copy buttons on install commands ([data-copy-cmd]), on every page.
+document.querySelectorAll<HTMLButtonElement>('[data-copy-cmd]').forEach((b) => {
+  b.addEventListener('click', async () => {
+    const note = b.querySelector<HTMLElement>('.h-copied');
+    try {
+      await navigator.clipboard.writeText(b.dataset.copyCmd || '');
+      b.classList.add('done');
+      if (note) note.textContent = 'Copied';
+    } catch {
+      if (note) note.textContent = 'Select and copy';
+    }
+    setTimeout(() => { b.classList.remove('done'); if (note) note.textContent = ''; }, 1600);
+  });
+});
+
+// Blocks marked [data-rise] fade up once as they enter, in order within a group.
+const risers = document.querySelectorAll<HTMLElement>('[data-rise]');
+if ('IntersectionObserver' in window && !still && !calm) {
+  root.classList.add('rise-on');
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('risen'); ro.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  risers.forEach((r) => ro.observe(r));
 }

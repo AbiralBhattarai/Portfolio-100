@@ -21,6 +21,17 @@ export interface Project {
   href: string;
   /** The id of the home-page section this project appears in. */
   anchor: string;
+  /** A handwritten margin note: one true, plain line about what it does. */
+  note: string;
+  /** Hosted documentation, when the project has a docs site. */
+  docs?: string;
+  /** Its listing on Awesome MCP Servers (mcpservers.org). */
+  awesome?: string;
+  /** Other MCP directory listings, as [label, url]. */
+  listing?: [string, string];
+  /** The project's own colour: its panel, row, preview and page take it. Bright
+   *  enough to read on the dark ground; text set on it is always dark. */
+  hue: string;
 }
 
 const page = (slug: string) => to(`/work/${slug}/`);
@@ -28,17 +39,29 @@ const page = (slug: string) => to(`/work/${slug}/`);
 export const projects: Project[] = [
   {
     slug: 'sectra',
-    anchor: 'sectra',
+    hue: '#c8ff2e',
+    note: 'a 58-minute talk in, the clips worth posting out',
+    anchor: 'p-sectra',
     title: 'Sectra',
-    line: 'Long videos in, captioned clips out, all on your own machine.',
-    kind: 'Personal project · Open source',
-    tags: ['Ollama', 'faster-whisper', 'Silero VAD', 'YuNet', 'Light-ASD', 'ffmpeg', 'Playwright'],
+    line: 'A local AI video studio: long videos in, captioned clips out. Your agent can drive it too.',
+    kind: 'Personal project · Open source · On PyPI as sectra-mcp · Listed on Awesome MCP',
+    tags: ['MCP', 'Ollama', 'faster-whisper', 'Silero VAD', 'YuNet', 'Light-ASD', 'ffmpeg', 'Playwright'],
     repo: SECTRA,
+    pypi: 'https://pypi.org/project/sectra-mcp/',
+    awesome: 'https://mcpservers.org/servers/abiralbhattarai/sectra',
+    install: [
+      ['uvx', 'uvx sectra-mcp'],
+      ['Claude Code', 'claude mcp add sectra -- uvx sectra-mcp'],
+      ['pip', 'pip install sectra-mcp'],
+      ['Posting', 'pip install "sectra-mcp[post]"'],
+    ],
     href: to('/sectra/'),
   },
   {
     slug: 'marketing-agent',
-    anchor: 'agent',
+    hue: '#ff5fa2',
+    note: 'it stops and asks you. twice.',
+    anchor: 'p-marketing-agent',
     title: 'Marketing agent',
     line: 'One prompt to a full campaign, with two stops for a human say.',
     kind: 'Personal project · Open source',
@@ -48,13 +71,17 @@ export const projects: Project[] = [
   },
   {
     slug: 'retenos',
-    anchor: 'work',
+    hue: '#2ed3b7',
+    note: 'pages 1–17 are never read twice',
+    anchor: 'p-retenos',
     title: 'Retenos',
     line: 'An MCP server that turns study sessions with your AI into sourced flashcards and spaced reviews.',
-    kind: 'Personal project · Open source · On PyPI',
+    kind: 'Personal project · Open source · On PyPI · Listed on Awesome MCP',
     tags: ['MCP', 'FSRS', 'Starlette', 'SQLite', 'yt-dlp', 'Anki export'],
     repo: 'https://github.com/AbiralBhattarai/retenos',
     pypi: 'https://pypi.org/project/retenos/',
+    awesome: 'https://mcpservers.org/servers/pypi-org-project-retenos',
+    listing: ['Glama', 'https://glama.ai/mcp/servers/AbiralBhattarai/retenos'],
     install: [
       ['pip', 'pip install retenos'],
       ['uvx', 'uvx retenos'],
@@ -66,13 +93,16 @@ export const projects: Project[] = [
   },
   {
     slug: 'usus',
-    anchor: 'work',
+    hue: '#a78bfa',
+    note: 'the second time, Claude already knows the way',
+    anchor: 'p-usus',
     title: 'Usus',
     line: 'Workflow memory for Claude Code: do a multi-step task once, and next time Claude follows the playbook.',
-    kind: 'Personal project · Open source · On PyPI',
+    kind: 'Personal project · Open source · On PyPI · Listed on Awesome MCP',
     tags: ['Claude Code plugin', 'MCP', 'Hooks', 'Pydantic', 'YAML'],
     repo: 'https://github.com/AbiralBhattarai/usus',
     pypi: 'https://pypi.org/project/usus/',
+    awesome: 'https://mcpservers.org/servers/pypi-org-project-usus',
     install: [
       ['uv', 'uv tool install usus'],
       ['pipx', 'pipx install usus'],
@@ -83,8 +113,29 @@ export const projects: Project[] = [
     href: page('usus'),
   },
   {
+    slug: 'riny',
+    hue: '#4fe0a0',
+    note: 'bad frames never reach your code',
+    anchor: 'p-riny',
+    title: 'riny',
+    line: 'Typed, validated WebSocket messages for async Python: declare your messages once, and your handler only sees valid models.',
+    kind: 'Personal project · Open source · On PyPI',
+    tags: ['Pydantic', 'msgspec', 'FastAPI', 'Starlette', 'websockets', 'aiohttp', 'Strawberry GraphQL'],
+    repo: 'https://github.com/AbiralBhattarai/riny',
+    docs: 'https://abiralbhattarai.github.io/riny/',
+    pypi: 'https://pypi.org/project/riny/',
+    install: [
+      ['pip', 'pip install riny'],
+      ['FastAPI', 'pip install "riny[fastapi]"'],
+      ['Everything', 'pip install "riny[all]"'],
+    ],
+    href: page('riny'),
+  },
+  {
     slug: 'nepanglish-whisper',
-    anchor: 'work',
+    hue: '#ff4d6d',
+    note: 'half Nepali, half English, one sentence',
+    anchor: 'more-work',
     title: 'Nepanglish Whisper',
     line: 'Whisper fine-tuned to transcribe speech that mixes Nepali and English.',
     kind: 'Hackathon project',
@@ -93,7 +144,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'semantic-rag',
-    anchor: 'work',
+    hue: '#22d3ee',
+    note: 'asked before? it already has the answer',
+    anchor: 'more-work',
     title: 'SemanticRag',
     line: 'Answers from Nepali banking documents, with a cache that knows a repeat question.',
     kind: 'Personal project · Open source',
@@ -103,7 +156,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'face-matching',
-    anchor: 'work',
+    hue: '#ff8a5b',
+    note: 'same person? it measures the distance',
+    anchor: 'p-face-matching',
     title: 'Face matching',
     line: 'Two identical CNNs that decide whether two faces are the same person.',
     kind: 'Personal project · Open source',
@@ -113,9 +168,11 @@ export const projects: Project[] = [
   },
   {
     slug: 'malicious-url',
-    anchor: 'work',
-    title: 'Malicious URL detector',
-    line: 'An LSTM that reads a URL and a Chrome extension that blocks the bad ones.',
+    hue: '#ffd400',
+    note: 'कवच means armour',
+    anchor: 'p-malicious-url',
+    title: 'Kawach',
+    line: 'Kawach (कवच, armour) is an LSTM that reads a URL, and a Chrome extension that blocks the bad ones.',
     kind: 'Personal project · Open source',
     tags: ['PyTorch', 'LSTM', 'Chrome extension'],
     repo: 'https://github.com/AbiralBhattarai/Malicious-URL-detection-Using-LSTM',
@@ -123,6 +180,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'binding-affinity',
+    hue: '#f0abfc',
+    note: 'published in JACEM, 2025',
     anchor: 'research',
     title: 'Binding affinity',
     line: 'LSTM, TCN and Transformer compared on MHC-II peptide binding. Published in JACEM.',

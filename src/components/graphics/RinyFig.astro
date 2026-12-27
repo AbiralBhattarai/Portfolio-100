@@ -1,0 +1,43 @@
+---
+// riny on one socket. Frames arrive from the client on the left; riny checks each
+// against the declared messages. Valid ones reach the handler on the right as typed
+// models; bad ones never reach it: the client gets an error reply and the socket
+// stays open. Frames and replies are taken from the riny README's quick start.
+type Frame = { raw: string; ok: boolean; out: string };
+const frames: Frame[] = [
+  { raw: '{"type": "chat", "room": "lobby", "text": "hi"}', ok: true, out: 'ChatMessage(room="lobby", text="hi")' },
+  { raw: '{"type": "chat", "room": "lobby"}', ok: false, out: '{"type": "error", "code": "validation_error", "loc": ["chat", "text"], "msg": "Field required"}' },
+  { raw: '{"type": "presence", "user_id": "ada", "status": "online"}', ok: true, out: 'PresenceUpdate(user_id="ada", status="online")' },
+  { raw: '{"type": "chat", "room": ', ok: false, out: '{"type": "error", "code": "invalid_json"}' },
+];
+// Each frame travels over a slot of the 0.04–0.84 loop.
+const slot = 0.2;
+const at = (i: number, a: number, b: number) => `${(0.04 + i * slot + a).toFixed(3)},${(0.04 + i * slot + b).toFixed(3)}`;
+---
+<div class="rn" data-timeline data-period="9000" data-rest="0.9" data-out="0.94" role="img"
+  aria-label="Diagram of one WebSocket connection through riny. A client sends four frames. A valid chat message passes and the handler receives a typed ChatMessage model. A chat message missing its text field is stopped: riny replies with a validation error naming the missing field, and the socket stays open. A valid presence update reaches the handler as a PresenceUpdate model. A frame of broken JSON is stopped with an invalid_json error. The handler only ever sees valid, typed models.">
+  <div class="rn-col" aria-hidden="true">
+    <p class="rn-head"><span class="mono">client</span> frames in</p>
+    <ol class="rn-in">
+      {frames.map((f, i) => <li class:list={[!f.ok && 'rn-bad']} data-at={at(i, 0, 0.04)}><code>{f.raw}</code></li>)}
+    </ol>
+  </div>
+  <div class="rn-gate" aria-hidden="true">
+    <p class="rn-name">riny</p>
+    <p class="rn-schema mono">RoomEvent = ChatMessage | PresenceUpdate</p>
+    <ol class="rn-verdicts">
+      {frames.map((f, i) => <li class:list={[f.ok ? 'rn-pass' : 'rn-stop']} data-at={at(i, 0.06, 0.09)}>{f.ok ? 'valid' : 'stopped'}</li>)}
+    </ol>
+  </div>
+  <div class="rn-col" aria-hidden="true">
+    <p class="rn-head"><span class="mono">handler</span> sees</p>
+    <ol class="rn-out">
+      {frames.map((f, i) => (
+        <li class:list={[!f.ok && 'rn-reply']} data-at={at(i, 0.1, 0.14)}>
+          {f.ok ? <code>{f.out}</code> : <><span class="rn-back mono">reply to client</span><code>{f.out}</code></>}
+        </li>
+      ))}
+    </ol>
+  </div>
+  <p class="fig-note" aria-hidden="true">Illustration with the frames from the riny README&rsquo;s quick start. The connection stays open the whole time.</p>
+</div>

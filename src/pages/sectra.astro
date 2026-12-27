@@ -5,6 +5,7 @@ import Contact from '../components/Contact.astro';
 import NextProject from '../components/NextProject.astro';
 import BackButton from '../components/BackButton.astro';
 import { SECTRA, to, wave, arrow, right } from '../lib/site';
+import { arrowCurve } from '../lib/marks';
 
 // Hero: one long talk, three clips cut out of it.
 const LN = 160;
@@ -27,11 +28,20 @@ const qualities = [
 ] as const;
 
 const editor = [
-  ['Cut', 'Live preview with trim, split and delete, on a timeline with the waveform, speech and captions.'],
-  ['Frame', '9:16, 1:1 or 16:9, with a draggable crop and zoom.'],
-  ['Caption', 'Edit any word and its timing. Style presets, burned in with the same fonts as the preview.'],
-  ['Score', 'Text overlays, and background music that ducks under speech. 90 public-domain tracks built in, grouped by mood.'],
-  ['Undo', 'Undo, redo and autosave on every edit.'],
+  ['Layers', 'As many video and audio layers as you need. Drag clips anywhere in time, stack them on another layer, mute or hide a layer, and close every gap with the magnet.'],
+  ['Cut and time', 'Trim, split, reorder, duplicate and replace clips, with speed, speed ramps and transitions, on a timeline whose playhead stays in the middle while the film moves under it.'],
+  ['Frame', '9:16, 4:3, 16:9 or 1:1, with crop, zoom-ins, split screen, facecam, picture-in-picture and face tracking. Keyframes for position, size, rotation and opacity.'],
+  ['Caption and text', 'Captions you drag into place and retype right in the preview, with style presets. Text with in and out animations, stickers, looks and adjustments.'],
+  ['Sound', 'Built-in music, imported sounds, voiceover recording, any clip’s own sound on its own layer, beat detection with cuts snapped to the beat, and ducking under speech.'],
+  ['What you see is what exports', 'The preview draws what the export renders, with the same crop, look and transition maths. Templates, undo, redo and autosave on every edit.'],
+];
+
+// sectra-mcp: the same engine, headless, for an agent to drive.
+const mcp = [
+  ['Library and pipeline', 'Add a URL or a file, find clips (optionally guided by a prompt), read transcripts and follow jobs. For a URL Sectra reads the platform’s captions first, finds the clips, then downloads only those stretches.'],
+  ['Editing', 'Every clip is a timeline project with versioned saves and undo: the agent can trim, split, move, speed up, add text, music, looks, crops and captions, or read and write the whole timeline at once.'],
+  ['Seeing the edit', '<code>render_frame</code> returns a PNG from the real renderer, so the agent sees what it made before <code>export_clip</code> renders the MP4 and SRT.'],
+  ['Narrator and posting', 'Narrated stories with the stick narrator, and with the posting extra, the outbox and each platform’s upload state.'],
 ];
 
 const narrator = [
@@ -59,11 +69,14 @@ const services = [
 ];
 
 const specs = [
-  ['Runs on', 'Your machine, in Docker'],
+  ['Runs on', 'Your machine: the full app in Docker, or headless with uvx sectra-mcp'],
+  ['MCP server', 'sectra-mcp on PyPI: stdio or streamable HTTP, with library, pipeline, editing, narrator and posting tools'],
+  ['Ingest', 'Transcript first: a link’s own captions are read, and only the chosen stretches are downloaded'],
   ['Language model', 'Local through Ollama, or any OpenAI-compatible or Anthropic API'],
   ['Speech', 'Silero VAD, then faster-whisper, MLX Whisper on Apple GPUs, or a cloud API'],
   ['Face tracking', 'YuNet faces and Light-ASD active-speaker scores, on the CPU'],
   ['Narration', 'Kokoro text-to-speech, lip-synced with Rhubarb'],
+  ['Editor', 'Studio: a layered timeline with keyframes, transitions, looks, beats and templates'],
   ['Output', '1080p H.264 MP4 with burned-in captions, plus SRT'],
   ['Auto-post', 'YouTube, TikTok, Instagram, X and Facebook, through Playwright'],
   ['Retries', 'A failed stage can be retried from the UI'],
@@ -74,6 +87,7 @@ const navLinks: [string, string, string][] = [
   ['Pipeline', '#pipeline', 'pipeline'],
   ['Scoring', '#scoring', 'scoring'],
   ['Editor', '#editor', 'editor narrator'],
+  ['MCP', '#mcp', 'mcp'],
   ['Stack', '#stack', 'stack'],
   ['Run it', '#run', 'run more contact'],
 ];
@@ -84,23 +98,27 @@ const navLinks: [string, string, string][] = [
   path="/sectra/"
   links={navLinks}
   home={to('/')}
+  hue="#c8ff2e"
 >
   <BackButton slug="sectra" title="Sectra" />
 
   <!-- Hero -->
   <section class="sectra s-hero" id="top" data-tone="stage" data-name="Sectra" aria-labelledby="s-title">
     <div class="wrap">
-      <h1 class="display sectra-title" id="s-title">Sectra<span>.</span></h1>
+      <div class="p-head">
+        <h1 class="display sectra-title" id="s-title">Sectra<span>.</span></h1>
+        <p class="p-hand hand"><span class="mark mark-arrow" aria-hidden="true" set:html={arrowCurve} />a 58-minute talk in, the clips worth posting out</p>
+      </div>
       <div class="s-hero-row">
         <p class="sub">One long video in. A stack of captioned clips out. On your own machine.</p>
         <div class="actions">
           <a class="pill pill-signal" href={SECTRA} target="_blank" rel="noopener">View on GitHub <Fragment set:html={arrow} /></a>
+          <a class="pill pill-line" href="https://pypi.org/project/sectra-mcp/" target="_blank" rel="noopener">sectra-mcp on PyPI <Fragment set:html={arrow} /></a>
+          <a class="pill pill-line" href="https://mcpservers.org/servers/abiralbhattarai/sectra" target="_blank" rel="noopener">On Awesome MCP <Fragment set:html={arrow} /></a>
           <a class="pill pill-line" href="#run">Run it yourself</a>
         </div>
       </div>
-      <ul class="s-facts">
-        <li>MIT licensed</li><li>Runs in Docker</li><li>Local or cloud models</li><li>No upload required</li>
-      </ul>
+      <p class="s-facts-line serif">MIT licensed · an MCP server on PyPI · <a href="https://mcpservers.org/servers/abiralbhattarai/sectra" target="_blank" rel="noopener">listed on Awesome MCP</a> · local or cloud models · no upload required</p>
 
       <figure class="cutter">
         <svg class="cut-wave" viewBox={`0 -34 ${LW} ${LH + 34}`} role="img" aria-label="Illustration: a long talk's waveform with three clips marked in it.">
@@ -135,7 +153,7 @@ const navLinks: [string, string, string][] = [
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2" id="pipe-title">Seven steps, one click.</h2>
-        <p class="sub">Scroll through what happens between pasting a link and posting a clip.</p>
+        <p class="sub">What happens between pasting a link and posting a clip.</p>
       </div>
       <SectraStage />
     </div>
@@ -179,8 +197,8 @@ const navLinks: [string, string, string][] = [
   <section class="sectra s-edit" id="editor" data-tone="stage" data-name="Editor" aria-labelledby="edit-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2" id="edit-title">Every clip opens in an editor.</h2>
-        <p class="sub">The LLM picks the moment. You get the last word, in the browser.</p>
+        <h2 class="h2" id="edit-title">Every clip opens in a full video editor.</h2>
+        <p class="sub">The LLM picks the moment; you get the last word, in Studio, a timeline editor in the browser. Any video you drop in or paste as a link opens there too.</p>
       </div>
       <div class="edit-body">
         <ul class="edit-list">
@@ -238,6 +256,27 @@ const navLinks: [string, string, string][] = [
     </div>
   </section>
 
+  <!-- sectra-mcp -->
+  <section class="section band-ink" id="mcp" data-tone="ink" data-name="MCP" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="mcp-title">Or let your <span class="hook">agent</span> edit.</h2>
+        <p class="sub">sectra-mcp is the same engine as an MCP server, headless: SQLite and an in-process queue instead of Docker, Postgres and Redis. Drive it from Claude or any MCP client.</p>
+      </div>
+      <div class="run-body">
+        <ul class="run-notes">
+          {mcp.map(([t, p]) => <li><b>{t}.</b> <Fragment set:html={p} /></li>)}
+        </ul>
+        <pre class="code" aria-label="Terminal commands"><code><span class="c-p">$</span> claude mcp add sectra -- uvx sectra-mcp
+<span class="c-c"># or serve it over HTTP on :8765</span>
+<span class="c-p">$</span> uvx sectra-mcp --http
+<span class="c-c"># check ffmpeg, models and the LLM</span>
+<span class="c-p">$</span> uvx sectra-mcp doctor</code></pre>
+      </div>
+      <a class="textlink" href="https://pypi.org/project/sectra-mcp/" target="_blank" rel="noopener">sectra-mcp on PyPI <Fragment set:html={arrow} /></a>
+    </div>
+  </section>
+
   <!-- Under the hood -->
   <section class="section" id="stack" data-name="Stack" aria-labelledby="stack-title">
     <div class="wrap">
@@ -277,17 +316,20 @@ const navLinks: [string, string, string][] = [
 
   <!-- Run it -->
   <section class="section band-ink" id="run" data-tone="ink" data-name="Run it" aria-labelledby="run-title">
-    <div class="wrap run">
+    <div class="wrap s-run">
       <div class="section-head">
         <h2 class="h2" id="run-title">Run it <span class="hook">yourself</span>.</h2>
-        <p class="sub">You need Docker, and an LLM: Ollama on your machine, or an API key.</p>
+        <p class="sub">The full app needs Docker; the MCP server needs only ffmpeg. Either way, an LLM: Ollama on your machine, or an API key.</p>
       </div>
       <div class="run-body">
         <pre class="code" aria-label="Terminal commands"><code><span class="c-p">$</span> git clone {SECTRA}
 <span class="c-p">$</span> cd sectra
 <span class="c-p">$</span> cp .env.example .env   <span class="c-c"># pick your LLM and speech-to-text</span>
 <span class="c-p">$</span> docker compose up -d --build
-<span class="c-c"># then open http://localhost:5173 and paste a link</span></code></pre>
+<span class="c-c"># then open http://localhost:5173 and paste a link</span>
+
+<span class="c-c"># or, with no Docker at all, for an agent:</span>
+<span class="c-p">$</span> claude mcp add sectra -- uvx sectra-mcp</code></pre>
         <ul class="run-notes">
           <li><b>Local by default.</b> Point it at Ollama running natively, so it can use your GPU.</li>
           <li><b>Or the cloud.</b> Any OpenAI-compatible API (OpenAI, Groq, OpenRouter, vLLM, …) or Anthropic.</li>

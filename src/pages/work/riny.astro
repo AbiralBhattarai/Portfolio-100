@@ -1,0 +1,67 @@
+---
+import Project from '../../layouts/Project.astro';
+import PSection from '../../components/PSection.astro';
+import RinyFig from '../../components/graphics/RinyFig.astro';
+
+const links: [string, string, string][] = [
+  ['Overview', '#top', 'top'],
+  ['How it works', '#how', 'how'],
+  ['Bad frames', '#errors', 'errors'],
+  ['Frameworks', '#frameworks', 'frameworks'],
+  ['Stack', '#stack', 'stack more'],
+  ['Contact', '#contact', 'contact'],
+];
+---
+<Project
+  slug="riny"
+  description="riny by Abiral Bhattarai: a small Python library that validates WebSocket messages with Pydantic or msgspec, so a handler only ever sees valid, typed models. Works with FastAPI, Starlette, websockets, aiohttp and Strawberry GraphQL."
+  links={links}
+>
+  <RinyFig slot="fig" />
+
+  <PSection
+    id="how" name="How it works"
+    title='FastAPI checks your HTTP bodies. riny checks your <span class="hook">sockets</span>.'
+    sub="On a WebSocket you get a raw string, and parsing, dispatching, error replies and close codes are up to you. riny does that part."
+    rows={[
+      ['Declare once', 'Write your messages as Pydantic models (or msgspec Structs), usually a union tagged by a <code>type</code> field. That union is the socket&rsquo;s contract.'],
+      ['Iterate typed events', '<code>async for event in validate_stream(ws, RoomEvent)</code> yields only valid models, so the handler can <code>match</code> on them directly. The loop ends by itself when the client disconnects.'],
+      ['Both directions', 'Give a contract an <code>outgoing</code> schema and <code>send_model</code> checks every message before it leaves. A malformed reply is a bug in your server, and it is caught before the client sees it.'],
+      ['Compiled once', 'Validators are built once per schema and read the raw frame directly: about twice as fast as <code>json.loads</code> plus <code>model_validate</code>, and msgspec when you need more.'],
+    ]}
+  />
+
+  <PSection
+    id="errors" name="Bad frames" tone="ink"
+    title='You choose what happens to a <span class="hook">bad</span> frame.'
+    sub="A bad message never reaches your code. What the client hears back is a policy you set."
+    rows={[
+      ['Reply and keep going', 'The default: send a JSON error naming what was wrong (the field, the message, the type) and keep the socket open.'],
+      ['Drop it', 'Skip the frame without a word, for clients and queues that can&rsquo;t take a reply.'],
+      ['Close the socket', 'Close with the right code for the problem: 1007 for broken JSON, 1008 for a schema mismatch, 1003 for the wrong frame type, 1009 for a frame that is too large.'],
+      ['Limits and hooks', '<code>max_invalid_frames</code> closes a socket that keeps misbehaving, <code>on_invalid</code> gets every rejected frame for logging and metrics, and <code>error_formatter</code> shapes your own error replies.'],
+    ]}
+  />
+
+  <PSection
+    id="frameworks" name="Frameworks"
+    title='One API, five <span class="hook">frameworks</span>.'
+    sub="It works with the framework you already have installed."
+    rows={[
+      ['FastAPI and Starlette', 'Use <code>validate_stream</code> in the endpoint, <code>stream_dependency</code> as a FastAPI dependency, or <code>RinyMiddleware</code> to guard existing endpoints without changing them.'],
+      ['websockets and aiohttp', 'The same <code>validate_stream</code>, on servers and on client connections too.'],
+      ['Strawberry GraphQL', '<code>validated_subscription</code> checks what a subscription yields, without fighting Strawberry for the socket.'],
+      ['Anything else', 'Queues and pub/sub channels are just async iterables of frames, and a contract also works on its own, in tests or with a framework riny doesn&rsquo;t support.'],
+    ]}
+  />
+
+  <PSection
+    id="stack" name="Stack"
+    title='What it&rsquo;s <span class="hook">built</span> with.'
+    rows={[
+      ['Core', 'Python 3.10+, with Pydantic as the only required dependency. msgspec is an optional faster backend, used when the schemas are msgspec Structs. Fully typed, and it ships its type hints.'],
+      ['Tested', 'CI runs the tests on Python 3.10 to 3.14, and again with the lowest supported dependency versions, plus mypy and ruff.'],
+      ['Install', 'Published on <a href="https://pypi.org/project/riny/" target="_blank" rel="noopener">PyPI</a>: <code class="cmd">pip install riny</code>, or name your framework as an extra, like <code class="cmd">pip install "riny[fastapi]"</code>. MIT. Still in alpha, so the API may change.'],
+    ]}
+  />
+</Project>

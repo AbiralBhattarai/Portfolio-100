@@ -22,14 +22,14 @@ const { id, name, title, sub, rows = [], tone, side = false } = Astro.props;
   aria-labelledby={`${id}-title`}
 >
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-rise>
       <h2 class="h2" id={`${id}-title`} set:html={title} />
       {sub && <p class="sub">{sub}</p>}
     </div>
     <div class="p-body">
       {rows.length > 0 && (
         <ul class="p-rows">
-          {rows.map(([t, p]) => <li><h3>{t}</h3><p set:html={p} /></li>)}
+          {rows.map(([t, p], i) => <li data-rise style={`--r:${i}`}><h3>{t}</h3><p set:html={p} /></li>)}
         </ul>
       )}
       {Astro.slots.has('default') && <div class="p-extra"><slot /></div>}

@@ -328,3 +328,101 @@
   .door-cta { font-size: 1rem; }
   .door-arrow { width: 3.25rem; height: 3.25rem; }
 }
+
+/* ---------- Sectra, calm ----------
+   Sectra keeps its own world (black stage, lime), but at document scale: a modest
+   title, a compact list of steps beside the product mock, and no lime poster band. */
+.sectra-title, .s-hero .sectra-title { font-size: clamp(2.5rem, 4.6vw, 3.75rem); letter-spacing: -0.045em; line-height: 0.95; margin-left: 0; }
+.s-hero { padding: clamp(2.5rem, 6vh, 4rem) 0 clamp(2.5rem, 6vh, 3.5rem); }
+.s-hero-row { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+.s-hero .sub, .sectra .sub { max-width: 52ch; font-size: 1.125rem; font-weight: 400; letter-spacing: 0; line-height: 1.55; color: var(--stage-ink-2); }
+.s-hero .actions .pill { min-height: 2.6rem; padding: 0 1rem; font-size: 0.9375rem; }
+.s-facts { margin-top: 1.25rem; gap: 0.4rem; }
+.s-facts li { border-radius: 6px; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.55rem; }
+.cutter { margin-top: clamp(2rem, 5vh, 3rem); }
+.s-pipe { padding: clamp(3.25rem, 7vh, 4.75rem) 0; }
+.scrolly { margin-top: 0; align-items: start; }
+.step, .step:first-child, .step:last-child, .sectra .step, .sectra .step:first-child {
+  min-height: 0; opacity: 1; gap: 0.35rem; padding: 1rem 0; border-bottom: 1px solid var(--stage-line); justify-content: flex-start;
+}
+.step:first-child { border-top: 1px solid var(--stage-line); }
+.step h3 { font-size: 1.125rem; letter-spacing: -0.02em; line-height: 1.25; }
+.step p { font-size: 0.975rem; max-width: 46ch; }
+.step .tech { font-size: 0.75rem; }
+.stage { top: 6rem; height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 11; border-radius: 18px; }
+.s-edit { padding: clamp(3.25rem, 7vh, 4.75rem) 0; }
+.s-narr .narr { padding-block: clamp(3.25rem, 7vh, 4.75rem); }
+.specs-light { padding-top: clamp(3rem, 7vh, 4.5rem); }
+.score-q { font-size: clamp(1.1rem, 1.6vw, 1.35rem); letter-spacing: -0.025em; }
+.score-foot { margin-top: 2rem; }
+.score-foot h3 { font-size: 1.125rem; letter-spacing: -0.02em; }
+.services h3 { font-size: 1.125rem; }
+.ov-list h3 { font-size: 1.25rem; letter-spacing: -0.025em; }
+/* The scoring band: Sectra's dark stage with a lime rule, not a lime poster. */
+.sectra-page .band-signal, :root[style*="--hue"] .band-signal {
+  background: #0e0f0a; color: #f4f4f1; border-block: 1px solid #23261a;
+  --bg: #0e0f0a; --panel: #16180f; --ink: #f4f4f1; --ink-2: #b3b6a6; --line: #2a2e1f;
+  --accent: #c8ff2e; --accent-ink: #c8ff2e; --on-accent: #000; --accent-hover: #c8ff2e; --hl: #c8ff2e; --on-hl: #000;
+}
+@media (max-width: 860px) { .stage { position: relative; top: 0; } }
+.narr-title { font-size: clamp(1.75rem, 2.8vw, 2.4rem); letter-spacing: -0.035em; line-height: 1.1; }
+.edit-list li { grid-template-columns: 9rem minmax(0, 1fr); padding: 1rem 0; }
+.edit-list h3 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; color: var(--stage-ink); }
+.edit-list p { font-size: 0.975rem; }
+/* Run it: setup commands beside the notes, at the page's calm scale. */
+.s-run .code { border-radius: 14px; font-size: 0.875rem; line-height: 1.8; }
+.s-run .run-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem 3rem; margin-bottom: 1.75rem; }
+.s-run .run-notes { border-top-color: var(--line); }
+.s-run .run-notes li { font-size: 0.975rem; line-height: 1.55; }
+.s-run .run-notes li:first-child { padding-top: 0; }
+@media (max-width: 900px) { .s-run .run-body { grid-template-columns: 1fr; } }
+
+/* Notebook: the hand note and a plain serif facts line, in place of the chip row. */
+.s-hero { --pen: #c8ff2e; }
+.s-hero .p-head { margin-bottom: 0.5rem; }
+.s-facts-line { margin: 1.5rem 0 0; font-size: 1.0625rem; color: var(--stage-ink-2, #a3a3ab); max-width: 60rem; }
+
+/* ---------- Sectra on paper (light theme) ----------
+   The page flows like the other case pages: the chapters sit on the notebook paper,
+   and Sectra's black stage lives only inside its figures, printed and taped in.
+   Lime stays lime in the dark prints; on paper it deepens to olive so text stays readable. */
+:root:not([data-theme="dark"]) .sectra,
+:root:not([data-theme="dark"]) .band-signal {
+  background: transparent; color: #1b1915;
+  --stage-ink: #1b1915; --stage-ink-2: #5d574c; --stage-line: #d8d0bd; --stage-panel: #ebe5d6;
+  --ink: #1b1915; --ink-2: #5d574c; --line: #d8d0bd; --panel: #ebe5d6; --bg: #f4f0e6;
+  --signal: #5c7400; --hl: #c8ff2e; --on-hl: #000; --accent: #6f8c00; --accent-ink: #4f6400; --on-accent: #fff;
+  --pen: #2347b5;
+  border-block: 0; border-top: 1px solid #d8d0bd;
+}
+:root:not([data-theme="dark"]) .s-hero { border-top: 0; }
+:root:not([data-theme="dark"]) .sectra-title span { color: #8fb800; }
+:root:not([data-theme="dark"]) .s-hero .pill-signal { background: #c8ff2e; color: #000; }
+:root:not([data-theme="dark"]) .band-signal .score-bar i { background: #9cc400; }
+
+/* The figures: dark prints with a paper-white border. */
+:root:not([data-theme="dark"]) :is(.sectra .cutter, .sectra .stage, .sectra .rf-stage) {
+  --stage: #000; --stage-panel: #121214; --stage-line: #2a2a2e; --stage-ink: #f5f5f7; --stage-ink-2: #a3a3ab;
+  --ink: #f5f5f7; --ink-2: #a3a3ab; --line: #2a2a2e; --panel: #161618; --bg: #000;
+  --signal: #c8ff2e; --accent: #c8ff2e; --accent-ink: #c8ff2e; --on-accent: #000;
+  color: #f5f5f7; background: #0b0b0c;
+  border: clamp(0.6rem, 1.2vw, 0.9rem) solid #fffdf7; border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(60, 45, 20, 0.08), 0 18px 40px -22px rgba(60, 45, 20, 0.5);
+}
+:root:not([data-theme="dark"]) .sectra .cutter {
+  position: relative; padding: clamp(2.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2rem); transform: rotate(-0.3deg);
+}
+:root:not([data-theme="dark"]) .sectra .cutter::before,
+:root:not([data-theme="dark"]) .sectra .cutter::after {
+  content: ""; position: absolute; top: -1.6rem; width: 7rem; height: 1.7rem; z-index: 2;
+  background: rgba(236, 222, 180, 0.8); box-shadow: 0 1px 2px rgba(60, 45, 20, 0.12);
+}
+:root:not([data-theme="dark"]) .sectra .cutter::before { left: 8%; transform: rotate(-4deg); }
+:root:not([data-theme="dark"]) .sectra .cutter::after { right: 8%; transform: rotate(3deg); }
+:root:not([data-theme="dark"]) .sectra .stage { transform: rotate(0.25deg); }
+:root:not([data-theme="dark"]) .sectra .rf-stage { transform: rotate(-0.5deg); }
+:root:not([data-theme="dark"]) .sectra .tech { color: #4f6400; }
+/* Dark theme: the chapters sit on the night page too, not on separate black slabs. */
+:root[data-theme="dark"] .sectra { background: transparent; border-top: 1px solid var(--stage-line); }
+:root[data-theme="dark"] .s-hero { border-top: 0; }
+:root[data-theme="dark"] .band-signal { background: transparent; }

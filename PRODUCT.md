@@ -61,7 +61,9 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
   - Narrator: pasted stories are narrated with Kokoro TTS, with a lip-synced stick narrator (Rhubarb) over black or gameplay footage, cut into parts that fit Shorts, Reels and X.
   - It auto-posts clips to YouTube, TikTok, Instagram, X and Facebook with one click, through a browser it drives on your machine (Playwright).
   - Its async worker runs on Redis Streams with per-stage concurrency limits (downloads, ffmpeg, VAD, speech-to-text, LLM).
-  - Repo: https://github.com/AbiralBhattarai/sectra (MIT).
+  - Studio: every clip, and any dropped or linked video, opens in a layered timeline editor (layers, speed ramps, transitions, keyframes, looks, beats, templates); the preview draws what the export renders.
+  - sectra-mcp: the same engine headless as an MCP server (SQLite and an in-process queue), on PyPI as `sectra-mcp`; agents add sources, find clips, edit timelines, render frames to see the edit, export and post. URL ingest is transcript-first: captions are read and only the chosen stretches downloaded.
+  - Repo: https://github.com/AbiralBhattarai/sectra (MIT). Sectra-mcp, Retenos and Usus are listed on Awesome MCP (Abiral); Retenos is confirmed on Glama: https://glama.ai/mcp/servers/AbiralBhattarai/retenos.
   - Marketing Campaign Architect Agent: a LangGraph agent that turns a campaign prompt into a full marketing campaign.
   - It plans the campaign, researches competitors and trends on the web, and generates the campaign as structured data.
   - It pauses for human review of the plan and the competitor sites.
@@ -73,12 +75,14 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
   - Usus: workflow memory for Claude Code. A plugin (hooks, an MCP server and a skill) that logs tool calls, offers to save a repeatable multi-step task as a YAML playbook, and lets Claude follow that playbook next time with your stored preferences, asking before irreversible steps.
   - Everything stays local in `~/.usus`; secrets are redacted before logging, session logs are purged after 30 days.
   - Repo: https://github.com/AbiralBhattarai/usus (MIT, on PyPI as `usus`). Local source: `../usus`.
+  - riny: typed, validated WebSocket messages for async Python. Declare messages once as Pydantic models or msgspec Structs; handlers only see valid models; bad frames get an error reply, are dropped, or close the socket with the right code. Works with FastAPI, Starlette, websockets, aiohttp and Strawberry GraphQL; checks outgoing messages too.
+  - Repo: https://github.com/AbiralBhattarai/riny (MIT, on PyPI as `riny`, alpha).
   - Nepanglish Whisper (hackathon project, not public): Whisper fine-tuned with QLoRA on a Nepali-English code-switched dataset, including banking terms; scripts curated with AI, test audio recorded by Abiral.
   - SemanticRag: a banking chatbot for Nepali banking documents, with a FastAPI backend, Streamlit frontend, ChromaDB vector search, and Redis semantic caching.
   - Repo: https://github.com/AbiralBhattarai/SemanticRag.
   - Face_matching: a custom Siamese network that uses two identical CNNs to classify whether two faces are the same person, trained on the Olivetti faces dataset.
   - Repo: https://github.com/AbiralBhattarai/Face_matching.
-  - Malicious URL detection: a custom LSTM trained to classify URLs as malicious or benign, packaged as a Chrome extension that blocks malicious URLs.
+  - Kawach (कवच, "armour"; the malicious URL detector, page slug `malicious-url`): a custom LSTM trained to classify URLs as malicious or benign, packaged as a Chrome extension that blocks malicious URLs.
   - Repo: https://github.com/AbiralBhattarai/Malicious-URL-detection-Using-LSTM.
   - Protein_Pep_Binding_Affinity_Pred: the research behind the JACEM 2025 paper, comparing TCN, Transformer, and LSTM models for MHC-II peptide binding affinity prediction.
   - It compares regression and classification metrics, with ensemble models built for each architecture on each task.
@@ -101,8 +105,10 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
 - Main actions: Email and View CV, with equal weight. Email opens a chooser (Gmail, Outlook.com, Yahoo Mail, the visitor's mail app, or copy the address) rather than forcing the system mail app.
 - The contact line invites conversation ("Always up for talking AI, agents, open source and product."); no "hiring" or "open to work" language anywhere.
 - All outbound links and the CV open in a new tab.
-- The site is a personal portfolio. The home page keeps its original shape (Abiral, Nov 2026): the "AI × Product." headline and speech waveform, the Sectra chapter with its overview and live demo, AI × product research, the agent graph, the work rows, published research, tech specs and the timeline, then company work in small type, then contact.
-- Every personal project also has a page of its own: Sectra at `/sectra`, and `/work/<slug>/` for the marketing agent, Retenos, Usus, Nepanglish Whisper, SemanticRag, face matching, the malicious URL detector and the binding-affinity research. Each has an explanation and an authored graphic of that project's own mechanism, and ends with previous/next links so the projects form a loop.
+- The site is a personal portfolio. The home page (Abiral, Dec 2026, replacing the product-launch shape) leads with the person: "Namaste, I'm Abiral.", Email and CV, a live Kathmandu clock; then everything shipped as installable packages (Sectra, Retenos, Usus, riny) with copyable commands; then the other projects as rows led by the question each answers; the AI × product topics; about, skills and timeline; company work small; contact.
+- Home page order (user's call, 2026-12-27): hero, then featured projects as one compact section each, themed after the project (Sectra with sectra-mcp, riny, Retenos, Usus, Kawach, the marketing agent, face matching), then the research paper in its own section, then "More things I've built" rows (Nepanglish Whisper, SemanticRag), then Thinking, About, On the job, Contact. No list of every project before the sections.
+- Links to show wherever they exist: PyPI, docs (riny only: https://abiralbhattarai.github.io/riny/), and Awesome MCP listings (only Retenos's Glama URL is confirmed).
+- Every personal project also has a page of its own: Sectra at `/sectra`, and `/work/<slug>/` for the marketing agent, Retenos, Usus, riny, Nepanglish Whisper, SemanticRag, face matching, the malicious URL detector and the binding-affinity research. Each has an explanation and an authored graphic of that project's own mechanism, and ends with previous/next links so the projects form a loop.
 - The landing page gives every project a one-line overview and a way in: the work rows link to their pages, the Sectra chapter's door opens `/sectra`, and the agent and research sections link to theirs. The work rows no longer link straight out to GitHub; each page does that instead.
 - Projects with a section of their own on the home page (Sectra, the agent, the research) are not repeated in the work rows.
 - Each project page carries a fixed back button in the bottom-left corner, on screen for the whole page, returning to the section of the home page where that project is named rather than to the top.
@@ -114,7 +120,7 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
 
 - Name: Abiral Bhattarai.
 - Title: Jr. AI/ML Engineer.
-- Visual direction pinned by Abiral: "applesque with focus on bold fonts"; "what a really creative web designer's website looks like"; not generic.
+- Visual direction pinned by Abiral (Dec 2026, replacing the earlier "applesque" pin, which he freed): "https://www.aihero.dev/ sm like this but with a bit more personality". A dark, hairline-panel engineer's site with one warm accent, plus personal Kathmandu details.
 - The site must read as a portfolio, not a product landing page (Abiral, Nov 2026): the person comes first, each project is a case study, and no project is sold with marketing copy.
 
 ## Evidence on Hand

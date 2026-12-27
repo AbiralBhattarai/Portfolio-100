@@ -6,8 +6,9 @@ import Contact from '../components/Contact.astro';
 import NextProject from '../components/NextProject.astro';
 import BackButton from '../components/BackButton.astro';
 import '../styles/project.css';
-import { to, arrow, right } from '../lib/site';
-import { project, num } from '../lib/projects';
+import { to, arrow } from '../lib/site';
+import { arrowCurve, underline } from '../lib/marks';
+import { project } from '../lib/projects';
 
 interface Props {
   slug: string;
@@ -19,7 +20,8 @@ interface Props {
 }
 const { slug, description, links, note } = Astro.props;
 const p = project(slug);
-const n = num(slug);
+const kinds = p.kind.split(' · ');
+const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.75" stroke="currentColor" stroke-width="1.4"/><path d="M10.75 5.25V3.5A1.25 1.25 0 0 0 9.5 2.25h-6A1.25 1.25 0 0 0 2.25 3.5v6a1.25 1.25 0 0 0 1.25 1.25h1.75" stroke="currentColor" stroke-width="1.4"/></svg>';
 ---
 <Base
   title={`${p.title} — a project by Abiral Bhattarai`}
@@ -27,33 +29,49 @@ const n = num(slug);
   path={`/work/${slug}/`}
   links={links}
   home={to('/')}
+  hue={p.hue}
 >
   <BackButton slug={slug} title={p.title} />
 
   <section class="section p-hero" id="top" data-name={p.title} aria-labelledby="p-title">
+    <div class="p-wash" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 class="display p-title" id="p-title"><span class="p-n">{n}</span>{p.title}<span class="p-dot">.</span></h1>
+      <div class="p-head">
+        <h1 class="display p-title" id="p-title">{p.title}<span class="p-dot">.</span></h1>
+        <p class="p-hand hand"><span class="mark mark-arrow" aria-hidden="true" set:html={arrowCurve} />{p.note}</p>
+      </div>
+      <p class="p-kinds serif">{kinds.join(' · ')}</p>
       <div class="p-hero-row">
-        <p class="sub">{p.line}</p>
+        <div class="p-lead">
+          <p class="sub">{p.line}</p>
+          <p class="p-built"><span class="hand">built with</span> {p.tags.join(', ')}</p>
+        </div>
         <div class="p-meta">
-          <p class="p-kind">{p.kind}</p>
-          <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
           <div class="p-links">
-            {p.repo && <a class="pill pill-ink" href={p.repo} target="_blank" rel="noopener">View the code <Fragment set:html={arrow} /></a>}
+            {p.repo && <a class="pill p-btn" href={p.repo} target="_blank" rel="noopener">View the code <Fragment set:html={arrow} /></a>}
             {p.paper && <a class="pill pill-line" href={p.paper} target="_blank" rel="noopener">Read the paper <Fragment set:html={arrow} /></a>}
-            {p.pypi && <a class="pill pill-line" href={p.pypi} target="_blank" rel="noopener">View on PyPI <Fragment set:html={arrow} /></a>}
+            {p.docs && <a class="pill pill-line" href={p.docs} target="_blank" rel="noopener">Docs <Fragment set:html={arrow} /></a>}
+            {p.pypi && <a class="pill pill-line" href={p.pypi} target="_blank" rel="noopener">PyPI <Fragment set:html={arrow} /></a>}
+            {p.awesome && <a class="pill pill-line" href={p.awesome} target="_blank" rel="noopener">On Awesome MCP <Fragment set:html={arrow} /></a>}
+            {p.listing && <a class="pill pill-line" href={p.listing[1]} target="_blank" rel="noopener">On {p.listing[0]} <Fragment set:html={arrow} /></a>}
           </div>
           {p.install && (
             <dl class="p-install" aria-label="Install">
               {p.install.map(([where, cmd, prompt = '$']) => (
-                <div><dt>{where}</dt><dd><code><span class="p-prompt" aria-hidden="true">{prompt}</span>{cmd}</code></dd></div>
+                <div>
+                  <dt>{where}</dt>
+                  <dd class="h-chip">
+                    <code><span aria-hidden="true">{prompt} </span>{cmd}</code>
+                    <button type="button" data-copy-cmd={cmd} aria-label={`Copy: ${cmd}`}><Fragment set:html={copyIcon} /><span class="h-copied" aria-live="polite"></span></button>
+                  </dd>
+                </div>
               ))}
             </dl>
           )}
           {note && <p class="p-note">{note}</p>}
         </div>
       </div>
-      <figure class="p-fig">
+      <figure class="p-fig p-print" data-rise>
         <slot name="fig" />
       </figure>
     </div>
