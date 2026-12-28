@@ -1,6 +1,7 @@
 ---
 import Project from '../../layouts/Project.astro';
 import PSection from '../../components/PSection.astro';
+import Shot from '../../components/Shot.astro';
 import PeptideFig from '../../components/graphics/PeptideFig.astro';
 import { PAPER, arrow } from '../../lib/site';
 
@@ -21,7 +22,7 @@ const links: [string, string, string][] = [
 
   <PSection
     id="question" name="Question"
-    title='Will this peptide <span class="hook">bind</span>?'
+    title='The question'
     sub="MHC-II molecules show peptides to the immune system. Predicting which ones bind helps find epitopes."
     rows={[
       ['Two sequences in', 'Each example pairs a peptide with the pseudo-sequence of an MHC-II allele. Both are tokenized with the ESM-2 protein tokenizer.'],
@@ -31,23 +32,28 @@ const links: [string, string, string][] = [
 
   <PSection
     id="models" name="Models" tone="ink"
-    title='Three <span class="hook">architectures</span>, compared.'
+    title='The models'
     rows={[
       ['LSTM', 'Reads residues in order, carrying memory along the sequence.'],
       ['TCN', 'Stacks dilated 1D convolutions with residual connections, so each layer sees a wider span.'],
       ['Transformer', 'An encoder with positional encoding, where every residue attends to every other.'],
       ['Ensembles', 'For each architecture and each task an ensemble was built, and all were compared on regression and classification metrics. Hyperparameters were searched with Optuna.'],
     ]}
-  />
+  >
+    <div class="p-shots">
+      <Shot blend src="/images/binding/tcn-predicted.webp" w={846} h={547} alt="Scatter plot of predicted against actual binding affinity on the test set, clustered along the diagonal" caption="Predicted against actual affinity for the TCN ensemble on the test set." />
+      <Shot blend src="/images/binding/tcn-density.webp" w={802} h={547} alt="Density plot of the same predictions, darkest near zero and stretching along the diagonal" caption="The same predictions as a density plot. Both are straight from the notebook." />
+    </div>
+  </PSection>
 
   <section class="section" id="paper" data-name="Paper" aria-labelledby="paper-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2" id="paper-title"><span class="hook">Published</span> in JACEM.</h2>
+        <h2 class="h2" id="paper-title">The paper</h2>
       </div>
       <div class="paper">
         <div>
-          <p class="paper-title">Comparative Study of Deep Learning Models for MHC-II and Epitope Binding Affinity Prediction</p>
+          <p class="paper-title">Comparative Analysis of LSTM, Transformer, and TCN in Predicting Peptide-MHC Class II Binding Affinity</p>
           <p class="paper-meta">JACEM · 2025 · doi:10.3126/jacem.v11i1.84250</p>
         </div>
         <div class="paper-side">

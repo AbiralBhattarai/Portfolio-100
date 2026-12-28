@@ -1,7 +1,17 @@
 ---
 import Project from '../../layouts/Project.astro';
 import PSection from '../../components/PSection.astro';
+import Output from '../../components/Output.astro';
 import RinyFig from '../../components/graphics/RinyFig.astro';
+
+const session = String.raw`> {"type":"chat","room":"kathmandu","text":"namaste"}
+< kathmandu: namaste
+> {"type":"chat","room":"kathmandu"}
+< {"type": "error", "code": "validation_error", "message": "Frame failed schema validation", "errors": [{"loc": ["chat", "text"], "msg": "Field required", "type": "missing"}]}
+> {"type":"presence","user_id":"abiral","status":"online"}
+< abiral is online
+> not json
+< {"type": "error", "code": "invalid_json", "message": "Frame is not valid JSON", "errors": [{"loc": [], "msg": "Invalid JSON: expected ident at line 1 column 2", "type": "json_invalid"}]}`;
 
 const links: [string, string, string][] = [
   ['Overview', '#top', 'top'],
@@ -21,8 +31,8 @@ const links: [string, string, string][] = [
 
   <PSection
     id="how" name="How it works"
-    title='FastAPI checks your HTTP bodies. riny checks your <span class="hook">sockets</span>.'
-    sub="On a WebSocket you get a raw string, and parsing, dispatching, error replies and close codes are up to you. riny does that part."
+    title='Why I made it'
+    sub="FastAPI checks your HTTP bodies, but on a WebSocket you get a raw string, and parsing, dispatching, error replies and close codes are up to you. riny does that part."
     rows={[
       ['Declare once', 'Write your messages as Pydantic models (or msgspec Structs), usually a union tagged by a <code>type</code> field. That union is the socket&rsquo;s contract.'],
       ['Iterate typed events', '<code>async for event in validate_stream(ws, RoomEvent)</code> yields only valid models, so the handler can <code>match</code> on them directly. The loop ends by itself when the client disconnects.'],
@@ -32,8 +42,8 @@ const links: [string, string, string][] = [
   />
 
   <PSection
-    id="errors" name="Bad frames" tone="ink"
-    title='You choose what happens to a <span class="hook">bad</span> frame.'
+    id="errors" side name="Bad frames" tone="ink"
+    title='What happens to a bad frame'
     sub="A bad message never reaches your code. What the client hears back is a policy you set."
     rows={[
       ['Reply and keep going', 'The default: send a JSON error naming what was wrong (the field, the message, the type) and keep the socket open.'],
@@ -41,11 +51,13 @@ const links: [string, string, string][] = [
       ['Close the socket', 'Close with the right code for the problem: 1007 for broken JSON, 1008 for a schema mismatch, 1003 for the wrong frame type, 1009 for a frame that is too large.'],
       ['Limits and hooks', '<code>max_invalid_frames</code> closes a socket that keeps misbehaving, <code>on_invalid</code> gets every rejected frame for logging and metrics, and <code>error_formatter</code> shapes your own error replies.'],
     ]}
-  />
+  >
+    <Output text={session} label="Messages sent to a riny server and its replies" caption="The quick start server from the README. > is what I sent, < is what came back." />
+  </PSection>
 
   <PSection
     id="frameworks" name="Frameworks"
-    title='One API, five <span class="hook">frameworks</span>.'
+    title='Frameworks it works with'
     sub="It works with the framework you already have installed."
     rows={[
       ['FastAPI and Starlette', 'Use <code>validate_stream</code> in the endpoint, <code>stream_dependency</code> as a FastAPI dependency, or <code>RinyMiddleware</code> to guard existing endpoints without changing them.'],
@@ -57,7 +69,7 @@ const links: [string, string, string][] = [
 
   <PSection
     id="stack" name="Stack"
-    title='What it&rsquo;s <span class="hook">built</span> with.'
+    title='What it&rsquo;s built with'
     rows={[
       ['Core', 'Python 3.10+, with Pydantic as the only required dependency. msgspec is an optional faster backend, used when the schemas are msgspec Structs. Fully typed, and it ships its type hints.'],
       ['Tested', 'CI runs the tests on Python 3.10 to 3.14, and again with the lowest supported dependency versions, plus mypy and ruff.'],

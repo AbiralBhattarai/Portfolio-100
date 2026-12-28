@@ -29,7 +29,7 @@
 .backfab[data-tone="stage"] { background: var(--signal); color: var(--on-signal); border-color: transparent; }
 .backfab[data-tone="ink"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .backfab[data-tone="signal"] { background: #000; color: #fff; border-color: transparent; }
-.backfab[data-tone="invert"] { background: #ffffff; color: var(--accent); border-color: transparent; }
+.backfab[data-tone="invert"] { background: #ffffff; color: #15171c; border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .backfab, .backfab-ico svg { transition: none; } }
 /* On phones it collapses to a round icon, the same size as the jump button, so
    it covers as little of the text as possible while scrolling. */
@@ -52,7 +52,6 @@
   font-size: max(0.8125rem, 0.16em); color: var(--accent-ink);
   vertical-align: 0.42em; margin-right: 0.5em;
 }
-.p-dot { color: var(--accent); }
 .p-hero-row {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem 4rem; align-items: start;
@@ -382,7 +381,7 @@
 /* A person decides: ultramarine, as everywhere on the site. */
 .rl-you {
   font-family: var(--font); font-size: 0.75rem; font-weight: 700;
-  background: var(--accent); color: #fff; padding: 0.1rem 0.55rem; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); padding: 0.1rem 0.55rem; border-radius: 999px;
 }
 .rl-q { color: #ffc54f; }
 .rl-ask b { color: #fff; font-weight: 400; }
@@ -541,7 +540,6 @@
   background: radial-gradient(52rem 30rem at 78% -6%, color-mix(in oklab, var(--hue) 30%, transparent), transparent 70%);
 }
 .p-title { font-size: clamp(3.5rem, 12vw, 11.5rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.86; }
-.p-dot { color: var(--hue); }
 .p-kinds { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
 .p-kinds span { font-family: var(--mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.55rem; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-2); }
 .p-kinds span:first-child { background: var(--hue); border-color: var(--hue); color: #0b0b0c; }
@@ -564,7 +562,6 @@
 .section-head { margin-bottom: clamp(2.25rem, 6vh, 3.75rem); }
 .p-rows { border-top: 1px solid var(--line); }
 .p-rows h3 { font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-weight: 800; letter-spacing: -0.035em; }
-.p-rows h3::before { content: ""; display: inline-block; width: 0.38em; height: 0.38em; margin-right: 0.5em; border-radius: 50%; background: var(--hue); vertical-align: 0.12em; }
 .p-rows code.cmd { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
 .p-prompt { color: var(--hue-ink); }
 .p-more-grid { border-top: 1px solid var(--line); }
@@ -581,8 +578,8 @@
 .section-head { gap: 0.7rem; margin-bottom: clamp(1.5rem, 4vh, 2.25rem); max-width: 46rem; }
 .h2 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
 .sub { font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
-.h2 .hook, .js:not(.still) .h2 .hook, .js:not(.still) .h2 .hook.in { background: none; color: var(--hue-ink); transition: none; }
-.band-signal .h2 .hook, .js:not(.still) .band-signal .h2 .hook.in { color: inherit; background: none; }
+
+
 
 .p-hero { padding-top: clamp(2.5rem, 6vh, 4rem); padding-bottom: clamp(2.5rem, 6vh, 3.5rem); }
 .p-wash { height: 24rem; background: radial-gradient(40rem 18rem at 80% -10%, color-mix(in oklab, var(--hue) 16%, transparent), transparent 70%); }
@@ -608,50 +605,24 @@
 .band-ink, :root[data-theme="dark"] .band-ink { border-block: 1px solid var(--line); }
 
 /* The contact block on case pages: small, no giant name. */
-:root:not(:has(#h-title)) .bigname { display: none; }
 :root:not(:has(#h-title)) .contact { padding-top: clamp(3rem, 7vh, 4.5rem); }
 :root:not(:has(#h-title)) .contact-title { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.1; }
 .paper-title { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.03em; line-height: 1.15; max-width: 34ch; }
 
 /* ---------- Case pages, notebook ----------
    The project pages share the home page's notebook: paper ground, a serif kind line,
-   a handwritten margin note with a pen arrow, the figure as a taped-in print, and hook
-   words underlined by hand in the pen. */
+   and the figure as a taped-in print. */
 .p-wash { display: none; }
 .p-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 2.5rem; }
-.p-hand { position: relative; margin: 0 0 0.35rem 3.5rem; font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.2; transform: rotate(-2deg); max-width: 22ch; }
-.p-hand .mark-arrow { width: 3.2rem; height: 2.6rem; left: -3.6rem; top: -0.9rem; transform: scaleX(-1) rotate(-12deg); }
 .p-kinds.serif { display: block; margin-top: 0.9rem; font-size: 1.125rem; color: var(--ink-2); }
 .p-built { font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); max-width: 52ch; }
-.p-built .hand { font-size: 1.15rem; margin-right: 0.25rem; }
 .p-btn { color: #0b0b0c; }
 
-/* The figure: a print with a white border, two bits of tape, a hair off straight. */
-.p-print {
-  position: relative; padding: clamp(0.75rem, 1.6vw, 1.1rem); border: 0; border-radius: 0;
-  background: #fffdf7; transform: rotate(-0.35deg);
-  box-shadow: 0 1px 1px rgba(60, 45, 20, 0.08), 0 18px 40px -22px rgba(60, 45, 20, 0.45);
-}
-.p-print::before, .p-print::after {
-  content: ""; position: absolute; top: -0.8rem; width: 7rem; height: 1.7rem; z-index: 2;
-  background: rgba(236, 222, 180, 0.72); box-shadow: 0 1px 2px rgba(60, 45, 20, 0.12);
-}
-.p-print::before { left: 8%; transform: rotate(-4deg); }
-.p-print::after { right: 8%; transform: rotate(3deg); }
-:root[data-theme="dark"] .p-print { background: #1a1a1d; box-shadow: none; border: 1px solid #2a2a2f; }
-:root[data-theme="dark"] .p-print::before, :root[data-theme="dark"] .p-print::after { background: rgba(200, 190, 160, 0.25); }
+/* The figure sits straight on the page, no tape and no tilt. */
+.p-print { padding: clamp(0.75rem, 1.6vw, 1.1rem); border: 1px solid var(--line); border-radius: 16px; background: #ffffff; }
+:root[data-theme="dark"] .p-print { background: #1a1a1d; border-color: #2a2a2f; }
+.p-print:has(> .shot-fig) { padding: 0; border: 0; background: none; }
 
-/* Hook words: underlined by hand, in the pen. */
-.h2 .hook, .js:not(.still) .h2 .hook, .js:not(.still) .h2 .hook.in { position: relative; color: inherit; background: none; }
-.h2 .hook::after {
-  content: ""; position: absolute; left: -2%; right: -3%; bottom: -0.16em; height: 0.28em; background: var(--pen-mark);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 3, 70 12, 110 7 C 140 4, 170 6, 197 10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 3, 70 12, 110 7 C 140 4, 170 6, 197 10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-}
-.band-signal .h2 .hook::after { background: currentColor; }
-
-/* Bands: a slightly darker sheet of the same paper (light theme only). */
-:root:not([data-theme="dark"]) .band-ink { background: color-mix(in oklab, var(--hue, var(--accent)) 5%, #ece6d7); --bg: color-mix(in oklab, var(--hue, var(--accent)) 5%, #ece6d7); --panel: #f7f3ea; --line: #d6cdb9; --ink: #1b1915; --ink-2: #5d574c; border-block: 1px solid #d8d0bd; color: #1b1915; }
-.p-rows { border-top-color: var(--ink); }
-.p-more-title .p-dot { color: var(--hue); }
-@media (max-width: 640px) { .p-hand { margin-left: 3rem; } }
+/* Screenshots inside a chapter. */
+.p-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 760px) { .p-shots { grid-template-columns: minmax(0, 1fr); } }

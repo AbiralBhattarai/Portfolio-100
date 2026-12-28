@@ -1,6 +1,4 @@
-/* Hand: Kalam (OFL), for margin notes. Serif: Newsreader (OFL), italic for numbers and asides, upright for the academic page. */
-@font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: url("/fonts/kalam-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212; }
-@font-face { font-family: "Kalam"; font-weight: 700; font-display: swap; src: url("/fonts/kalam-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212; }
+/* Serif: Newsreader (OFL), italic for numbers and asides, upright for the academic page. */
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
 @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); }
 @font-face {
@@ -37,21 +35,20 @@
 }
 
 /* ---------- Tokens ---------- */
-/* Light: white paper, near-black ink, marigold for every action. Marigold is too
-   light for text on white, so text and marks use the deepened --accent-ink. */
+/* Light: cool white paper, near-black ink, and one soft yellow for buttons and underlines. */
 :root {
   --bg: #ffffff;
-  --panel: #f6f5f2;
+  --panel: #f3f5f7;
   --ink: #0b0b0c;
   --ink-2: #4a4a52;
-  --line: #e3e2de;
-  --accent: #ffb627;
-  --accent-ink: #9a5800;
-  --accent-hover: #ffc54f;
-  --on-accent: #1a1206;
+  --line: #dfe3e8;
+  --accent: #ffd45c;
+  --accent-ink: #15171c;
+  --accent-hover: #ffc935;
+  --on-accent: #15171c;
   --hl: var(--accent);
-  --on-hl: #1a1206;
-  --accent-on-black: #ffb627;
+  --on-hl: var(--on-accent);
+  --accent-on-black: #ffd45c;
   --signal: #c8ff2e;
   --stage: #000000;
   --stage-panel: #121214;
@@ -60,12 +57,9 @@
   --stage-ink-2: #a3a3ab;
   --on-signal: #000000;
   --bar-dim: #3a3a40;
-  /* The one vivid field on the site: marigold into vermilion into magenta. */
-  --glow: linear-gradient(160deg, #ffc23a 0%, #ff7a1f 38%, #ff3d4f 66%, #e0338f 100%);
 
   --font: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --mono: "Fragment Mono", ui-monospace, monospace;
-  --hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
@@ -80,16 +74,17 @@
 }
 
 :root[data-theme="dark"] {
-  /* Night: a near-black desk, hairline panels, marigold actions. */
-  --pen: #ffc54f; --pen-mark: #ffc54f;
+  /* Night: a near-black desk, hairline panels, yellow actions. */
+  --pen: #ffd45c; --pen-mark: #ffd45c;
   --bg: #0b0b0c;
   --panel: #131315;
   --ink: #f4f4f1;
   --ink-2: #b3b3ba;
   --line: #26262b;
-  --accent: #ffb627;
-  --accent-ink: #ffb627;
-  --accent-hover: #ffc54f;
+  --accent: #ffd45c;
+  --accent-ink: #ffd45c;
+  --accent-hover: #ffe08a;
+  --on-accent: #0b0b0c;
   --stage: #000000;
   --stage-panel: #121214;
   color-scheme: dark;
@@ -123,7 +118,7 @@ a { color: inherit; text-decoration: none; }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -217,15 +212,17 @@ input, textarea { caret-color: var(--accent); }
 }
 .nav[data-skin="stage"] .brand-mark .c { fill: var(--bar); }
 .nav[data-skin="invert"] {
-  --bg: var(--accent); --ink: #ffffff; --ink-2: rgba(255, 255, 255, 0.82); --line: rgba(255, 255, 255, 0.28);
+  --bg: var(--accent); --ink: #15171c; --ink-2: rgba(21, 23, 28, 0.82); --line: rgba(21, 23, 28, 0.28);
   --bar: #ffffff;
 }
 .nav[data-skin="ink"] {
   --bg: #000000; --ink: #ffffff; --ink-2: var(--stage-ink-2); --line: var(--stage-line);
   --bar: var(--accent-on-black);
 }
+/* On a dark bar every word is white, including the Academic button, whose --pen is dark on paper. */
+.nav:is([data-skin="stage"], [data-skin="ink"]) { --ink: #ffffff; --ink-2: #ffffff; --pen: #ffffff; }
 .nav[data-skin="signal"] {
-  --bg: var(--signal); --ink: #000000; --ink-2: rgba(0, 0, 0, 0.72); --line: rgba(0, 0, 0, 0.22);
+  --pen: #000000; --bg: var(--signal); --ink: #000000; --ink-2: rgba(0, 0, 0, 0.72); --line: rgba(0, 0, 0, 0.22);
   --bar: #000000;
 }
 .nav:is([data-skin="invert"], [data-skin="ink"], [data-skin="signal"]) .brand-mark .c { fill: var(--bar); }
@@ -405,7 +402,6 @@ input, textarea { caret-color: var(--accent); }
   font-size: clamp(2.4rem, 12vw, 4rem); font-weight: 850; letter-spacing: -0.045em; line-height: 1;
   text-decoration: none;
 }
-.sheet-links span { font-family: var(--mono); font-size: 0.875rem; font-weight: 400; letter-spacing: 0; color: var(--accent-ink); }
 .sheet-links a:active { color: var(--accent-ink); }
 @media (prefers-reduced-motion: no-preference) {
   .sheet-links a { opacity: 0; transform: translateY(10px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
@@ -508,7 +504,7 @@ input, textarea { caret-color: var(--accent); }
 .band-ink {
   background: #000; color: #fff;
   --bg: #000; --panel: #161618; --ink: #ffffff; --ink-2: #b4b4bc; --line: var(--stage-line);
-  --accent-ink: var(--accent-on-black); --decide: var(--accent); --on-decide: #fff;
+  --accent-ink: var(--accent-on-black); --decide: var(--accent); --on-decide: var(--on-accent);
   --hl: #ffffff; --on-hl: #000;
 }
 .band-ink .paper-meta { color: var(--accent-on-black); }
@@ -536,7 +532,6 @@ input, textarea { caret-color: var(--accent); }
   --hl: var(--signal); --on-hl: var(--on-signal);
 }
 .sectra-title { font-size: clamp(5rem, 17vw, 15rem); }
-.sectra-title span { color: var(--signal); }
 .sectra .sub { color: var(--stage-ink); max-width: 22ch; }
 .sectra-head { display: grid; gap: 2rem; padding-top: clamp(6rem, 14vh, 10rem); }
 .sectra-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
@@ -948,25 +943,18 @@ a.row:hover h3 { color: var(--accent-ink); }
 }
 
 /* ---------- Contact ---------- */
-.contact { padding: clamp(5rem, 12vh, 8rem) 0 0; border-top: 1px solid var(--line); }
-.contact-box {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1px;
-  background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
-}
-.contact-box > * { background: var(--panel); padding: clamp(1.75rem, 4vw, 3rem); }
-.contact-title { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
-.contact .lede { color: var(--ink-2); margin-top: 1.25rem; max-width: 38ch; font-size: 1.125rem; line-height: 1.5; }
-.contact-side { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+.contact { padding: clamp(3rem, 8vh, 5rem) 0 0; }
+.contact-title { font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.08; }
+.contact-mail { margin: 1.75rem 0 1.5rem; }
+.contact .lede { color: var(--ink-2); margin-top: 0.8rem; max-width: 52ch; font-size: 1.125rem; line-height: 1.5; }
 .mail {
   display: inline-block; font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -0.03em;
   overflow-wrap: anywhere; --wave-color: var(--accent);
 }
 .mail:hover { color: var(--accent-ink); }
-.contact .actions { margin-top: 0; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9375rem; }
 .contact-links a { color: var(--ink-2); }
 .contact-links a:hover { color: var(--ink); }
-@media (max-width: 820px) { .contact-box { grid-template-columns: 1fr; } }
 .foot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem;
   margin-top: clamp(3rem, 8vh, 5rem);
@@ -1009,23 +997,7 @@ a.row:hover h3 { color: var(--accent-ink); }
 .jump[data-tone="stage"] { background: var(--signal); color: var(--on-signal); border-color: transparent; }
 .jump[data-tone="ink"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .jump[data-tone="signal"] { background: #000; color: #fff; border-color: transparent; }
-.jump[data-tone="invert"] { background: #ffffff; color: var(--accent); border-color: transparent; }
-
-/* Headline hook words: knocked out of a solid block that wipes in from the left */
-.h2 .hook {
-  background-image: linear-gradient(var(--hl), var(--hl));
-  background-repeat: no-repeat;
-  background-position: 0 58%;
-  background-size: 100% 86%;
-  color: var(--on-hl);
-  padding: 0 0.12em;
-  margin: 0 0.02em;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .js:not(.still) .h2 .hook { background-size: 0% 86%; color: inherit; transition: background-size 0.7s var(--ease) 0.15s, color 0.25s linear 0.45s; }
-  .js:not(.still) .h2 .hook.in { background-size: 100% 86%; color: var(--on-hl); }
-}
+.jump[data-tone="invert"] { background: #ffffff; color: #15171c; border-color: transparent; }
 
 /* Email chooser: webmail compose links instead of forcing the system mail app */
 .mailpick {
@@ -1095,7 +1067,6 @@ a.row:hover h3 { color: var(--accent-ink); }
   .paper { gap: 2rem; }
   .row h3 { font-size: clamp(1.6rem, 8vw, 2.2rem); }
   .tl h3 { font-size: 1.2rem; }
-  .contact-title { font-size: clamp(3rem, 14vw, 4.5rem); }
   .mail { font-size: clamp(1.3rem, 6.4vw, 1.75rem); }
   .foot ul { gap: 0.75rem 1.25rem; }
   .section { padding: clamp(4.5rem, 11vh, 6rem) 0; }
@@ -1103,7 +1074,7 @@ a.row:hover h3 { color: var(--accent-ink); }
 
 /* ---------- Nav, flat ----------
    One quiet bar on every page: it stays a full-width hairline bar past the hero
-   instead of lifting into a floating pill, and the Resume button is marigold. */
+   instead of lifting into a floating pill, and the CV button takes the accent. */
 .nav.float { background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom-color: var(--line); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
 .nav.float .nav-in { transform: none; width: 100%; max-width: var(--max); padding: 0 var(--pad); border-radius: 0; border-color: transparent; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .nav-cv { background: var(--accent); color: var(--on-accent); border-radius: 10px; }
@@ -1113,12 +1084,6 @@ a.row:hover h3 { color: var(--accent-ink); }
 
 /* ---------- Shared: buttons, chips, the big name, rise-in ---------- */
 .pill { border-radius: 12px; }
-.bigname {
-  margin-top: clamp(4rem, 10vh, 7rem); white-space: nowrap; overflow: hidden;
-  font-size: clamp(3rem, 13.2vw, 13.5rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.8;
-  color: var(--ink); margin-inline: -0.04em; padding-bottom: 0.06em;
-}
-.bigname span { color: var(--hue, var(--accent)); }
 .contact .foot { margin-top: 1.5rem; }
 
 /* Install chips: one command, one copy button (home and project pages). */
@@ -1158,23 +1123,15 @@ a.row:hover h3 { color: var(--accent-ink); }
 .h2 { font-size: clamp(2.4rem, 5.6vw, 4.75rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
 .display { font-weight: 800; }
 .sub { font-size: clamp(1.15rem, 1.7vw, 1.4rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
-.h2 .hook {
-  background-image: linear-gradient(var(--hue, var(--accent)), var(--hue, var(--accent)));
-  background-position: 0 94%; background-size: 100% 0.1em;
-  color: var(--hue-ink); padding: 0; margin: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .js:not(.still) .h2 .hook { background-size: 0% 0.1em; color: inherit; transition: background-size 0.8s var(--ease) 0.15s, color 0.4s linear 0.35s; }
-  .js:not(.still) .h2 .hook.in { background-size: 100% 0.1em; color: var(--hue-ink); }
-}
+
 .tags li { border-radius: 6px; font-family: var(--mono); font-size: 0.75rem; }
 
 /* Contrast bands become a tinted panel band in the page's colour, in both themes. */
 .band-ink, :root[data-theme="dark"] .band-ink {
-  background: color-mix(in oklab, var(--hue, var(--accent)) 8%, #f6f5f2); color: #0b0b0c;
-  --bg: color-mix(in oklab, var(--hue, var(--accent)) 8%, #f6f5f2); --panel: #ffffff;
-  --ink: #0b0b0c; --ink-2: #4a4a52; --line: #dcdbd6; --accent-ink: var(--hue-ink);
-  border-block: 1px solid #e3e2de;
+  background: color-mix(in oklab, var(--hue, var(--accent)) 8%, #f3f5f7); color: #0b0b0c;
+  --bg: color-mix(in oklab, var(--hue, var(--accent)) 8%, #f3f5f7); --panel: #ffffff;
+  --ink: #0b0b0c; --ink-2: #4a4a52; --line: #d8dce2; --accent-ink: var(--hue-ink);
+  border-block: 1px solid #dfe3e8;
 }
 :root[data-theme="dark"] .band-ink {
   background: color-mix(in oklab, var(--hue, var(--accent)) 7%, #131315); color: #f4f4f1;
@@ -1184,74 +1141,81 @@ a.row:hover h3 { color: var(--accent-ink); }
 }
 .band-ink [style*="--hue"], .band-ink { --hue-ink: color-mix(in oklab, var(--hue, var(--accent)) 52%, #000); }
 :root[data-theme="dark"] .band-ink, :root[data-theme="dark"] .band-ink [style*="--hue"] { --hue-ink: var(--hue, var(--accent)); }
-/* On a band filled with the page's colour, the hook word is set in the band's ink. */
-.band-signal .h2 .hook, .js:not(.still) .band-signal .h2 .hook.in { color: #000; background-image: linear-gradient(#000, #000); }
+
 
 /* The nav brand: the portrait on its marigold ground, beside the name. */
 .brand .face-badge { width: 2.75rem; height: 2.75rem; flex: none; transition: transform 0.35s var(--ease); }
 .brand:hover .face-badge { transform: rotate(-8deg) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .brand .face-badge { transition: none; } }
 .fb-ground { fill: #ffb627; }
-.fb-ink, .fb-shirt { fill: #1b1915; }
-:root[data-theme="dark"] .fb-shirt { fill: #4a453b; }
-.fb-skin { fill: #fffdf7; }
+.fb-ink, .fb-shirt { fill: #15171c; }
+:root[data-theme="dark"] .fb-shirt { fill: #444a55; }
+.fb-skin { fill: #ffffff; }
 /* Where the bar is too tight for both, the character stands in for the name. */
 @media (min-width: 961px) and (max-width: 1100px) { .nav-in { gap: 0.75rem; } .nav-links { gap: 0; } .nav-links a { padding-inline: 0.5rem; } }
 @media (max-width: 430px), (min-width: 481px) and (max-width: 620px), (min-width: 961px) and (max-width: 1240px) {
   .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-/* The closing name: sized to always fit on one line inside the page width, with room
-   for the descenders and the final stop, so it is never clipped. */
-.bigname {
-  font-size: 12.9cqi; line-height: 0.95; overflow: visible; white-space: nowrap;
-  padding-bottom: 0.08em; margin-inline: 0;
-}
 
-.contact > .wrap { container-type: inline-size; }
 
 /* ---------- Paper ----------
-   The default ground is warm paper: a notebook page with a faint lokta grain, ink-black
-   type with handwriting in ink and drawn marks in marigold (--pen-mark). */
+   Plain cool-white paper. Underlines and buttons are a soft sunflower yellow; text on it is always ink. */
 :root:not([data-theme="dark"]) {
-  --bg: #f4f0e6; --panel: #ebe5d6; --ink: #1b1915; --ink-2: #5d574c; --line: #d8d0bd;
-  --accent-ink: #9a5800; --pen: #1b1915; --pen-mark: #ffab00;
+  --bg: #f6f7f9; --panel: #e9ecf0; --ink: #15171c; --ink-2: #525863; --line: #d4d9e0;
+  --accent-ink: #15171c; --pen: #15171c; --pen-mark: #f2b705;
 }
 body { background-color: var(--bg); }
-:root:not([data-theme="dark"]) body {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='1200'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.01 0.09' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.06'/%3E%3C/svg%3E");
-}
-.hand { font-family: var(--hand); font-weight: 400; letter-spacing: 0; color: var(--pen); }
 .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
-/* ---------- Hand marks ---------- */
-.mark { position: absolute; pointer-events: none; color: var(--pen-mark); }
-.mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.marks-on .mark path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.2s; }
-.marks-on .mark.drawn path { stroke-dashoffset: 0; }
-.marks-on .mark.drawn path + path { transition-delay: 0.85s; transition-duration: 0.3s; }
 
 
-/* Night paper: the same lokta grain, drawn in pale fibres on the dark desk. */
-:root[data-theme="dark"] body {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='1200'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.01 0.09' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.88  0 0 0 1 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.025'/%3E%3C/svg%3E");
-}
 
-/* The grain is one big sheet, fixed to the viewport, so it never shows a tile seam. */
-body { background-repeat: no-repeat; background-size: cover; background-attachment: fixed; }
 
-/* Academic, highlighted in every navbar: handwritten, ringed in pen. */
-.nav-ac { position: relative; display: inline-grid; place-items: center; margin-left: 0.75rem; padding: 0.15rem 0.8rem; font-family: var(--hand); font-size: 1.15rem; font-weight: 700; line-height: 1; color: var(--pen); white-space: nowrap; }
-.nav-ac span { position: relative; top: 0.08em; }
-.nav-ac svg { position: absolute; inset: -0.2rem -0.15rem; width: calc(100% + 0.3rem); height: calc(100% + 0.4rem); color: var(--pen-mark); opacity: 0.85; transition: transform 0.35s var(--ease); }
-.nav-ac:hover svg { transform: rotate(-3deg) scale(1.05); }
+/* Academic, set apart in every navbar by an outline. */
+.nav-ac { display: inline-grid; place-items: center; margin-left: 0.75rem; padding: 0.4rem 0.8rem; border: 1.5px solid var(--pen-mark); border-radius: 999px; font-size: 0.9375rem; font-weight: 650; line-height: 1; color: var(--pen); white-space: nowrap; }
+.nav-ac:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .nav-ac[aria-current="page"] { color: var(--ink); }
 .nav-links + .nav-ac { margin-left: 0.5rem; }
-.sheet-links .sheet-ac { color: var(--pen); font-family: var(--hand); font-weight: 700; }
+.sheet-links .sheet-ac { color: var(--pen); }
 @media (max-width: 1100px) { .nav-ac { margin-left: auto; } .nav-links ~ .nav-ac { margin-left: 0.5rem; } }
 @media (max-width: 900px) { .nav-ac { margin-left: auto; margin-right: 0.25rem; } }
-@media (max-width: 600px) { .nav-ac { font-size: 1.05rem; padding-inline: 0.6rem; } .nav-cv { margin-left: 0.25rem; } }
+@media (max-width: 600px) { .nav-ac { font-size: 0.875rem; padding-inline: 0.65rem; } .nav-cv { margin-left: 0.25rem; } }
 @media (max-width: 380px) { .nav-ac { display: none; } }
 @media (max-width: 480px) { .nav-cv { display: none; } .nav-ac { margin-right: 0; } }
-@media (max-width: 380px) { .nav-ac { display: inline-grid; font-size: 0.98rem; padding-inline: 0.5rem; } .theme { margin-left: 0.25rem; } }
+@media (max-width: 380px) { .nav-ac { display: inline-grid; font-size: 0.8125rem; padding-inline: 0.5rem; } .theme { margin-left: 0.25rem; } }
 
+/* The way back to the portfolio, in the bar of every project page. */
+.nav-up { display: inline-flex; align-items: center; gap: 0.4rem; flex: none; padding: 0.45rem 0.75rem; border-radius: 999px; background: var(--hover); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
+.nav-up:hover { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+@media (max-width: 430px) { .nav-in:has(.nav-up) { gap: 0.4rem; } .nav-up { font-size: 0.875rem; padding-inline: 0.6rem; } }
+@media (max-width: 380px) { .nav-up-txt { display: none; } }
+/* Between tablet and laptop the bar is tight: the footer still has GitHub and LinkedIn. */
+.nav-in:has(.nav-up) .nav-links { gap: 0; }
+.nav-in:has(.nav-up) .nav-links a { padding-inline: 0.55rem; }
+@media (min-width: 961px) and (max-width: 1180px), (min-width: 1241px) and (max-width: 1340px) { .nav-in:has(.nav-up) .nav-ext { display: none; } }
+@media (min-width: 961px) and (max-width: 1040px) { .nav-in:has(.nav-up) { gap: 0.6rem; } .nav-in:has(.nav-up) .nav-links a { padding-inline: 0.4rem; } }
+@media (max-width: 960px) { .nav-links ~ .nav-ac { margin-left: auto; } }
 
+/* ---------- Screenshots ----------
+   Each sits on a soft panel mixed from the page's ground and the project's own colour. */
+:root, .card {
+  --mat: color-mix(in oklab, var(--hue, var(--accent)) 17%, #eceff4);
+  --mat-shadow: 0 1px 2px rgba(22, 30, 48, 0.1), 0 22px 44px -26px rgba(22, 30, 48, 0.5);
+}
+:root[data-theme="dark"], :root[data-theme="dark"] .card {
+  --mat: color-mix(in oklab, var(--hue, var(--accent)) 9%, #17181b);
+  --mat-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 22px 44px -26px #000;
+}
+.shot-fig { margin: 0; min-width: 0; }
+.mat { overflow: hidden; padding: clamp(0.9rem, 3.2vw, 2.5rem); border-radius: 20px; background: var(--mat); }
+.mat img { display: block; width: 100%; max-width: var(--max, none); height: auto; margin-inline: auto; border-radius: 10px; box-shadow: var(--mat-shadow); }
+.mat .on-dark, :root[data-theme="dark"] .mat .on-light { display: none; }
+:root[data-theme="dark"] .mat .on-dark { display: block; }
+.bleed .mat { padding-bottom: 0; }
+.bleed .mat img { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.blend .mat { padding: clamp(0.75rem, 2vw, 1.5rem); }
+.blend .mat img { border-radius: 0; box-shadow: none; mix-blend-mode: multiply; }
+:root[data-theme="dark"] .blend .mat img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+.shot-fig figcaption { margin-top: 0.8rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+/* The hero slot draws its own backing; a screenshot brings its own panel. */
+html .p-fig.p-print:has(> .shot-fig) { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }

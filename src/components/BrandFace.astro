@@ -1,5 +1,5 @@
 ---
-// The portrait in the navbar and on the academic card: ink on a round marigold ground,
+// The portrait in the navbar and on the academic card: ink on a round marigold ground (the only yellow on the site),
 // the same in both themes. White in the mask is ink, black is the face showing through.
 interface Props { id: string }
 const { id } = Astro.props;
@@ -19,7 +19,7 @@ const { id } = Astro.props;
     <path fill="#fff" d="M330 440c14-46 62-64 116-46l8 22c-48-8-90-2-124 24zM520 412l8-28c56-16 106-4 130 38-42-22-88-24-138-10z"/>
     {[[410, 476], [588, 472]].map(([x, y]) => (
       <g transform={`translate(${x} ${y})`}>
-        <circle cy="-3" r="24" fill="#fff"/><circle cx="8" cy="-11" r="10" fill="#000"/>
+        <g class="fb-look"><g class="fb-eye"><circle cy="-3" r="24" fill="#fff"/><circle cx="8" cy="-11" r="10" fill="#000"/></g></g>
         <path fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" d="M-44 6C-30-36 30-36 44 4"/>
       </g>
     ))}

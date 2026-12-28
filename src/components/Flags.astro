@@ -1,0 +1,32 @@
+---
+// A string of prayer flags between the intro and the work, the way they hang over
+// half the rooftops in Kathmandu. Colours keep their traditional order: blue, white,
+// red, green, yellow. Drawn in the site's pen line; they move a little, like cloth.
+const colours = ['#4f74c9', '#ffffff', '#cf5a52', '#4f9a6b', '#e9bd45'];
+const n = 20, W = 1000, sag = 34;
+const y = (x: number) => 8 + sag * 4 * (x / W) * (1 - x / W);
+const wob = [0, 1.5, -1, 2, -1.5, 0.5, 1];
+const flags = Array.from({ length: n }, (_, i) => {
+  const x = 26 + i * ((W - 70) / (n - 1)), w = 30 + wob[i % 7], h = 30 + wob[(i + 3) % 7];
+  return { x, y: y(x), w, h, dy: y(x + w) - y(x), c: colours[i % 5], i };
+});
+---
+<svg class="flags" viewBox="0 0 1000 84" fill="none" aria-hidden="true">
+  <path d={`M0 8 Q 500 ${8 + sag * 2} 1000 8`} class="flags-line" />
+  {flags.map((f) => (
+    <g transform={`translate(${f.x} ${f.y})`}>
+      <path class="flag" style={`--i:${f.i}`} fill={f.c} d={`M0 0 L${f.w} ${f.dy} Q${f.w + 1.5} ${f.h / 2} ${f.w - 1} ${f.h + f.dy} Q${f.w / 2} ${f.h + 3} 1 ${f.h} Q-1.5 ${f.h / 2} 0 0Z`} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .flags { display: block; width: 100%; height: auto; overflow: visible; }
+  .flags-line { stroke: var(--ink); stroke-width: 1.2; }
+  .flag { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; transform-origin: 50% 0; transform-box: fill-box; }
+  :global(:root[data-theme="dark"]) .flag { stroke: #0b0b0c; opacity: 0.88; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flag { animation: flutter 4.2s ease-in-out calc(var(--i) * -0.37s) infinite alternate; }
+  }
+  @keyframes flutter { from { transform: skewX(-3deg) scaleY(1); } to { transform: skewX(4deg) scaleY(0.95); } }
+</style>

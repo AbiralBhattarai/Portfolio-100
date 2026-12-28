@@ -1,6 +1,7 @@
 ---
 import Project from '../../layouts/Project.astro';
 import PSection from '../../components/PSection.astro';
+import Shot from '../../components/Shot.astro';
 import NepanglishFig from '../../components/graphics/NepanglishFig.astro';
 import QloraFig from '../../components/graphics/QloraFig.astro';
 
@@ -22,7 +23,7 @@ const links: [string, string, string][] = [
 
   <PSection
     id="problem" name="Problem"
-    title='Two languages, <span class="hook">one</span> sentence.'
+    title='The problem'
     sub="In Nepal, people switch between Nepali and English mid-sentence, especially when they talk about money."
     rows={[
       ['Code-switching', 'A sentence starts in Nepali, picks up English words like <b>account</b>, <b>balance</b> or <b>loan</b>, and ends in Nepali. A useful transcript keeps both languages.'],
@@ -32,18 +33,20 @@ const links: [string, string, string][] = [
 
   <PSection
     id="dataset" name="Dataset" tone="ink"
-    title='Building the <span class="hook">dataset</span>.'
-    sub="Training on mixed speech needs mixed data, so I built it."
+    title='The dataset'
+    sub="To train on mixed speech I needed mixed data, so I put a dataset together."
     rows={[
       ['Scripts, curated with AI', 'I used AI to draft and curate Nepanglish scripts: natural sentences that mix the two languages, with banking terms throughout.'],
       ['Test audio, recorded by me', 'I recorded the Nepali-English test audio myself, so the model is checked against real code-switched speech.'],
     ]}
-  />
+  >
+    <Shot bleed src="/images/nepanglish/recorder.webp" w={1600} h={457} alt="A small web page showing the sentence to read, half English and half Nepali, with Start recording, Stop and Save buttons" caption="The page I made to record the audio, one sentence at a time. This one asks what the criteria are for a loan top-up." />
+  </PSection>
 
   <PSection
     id="finetune" name="Fine-tune" side
-    title='Fine-tuned with <span class="hook">QLoRA</span>.'
-    sub="Teach Whisper a new way of speaking without retraining all of it."
+    title='Fine-tuning with QLoRA'
+    sub="QLoRA trains a small add-on, so Whisper itself doesn't have to be retrained."
     rows={[
       ['Frozen and quantized', 'Whisper’s own weights are loaded in 4-bit and kept frozen, which cuts the memory training needs.'],
       ['Small adapters learn', 'Low-rank adapters sit beside the model’s layers, and only they are trained.'],

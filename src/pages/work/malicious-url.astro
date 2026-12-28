@@ -1,6 +1,7 @@
 ---
 import Project from '../../layouts/Project.astro';
 import PSection from '../../components/PSection.astro';
+import Shot from '../../components/Shot.astro';
 import UrlFig from '../../components/graphics/UrlFig.astro';
 
 const links: [string, string, string][] = [
@@ -19,8 +20,8 @@ const links: [string, string, string][] = [
 
   <PSection
     id="model" name="The model"
-    title='Reading a URL in <span class="hook">order</span>.'
-    sub="A URL is a short sequence of words, so a sequence model reads it."
+    title='How it reads a URL'
+    sub="A URL is really a short sequence of words, so I used a sequence model."
     rows={[
       ['Tokens', 'Each URL is split into word tokens at its dots, slashes and dashes, mapped to numbers and padded to a fixed length.'],
       ['Embedding and LSTM', 'An embedding layer turns each token into a vector, and an LSTM reads them one after another, carrying what it has seen so far.'],
@@ -29,11 +30,13 @@ const links: [string, string, string][] = [
   />
 
   <PSection
-    id="extension" name="Extension" tone="ink"
-    title='Shipped as a <span class="hook">Chrome</span> extension.'
+    id="extension" side name="Extension" tone="ink"
+    title='The Chrome extension'
     rows={[
       ['Blocks the page', 'The model sits behind a Chrome extension that stops you from opening URLs it flags as malicious.'],
       ['In the repo', 'The data exploration, the training notebook, a test notebook, and the extension itself: manifest, background script and popup.'],
     ]}
-  />
+  >
+    <Shot max={317} src="/images/kawach/popup.webp" w={317} h={409} alt="The Kawach popup: a blue and white panel with a shield and an on/off switch, turned on" caption="The popup, switched on." />
+  </PSection>
 </Project>

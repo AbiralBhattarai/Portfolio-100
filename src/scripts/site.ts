@@ -20,7 +20,7 @@ const applyTheme = (next: string) => {
   void root.offsetWidth;
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switch')));
   try { localStorage.setItem('theme', next); } catch (e) {}
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0b0b0c' : '#f4f0e6'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0b0b0c' : '#f6f7f9'));
   label();
 };
 btn?.addEventListener('click', () => {
@@ -263,8 +263,8 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('scroll', () => closePick(), { passive: true });
 window.addEventListener('resize', () => closePick());
 
-// Headline hook words and [data-reveal] blocks: mark them .in when they come into view.
-const revealables = document.querySelectorAll<HTMLElement>('.hook, [data-reveal]');
+// [data-reveal] blocks: mark them .in when they come into view.
+const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]');
 if ('IntersectionObserver' in window && !still) {
   const rio = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });

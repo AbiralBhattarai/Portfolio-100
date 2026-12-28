@@ -1,0 +1,18 @@
+---
+// Text a program really printed, as it printed it. `$` and `>` lines are what was typed.
+interface Props { text: string; label: string; caption?: string }
+const { text, label, caption } = Astro.props;
+const lines = text.trim().split('\n');
+---
+<figure class="out">
+  <pre tabindex="0" aria-label={label}><code>{lines.map((l) => <span class:list={['out-l', /^[$>] /.test(l) && 'out-in']}>{l || ' '}</span>)}</code></pre>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .out { margin: 0; min-width: 0; }
+  pre { margin: 0; padding: 1.4rem 1.5rem; border-radius: 20px; background: var(--mat); color: var(--ink-2); font-family: var(--mono); font-size: 0.8125rem; line-height: 1.65; }
+  .out-l { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .out-in { color: var(--ink); font-weight: 600; }
+  .out-in:not(:first-child) { margin-top: 0.7rem; }
+  figcaption { margin-top: 0.7rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+</style>

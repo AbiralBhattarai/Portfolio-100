@@ -3,56 +3,57 @@ import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import '../styles/project.css';
 import '../styles/home.css';
-import { EMAIL, CV, GITHUB, LINKEDIN, SITE, to, arrow, right, mailIcon, dlIcon, ghIcon } from '../lib/site';
+import { EMAIL, CV, GITHUB, LINKEDIN, SITE, to, ghIcon, inIcon } from '../lib/site';
 import { project } from '../lib/projects';
-import { circle, underline, arrowCurve } from '../lib/marks';
-import SectraLoop from '../components/SectraLoop.astro';
-import AgentGraph from '../components/AgentGraph.astro';
-import RetenosFig from '../components/graphics/RetenosFig.astro';
-import UsusFig from '../components/graphics/UsusFig.astro';
-import FaceFig from '../components/graphics/FaceFig.astro';
-import UrlFig from '../components/graphics/UrlFig.astro';
-import PeptideFig from '../components/graphics/PeptideFig.astro';
+import Flags from '../components/Flags.astro';
+import { pixelFace, gray, FACE_GRID } from '../lib/faces';
+import BrandFace from '../components/BrandFace.astro';
 
-// The work, as a notebook: each project is a taped-in snapshot of its own world
-// (palette and cloth in home.css under .pc-<slug>) with a handwritten caption.
-type Item = { slug: string; Fig?: any; img?: [string, string]; meta: string; cmd?: string; q?: string; rot: number };
+// Each project is a card. Pictures are real: Sectra and Retenos are screenshots of the
+// running apps (a NASA interview and a sample deck), riny is its logo.
+type Item = { slug: string; text: string; meta: string; cmd?: string };
 const items: Item[] = [
-  { slug: 'sectra', Fig: SectraLoop, meta: 'MCP server · on PyPI · MIT', cmd: 'uvx sectra-mcp', rot: -1.6 },
-  { slug: 'riny', img: [to('/images/riny/riny-wordmark.svg'), 'riny: a cream rhino with a mint horn, beside the word riny'], meta: 'Python library · on PyPI · MIT', cmd: 'pip install riny', rot: 1.2 },
-  { slug: 'retenos', Fig: RetenosFig, meta: 'MCP server · on PyPI · GPL-3.0', cmd: 'claude mcp add retenos -- uvx retenos', rot: -0.8 },
-  { slug: 'usus', Fig: UsusFig, meta: 'MCP server and Claude Code plugin · on PyPI · MIT', cmd: 'uv tool install usus', rot: 1.5 },
-  { slug: 'malicious-url', Fig: UrlFig, meta: 'LSTM · Chrome extension', q: 'Is this link safe to click?', rot: -1.2 },
-  { slug: 'marketing-agent', Fig: AgentGraph, meta: 'Agent · LangGraph', q: 'Can an agent ask before it acts?', rot: 0.9 },
-  { slug: 'face-matching', Fig: FaceFig, meta: 'Vision · Siamese network', q: 'Are these two faces the same person?', rot: -1.4 },
+  { slug: 'sectra', meta: 'On PyPI as sectra-mcp, MIT', cmd: 'uvx sectra-mcp',
+    text: "I wanted a clipping tool and didn't want to pay what they charge for one, so I built my own. You give it a long video and it finds the parts worth posting, crops to whoever is speaking, adds captions and exports the clips, all on your own machine. It has since grown into more than a clipping tool: there's a full editor in the browser, and an MCP server so an agent can do the editing." },
+  { slug: 'riny', meta: 'Python library, on PyPI, MIT', cmd: 'pip install riny',
+    text: 'FastAPI validates your HTTP bodies, but on a WebSocket you get a raw string and have to sort it out yourself. riny does that part. You describe your messages once, and your handler only sees valid ones.' },
+  { slug: 'retenos', meta: 'MCP server, on PyPI, GPL-3.0', cmd: 'claude mcp add retenos -- uvx retenos',
+    text: 'Study something with Claude, or any MCP client, and Retenos turns it into flashcards, each with its page number and an exact quote. It remembers how far you got, so a long book never gets read twice.' },
+  { slug: 'usus', meta: 'Claude Code plugin, on PyPI, MIT', cmd: 'uv tool install usus',
+    text: 'Do a multi-step task with Claude Code once and save it. Next time Claude follows the saved playbook instead of asking you the same questions again.' },
+  { slug: 'malicious-url', meta: 'PyTorch, Chrome extension',
+    text: 'Kawach means armour in Nepali. It is an LSTM that reads a URL piece by piece and scores how likely it is to be malicious, with a Chrome extension that blocks the ones it flags.' },
+  { slug: 'marketing-agent', meta: 'LangGraph',
+    text: 'Turns one prompt into a marketing campaign. It shows you the plan before it researches anything, then lets you pick which competitor sites it reads.' },
+  { slug: 'face-matching', meta: 'PyTorch',
+    text: 'Two photos go through the same small CNN, and the distance between the results decides whether they show one person. Trained on the Olivetti faces.' },
 ];
-const work = items.map((c, i) => ({ ...c, i, p: project(c.slug) }));
+const faces = [pixelFace(11), pixelFace(11, 0.5, 0.08)];
+const rinyMark = `<svg class="riny-mark" viewBox="8 0 354 132" role="img" aria-label="riny: a cream rhino with a mint horn, beside the word riny"><g class="riny-rhino"><path d="M20 60C14 62 11 67 12 74" fill="none" stroke="#f5f3ea" stroke-width="5" stroke-linecap="round"/><path fill="#f5f3ea" d="M18 97V66C18 47 31 37 48 37C55 37 61 38 66 39L65 30C64.500 23 71 20.500 75.500 25.500L85 37C92 41 96 49 101 55C112 57 120 64 120 74C120 84 112 90 102 90H88V97C88 102 85 105 80 105H73C68 105 65 102 65 97V92C57 94.500 49 94.500 41 92V97C41 102 38 105 33 105H26C21 105 18 102 18 97Z"/><path fill="#4fe0a0" d="M102.500 49.500C107 43 108.500 35 106.500 25.500C105.900 22.600 109 21 111.200 23C121 32 125 45 121.500 59.500C116.500 54 110 50.500 102.500 49.500Z"/><circle cx="87" cy="59" r="4.500" fill="#0c2b2a"/></g><g transform="translate(152 47.500)"><g fill="none" stroke="#f5f3ea" stroke-width="15" stroke-linecap="round"><path d="M0 50V0M0 26C0 9 9 0 25 0M56 0V50M88 50V0M88 23C88 8 96 0 108 0S128 8 128 23V50M160 0V26C160 41 168 49 180 49S200 41 200 26M200 0V55C200 69 191 76 178 76H169"/></g><path fill="#4fe0a0" d="M46 -15C51 -20 53 -27 52 -35C51.700 -37.800 54.500 -39 56.500 -37.200C64 -30 67 -22 65.500 -12.500C60 -15.500 53 -16.500 46 -15Z"/></g></svg>
+`;
+const work = items.map((c) => ({ ...c, p: project(c.slug) }));
 const paper = project('binding-affinity');
 const more = [
-  { slug: 'nepanglish-whisper', q: 'Can Whisper follow how Kathmandu actually talks?' },
-  { slug: 'semantic-rag', q: 'Can a chatbot tell it has heard a question before?' },
+  { slug: 'nepanglish-whisper', text: 'Whisper, fine-tuned at a hackathon to follow people who switch between Nepali and English mid-sentence.' },
+  { slug: 'semantic-rag', text: "A chatbot for Nepali banking documents. If someone already asked the same thing in other words, it answers from its cache." },
 ].map((w) => ({ ...w, p: project(w.slug) }));
 
-const focus = [
-  ['Is AI the answer?', 'Feasibility comes before any model. I map where a model creates real value, where plain code wins, and what each AI feature costs per user before anyone builds it.'],
-  ['Cost optimization', 'Less compute per answer: dynamic audio chunking, unique-frame analysis and bounded concurrency, with the same quality.'],
-  ['Progressive tool calling', 'Agents get tools as a task needs them, not all at once, so prompts stay small and choices stay sharp.'],
-  ['Context management', 'What an agent keeps, summarizes and drops as a task grows longer.'],
-  ['Memory for MCP clients', 'MCP clients that remember across sessions and tools.'],
-];
-
 // Company work: a list of what shipped, not a showcase. The Veel lines stay
-// deliberately vague and carry no tech tags: that stack is not mine to publish.
-const company: { t: string; p: string; tags?: string[]; where: string }[] = [
-  { t: 'Audio authenticity', p: 'A service that weighs whether the audio in a video is genuine, giving authenticity checks another angle to judge by.', where: 'Veel' },
-  { t: 'An agent, in fourteen days', p: 'An agent taken from an idea to production in two weeks.', where: 'Veel' },
-  { t: 'Auto captions', p: 'A captions feature carried all the way to production.', where: 'Veel' },
-  { t: 'AI edits', p: 'An editing feature where the model does the work. I made it up to 38% faster.', where: 'Veel' },
-  { t: 'Skin tone classification', p: 'A classifier derived entirely from mathematics rather than a trained model, for accuracy at very low latency.', where: 'Veel' },
-  { t: 'Face verification', p: 'A system that checks a creator profile really belongs to the person behind it.', where: 'Veel' },
-  { t: 'A Nepali moderation dataset', p: 'Built the Nepali-language dataset behind an in-house content-moderation model.', where: 'Veel' },
-  { t: 'Banking automation', p: 'RPA tasks for banks, and a RAG chatbot that answers questions from banking documents.', tags: ['RPA', 'RAG', 'LangChain', 'FastAPI'], where: 'Quickfox' },
-  { t: 'QuickStudio nodes', p: 'Custom nodes for QuickStudio, an n8n-style automation platform: Google Sheets and other integrations, OAuth sign-in, and automation nodes.', tags: ['OAuth', 'Google Sheets API', 'Workflow automation'], where: 'Quickfox' },
+// deliberately vague and name no stack: that is not mine to publish.
+const company: { where: string; items: [string, string][] }[] = [
+  { where: 'Veel', items: [
+    ['Audio authenticity', 'A service that judges whether the audio in a video is genuine.'],
+    ['An agent in fourteen days', 'From idea to production in two weeks.'],
+    ['Auto captions', 'Taken all the way to production.'],
+    ['AI edits', 'Moved the legacy feature over to an agent you edit with by chatting. I also made the legacy version up to 34% faster.'],
+    ['Skin tone classification', 'Done with maths alone, no trained model, so it stays accurate at very low latency.'],
+    ['Face verification', 'Checks that a creator profile belongs to the person behind it.'],
+    ['A Nepali moderation dataset', 'The data behind an in-house content moderation model.'],
+  ] },
+  { where: 'Quickfox', items: [
+    ['Banking automation', 'RPA tasks for banks, and a chatbot that answers from banking documents, with LangChain and FastAPI.'],
+    ['QuickStudio nodes', 'Custom nodes for an n8n-style automation platform: Google Sheets and other integrations, plus OAuth sign-in.'],
+  ] },
 ];
 
 const skills = [
@@ -67,14 +68,23 @@ const skills = [
 ];
 
 const timeline = [
-  { w: 'Aug 2026 – now', t: 'Jr. AI/ML Engineer', o: 'Veel', p: 'Building AI features that ship to real users.' },
+  { w: 'Aug 2026 – now', t: 'Jr. AI/ML Engineer', o: 'Veel', p: '' },
   { w: 'May – Aug 2026', t: 'AI/ML Engineering Intern', o: 'Veel', p: 'Backend services for AI products.' },
-  { w: 'Aug – Nov 2025', t: 'Software Engineer Intern', o: 'Quickfox Consulting', p: 'Custom nodes and OAuth for QuickStudio, an n8n-style automation platform. RPA tasks for banks and a banking RAG chatbot.' },
+  { w: 'Aug – Nov 2025', t: 'Software Engineer Intern', o: 'Quickfox Consulting', p: '' },
   { w: '2021 – 2025', t: 'B.E. Computer Engineering', o: 'Tribhuvan University', p: 'Final-year research on peptide binding affinity, published in JACEM.' },
 ];
 
+const ico = (d: string) => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const icons = {
+  job: ico('<rect x="2.5" y="6" width="15" height="10.5" rx="2"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.500 3h3A1.5 1.5 0 0 1 13 4.500V6M2.500 10.500h15"/>'),
+  school: ico('<path d="M10 4 2 8l8 4 8-4-8-4ZM5 9.800V14c1.500 1.300 3.200 2 5 2s3.500-.7 5-2V9.800"/>'),
+  mail: ico('<rect x="2.500" y="4.500" width="15" height="11" rx="2"/><path d="m3.500 6 6.500 5 6.500-5"/>'),
+  pin: ico('<path d="M10 17.500s5.500-4.600 5.500-9a5.500 5.500 0 0 0-11 0c0 4.400 5.500 9 5.500 9Z"/><circle cx="10" cy="8.500" r="2"/>'),
+};
+const tags = ['Models', 'Agents', 'Backend', 'Open source'];
+
 const navLinks: [string, string, string][] = [
-  ['Home', '#top', 'top'],
+  ['Home', '#top', 'intro'],
   ['Work', '#work', ['work', ...work.map((c) => `p-${c.slug}`), 'more-work'].join(' ')],
   ['Research', '#research', 'research'],
   ['Thinking', '#focus', 'focus'],
@@ -91,57 +101,79 @@ const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect 
   loader
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Person', name: 'Abiral Bhattarai',
+    '@context': 'https://schema.org', '@type': 'Person',
     jobTitle: 'AI/ML Engineer', url: `${SITE}/`,
     address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
     sameAs: [GITHUB, LINKEDIN],
   })} />
 
-  <!-- Hero: a page from the notebook -->
-  <section class="hx" id="top" data-name="Intro" aria-labelledby="h-title">
-    <div class="wrap hx-grid">
-      <div class="hx-main">
-        <h1 class="hx-title" id="h-title">
-          Hi, I'm <span class="hx-name">Abiral<span class="mark mark-circle" aria-hidden="true" set:html={circle} /></span>.
-          <span class="hx-title-2">I train the model, then build everything it takes to ship&nbsp;it.</span>
-        </h1>
-        <p class="hx-lede"><span class="serif">Fine-tuned models, agents that remember, and the services that run them in production.</span> I'm an AI/ML engineer in Kathmandu, and most of what I build outside work ends up open source.</p>
-        <div class="hx-actions">
-          <a class="pill pill-ink" href={`mailto:${EMAIL}`} data-mail aria-haspopup="menu"><Fragment set:html={mailIcon} />Email me</a>
-          <a class="hx-link" href={CV} target="_blank" rel="noopener">Read my CV<span class="mark mark-under" aria-hidden="true" set:html={underline} /></a>
-        </div>
-      </div>
-      <aside class="hx-side" aria-label="Right now">
-        <div class="hx-note hand">
-          <span class="mark mark-arrow" aria-hidden="true" set:html={arrowCurve} />
-          <p>it's <time data-ktm>—</time> in Kathmandu</p>
-          <p class="hx-note-sm">(UTC+5:45. yes, the 45.)</p>
-        </div>
-        <ul class="hx-tally">
-          <li><b>4</b> packages on PyPI</li>
-          <li><b>3</b> MCP servers</li>
-          <li><b>1</b> paper, JACEM 2025</li>
-          <li class="hx-now">Currently at <a href="https://veelapp.com" target="_blank" rel="noopener"><b>Veel</b></a>, as a Jr. AI/ML engineer</li>
+  <!-- The page top. Not on the profile column: that one is sticky, so a link to it never scrolls. -->
+  <span id="top"></span>
+  <div class="himal" aria-hidden="true"></div>
+
+  <div class="wrap home">
+    <aside class="me" id="intro" data-name="Intro" aria-labelledby="h-title">
+      <div class="hx-me"><BrandFace id="face-hero" /></div>
+      <div class="me-id">
+        <h1 class="me-name" id="h-title">Abiral Bhattarai</h1>
+        <ul class="me-facts">
+          <li><Fragment set:html={icons.job} /><span>AI/ML engineer at <a href="https://veelapp.com" target="_blank" rel="noopener">Veel</a></span></li>
+          <li><Fragment set:html={icons.school} /><span>Tribhuvan University</span></li>
+          <li><Fragment set:html={icons.mail} /><a href={`mailto:${EMAIL}`} data-mail aria-haspopup="menu">{EMAIL}</a></li>
+          <li><Fragment set:html={icons.pin} /><span>Kathmandu, Nepal</span></li>
         </ul>
-      </aside>
-    </div>
-  </section>
+      </div>
+      <ul class="me-tags">{tags.map((t) => <li>{t}</li>)}</ul>
+      <div class="me-bio">
+        <p>I train models and build agents, and then I write the backend and the interface around them too, because I like seeing the whole thing work.</p>
+        <p>Outside work I make open source tools. Four of them are on PyPI.</p>
+      </div>
+      <div class="me-actions">
+        <a class="me-btn me-btn-on" href={`mailto:${EMAIL}`} data-mail aria-haspopup="menu">Email me</a>
+        <a class="me-btn" href={CV} target="_blank" rel="noopener">Read my CV</a>
+      </div>
+    </aside>
 
-  <!-- The work -->
-  <section class="sx" id="work" data-name="Work" aria-labelledby="work-title">
-    <div class="wrap">
-      <header class="sx-head">
-        <h2 class="sx-h2" id="work-title">Things I've made.</h2>
-        <p class="sx-gloss hand">the ones you can install come first</p>
-      </header>
-
-      {work.map(({ slug, p, Fig, img, meta, cmd, q, rot, i }) => (
-        <article class:list={['px', i % 2 === 1 && 'px-flip']} id={`p-${slug}`} data-name={p.title} aria-labelledby={`p-${slug}-title`} style={`--hue:${p.hue}`}>
-          <div class="px-text" data-rise>
-            <h3 class="px-title" id={`p-${slug}-title`}><a href={p.href}>{p.title}</a><span class="px-dot">.</span></h3>
-            {q && <p class="px-q">{q}</p>}
-            <p class="px-line">{p.line}</p>
-            <p class="px-meta">{meta}</p>
+    <div class="board">
+      <section class="sx" id="work" data-name="Work" aria-labelledby="work-title">
+        <h2 class="sx-h2" id="work-title">Things I've made</h2>
+        <div class="cards">
+        {work.map(({ slug, p, text, meta, cmd }) => (
+          <Fragment>
+          <article class={`card px card-${slug}`} id={`p-${slug}`} data-name={p.title} aria-labelledby={`p-${slug}-title`} style={`--hue:${p.hue}`}>
+            {slug === 'riny' && <a class="riny" href={p.href} aria-label="riny, how it works"><Fragment set:html={rinyMark} /></a>}
+            <div class="px-head">
+              <h3 class="px-title" id={`p-${slug}-title`}><a href={p.href}>{p.title}</a></h3>
+              <span class="px-meta">{meta}</span>
+            </div>
+            <p class="px-line">{text}</p>
+            {slug === 'sectra' && (
+              <div class="duo">
+                <figure class="px-shot">
+                  <a href={p.href}><span class="mat"><img src={to('/images/sectra/clipper.webp')} width="1640" height="1196" decoding="async" alt="Sectra's clipper: a source video on the left and the clips found in it on the right, each with a score" /></span></a>
+                  <figcaption><b>Clipper.</b> Finds the moments and scores them.</figcaption>
+                </figure>
+                <figure class="px-shot">
+                  <a href={p.href}><span class="mat"><img src={to('/images/sectra/editor.webp')} width="1640" height="1196" decoding="async" alt="Sectra's editor: a vertical, captioned clip of an astronaut above its timeline" /></span></a>
+                  <figcaption><b>Editor.</b> Change anything before you export.</figcaption>
+                </figure>
+              </div>
+            )}
+            {slug === 'retenos' && (
+              <figure class="px-shot">
+                <a href={p.href}><span class="mat"><img class="on-light" src={to('/images/retenos/review.webp')} width="1200" height="632" loading="lazy" decoding="async" alt="The Retenos review screen: a flipped flashcard about where a cell's ATP comes from, with its page and source line" /><img class="on-dark" src={to('/images/retenos/review-dark.webp')} width="1200" height="632" loading="lazy" decoding="async" alt="The Retenos review screen: a flipped flashcard about where a cell's ATP comes from, with its page and source line" /></span></a>
+              </figure>
+            )}
+            {slug === 'face-matching' && (
+              <div class="pair" aria-hidden="true">
+                {faces.map((f) => (
+                  <svg viewBox={`0 0 ${FACE_GRID} ${FACE_GRID}`} shape-rendering="crispEdges">
+                    {f.map((v, i) => <rect x={i % FACE_GRID} y={Math.floor(i / FACE_GRID)} width="1" height="1" fill={gray(v)} />)}
+                  </svg>
+                ))}
+              </div>
+            )}
+            <div class="px-foot">
             {cmd && (
               <div class="px-cmd">
                 <code><span aria-hidden="true">$ </span>{cmd}</code>
@@ -149,138 +181,103 @@ const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect 
               </div>
             )}
             <p class="px-links">
-              <a class="px-go" href={p.href}>Read the case study <Fragment set:html={right} /></a>
+              <a href={p.href}>How it works</a>
               {p.repo && <a href={p.repo} target="_blank" rel="noopener">Code</a>}
               {p.docs && <a href={p.docs} target="_blank" rel="noopener">Docs</a>}
               {p.pypi && <a href={p.pypi} target="_blank" rel="noopener">PyPI</a>}
               {p.awesome && <a href={p.awesome} target="_blank" rel="noopener">Awesome MCP</a>}
               {p.listing && <a href={p.listing[1]} target="_blank" rel="noopener">{p.listing[0]}</a>}
             </p>
-          </div>
-          <figure class="px-shot" data-rise style={`--rot:${rot}deg;--r:1`}>
-            <a class="px-photo" href={p.href} tabindex="-1" aria-hidden={img ? undefined : 'true'}>
-              <span class={`px-world pc-${slug}`}>
-                {img
-                  ? <img class="px-img" src={img[0]} alt={img[1]} width="354" height="132" loading="lazy" decoding="async" />
-                  : <span class="px-fig"><span class="px-fig-in"><Fig /></span></span>}
-              </span>
-            </a>
-            <figcaption class="px-cap hand" lang={slug === 'malicious-url' ? 'ne' : undefined}>{p.note}</figcaption>
-          </figure>
-        </article>
-      ))}
-    </div>
-  </section>
+            </div>
+          </article>
+          {slug === 'usus' && (
+            <div class="card card-ktm">
+              <Flags />
+              <p class="ktm-time"><time data-ktm>—</time> <span>in Kathmandu, UTC+5:45</span></p>
+            </div>
+          )}
+          </Fragment>
+        ))}
+        <a class="card card-s card-gh" href={GITHUB} target="_blank" rel="noopener">
+          <Fragment set:html={ghIcon} />
+          <span><b>47</b> public repos, most of them small</span>
+        </a>
+        <a class="card card-s card-gh" href={LINKEDIN} target="_blank" rel="noopener">
+          <Fragment set:html={inIcon} />
+          <span>LinkedIn</span>
+        </a>
+        </div>
+      </section>
 
-  <!-- Research -->
-  <section class="sx sx-research" id="research" data-name="Research" aria-labelledby="research-title">
-    <div class="wrap">
-      <article class="px px-paper" style={`--hue:${paper.hue}`}>
-        <div class="px-text" data-rise>
-          <p class="px-no serif">Research, 2025</p>
-          <h2 class="px-paper-title" id="research-title"><a href={paper.paper} target="_blank" rel="noopener">Comparative Study of Deep Learning Models for MHC-II and Epitope Binding Affinity Prediction</a></h2>
-          <p class="px-q">Which architecture reads a peptide best?</p>
-          <p class="px-line">Final-year research at Tribhuvan University: LSTM, TCN and Transformer models on ESM-2 tokens, compared head to head on MHC-II peptide binding.</p>
-          <p class="px-cite"><span class="serif">Journal of Advanced College of Engineering and Management</span>, 2025. <a href={paper.paper} target="_blank" rel="noopener">doi:10.3126/jacem.v11i1.84250</a></p>
+      <section class="sx" id="research" data-name="Research" aria-labelledby="research-title">
+        <h2 class="sx-h2" id="research-title">Research</h2>
+        <div class="card rs">
+          <h3 class="rs-title"><a href={paper.paper} target="_blank" rel="noopener">Comparative Analysis of LSTM, Transformer, and TCN in Predicting Peptide-MHC Class II Binding Affinity</a></h3>
+          <p class="rs-cite">Journal of Advanced College of Engineering and Management, vol. 11, 2025. <a href={paper.paper} target="_blank" rel="noopener">doi:10.3126/jacem.v11i1.84250</a></p>
+          <p class="px-line">My final-year research at Tribhuvan University. I wanted to know which kind of model is best at telling whether a peptide will bind to an MHC-II molecule, so we compared an LSTM, a TCN and a Transformer on the same data. The TCN came out ahead.</p>
           <p class="px-links">
-            <a class="px-go" href={paper.paper} target="_blank" rel="noopener">Read the paper <Fragment set:html={arrow} /></a>
-            <a href={paper.href}>Case study</a>
+            <a href={paper.paper} target="_blank" rel="noopener">Read the paper</a>
+            <a href={paper.href}>How it was done</a>
             {paper.repo && <a href={paper.repo} target="_blank" rel="noopener">Code</a>}
           </p>
         </div>
-        <figure class="px-shot" data-rise style="--rot:1.1deg;--r:1">
-          <a class="px-photo" href={paper.href} tabindex="-1" aria-hidden="true">
-            <span class="px-world pc-research"><span class="px-fig"><span class="px-fig-in"><PeptideFig /></span></span></span>
-          </a>
-          <figcaption class="px-cap hand"><span class="px-cap-u">published in JACEM<span class="mark mark-under" aria-hidden="true" set:html={underline} /></span></figcaption>
-        </figure>
-      </article>
-    </div>
-  </section>
+      </section>
 
-  <!-- Smaller things -->
-  <section class="sx" id="more-work" data-name="More work" aria-labelledby="more-title">
-    <div class="wrap">
-      <header class="sx-head">
-        <h2 class="sx-h2" id="more-title">And a few smaller ones.</h2>
-        <p class="sx-gloss hand">each started with a question</p>
-      </header>
-      <ul class="mx">
-        {more.map(({ p, q }) => (
-          <li style={`--hue:${p.hue}`}>
-            <a class="mx-row" href={p.href}>
-              <span class="mx-q">{q}</span>
-              <span class="mx-a"><b>{p.title}</b> {p.line}</span>
-              <span class="mx-arrow" aria-hidden="true"><Fragment set:html={right} /></span>
-            </a>
-          </li>
-        ))}
-        <li><a class="mx-row mx-all" href={GITHUB} target="_blank" rel="noopener"><span class="mx-q">Everything else is on GitHub.</span><span class="mx-a">47 public repositories, most of them small.</span><span class="mx-arrow" aria-hidden="true"><Fragment set:html={arrow} /></span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- What I think about -->
-  <section class="sx" id="focus" data-name="Thinking" aria-labelledby="focus-title">
-    <div class="wrap fx">
-      <header class="sx-head fx-head">
-        <h2 class="sx-h2" id="focus-title">What I keep thinking about.</h2>
-        <p class="sx-gloss hand">what's on my mind</p>
-        <p class="sx-sub">Where AI belongs in a product, and how to make it cheap and reliable enough to ship.</p>
-      </header>
-      <ol class="fx-list">
-        {focus.map(([t, p], i) => <li data-rise style={`--r:${i}`}><span class="fx-n serif">{i + 1}</span><div><h3>{t}</h3><p>{p}</p></div></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="sx" id="about" data-name="About" aria-labelledby="about-title">
-    <div class="wrap ax">
-      <div class="ax-main">
-        <header class="sx-head">
-          <h2 class="sx-h2" id="about-title">The longer version.</h2>
-          <p class="sx-gloss hand">about me</p>
-        </header>
-        <p class="ax-lede"><span class="serif">I like owning the whole thing:</span> the model or agent, the backend around it, and the part a person uses. By day I'm a Jr. AI/ML engineer at Veel; the rest of the time I build tools like Sectra and put them out in the open.</p>
-        <ol class="ax-tl">
-          {timeline.map((e) => (
-            <li><span class="ax-when">{e.w}</span><div><h3>{e.t}</h3><span class="ax-org">{e.o}</span><p>{e.p}</p></div></li>
+      <section class="sx" id="more-work" data-name="More work" aria-labelledby="more-title">
+        <h2 class="sx-h2" id="more-title">Smaller things</h2>
+        <div class="cards">
+          {more.map(({ p, text }) => (
+            <article class="card px" style={`--hue:${p.hue}`}>
+              <h3 class="px-title"><a href={p.href}>{p.title}</a></h3>
+              <p class="px-line">{text}</p>
+            </article>
           ))}
-        </ol>
-        <p class="ax-certs"><b>Certifications:</b> Machine Learning Scientist in Python, Deep Learning with PyTorch, and Natural Language Processing in Python (DataCamp); Data Science Foundations (IBM).</p>
+        </div>
+      </section>
+
+      <section class="sx" id="focus" data-name="Thinking" aria-labelledby="focus-title">
+        <h2 class="sx-h2" id="focus-title">What I keep thinking about</h2>
+        <div class="card fx">
+        <p>Mostly where AI belongs in a product, and how to make it cheap and reliable enough to ship. A lot of the time the honest first question is whether it needs AI at all. I'd rather work out where a model earns its place, where plain code does the job better, and what the feature costs per user before anyone builds it.</p>
+        <p>When it does need a model, I look for compute to cut without hurting the answer. For video that has meant chunking audio dynamically, analysing only the frames that are different, and keeping a limit on what runs at once.</p>
+        <p>With agents, it's what they carry around. Hand one every tool up front and the prompt gets long and the choices get worse, so I like giving out tools as the task needs them. The same goes for context (what to keep, summarize or drop as a task grows) and for memory between sessions. Usus and Retenos each take on a piece of that.</p>
       </div>
-      <dl class="ax-skills" aria-label="Skills">
-        {skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
-    </div>
-  </section>
+      </section>
 
-  <!-- Company work -->
-  <section class="sx" id="xp" data-name="At work" aria-labelledby="xp-title">
-    <div class="wrap">
-      <header class="sx-head">
-        <h2 class="sx-h2" id="xp-title">On the job.</h2>
-        <p class="sx-gloss hand">with teams at Veel and Quickfox</p>
-      </header>
-      <ul class="xx">
-        {company.map((w) => (
-          <li>
-            <span class="xx-where serif">{w.where}</span>
-            <h3>{w.t}</h3>
-            <p>{w.p}</p>
-            {w.tags && <p class="xx-tags">{w.tags.join(' · ')}</p>}
-          </li>
+      <section class="sx" id="about" data-name="About" aria-labelledby="about-title">
+        <h2 class="sx-h2" id="about-title">Background</h2>
+        <div class="cards">
+          <div class="card"><ol class="ax-tl">
+        {timeline.map((e) => (
+          <li><span class="ax-when">{e.w}</span><div><h3>{e.t}, <span>{e.o}</span></h3>{e.p && <p>{e.p}</p>}</div></li>
         ))}
-      </ul>
-    </div>
-  </section>
+      </ol></div>
+          <div class="card card-know">
+            <h3 class="sx-h3">What I work with</h3>
+            <dl class="ax-skills">
+          {skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+            <p class="ax-certs">I also have certificates from DataCamp (Machine Learning Scientist in Python, Deep Learning with PyTorch, Natural Language Processing in Python) and IBM (Data Science Foundations).</p>
+          </div>
+        </div>
+      </section>
 
-  <Contact />
+      <section class="sx" id="xp" data-name="At work" aria-labelledby="xp-title">
+        <h2 class="sx-h2" id="xp-title">On the job</h2>
+        {company.map((c) => (
+          <div class="card xx">
+            <h3 class="sx-h3">{c.where}</h3>
+            <ul>{c.items.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <Contact />
+    </div>
+  </div>
 </Base>
 
 <script>
-  import '../scripts/timeline';
   const ktm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false });
   document.querySelectorAll<HTMLTimeElement>('[data-ktm]').forEach((t) => {
     const tick = () => { t.textContent = ktm.format(new Date()); };
@@ -288,22 +285,15 @@ const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect 
     setInterval(tick, 20000);
   });
 
-  // Each snapshot's figure renders at its full design width and is scaled to fit.
-  const fit = (inner: HTMLElement) => {
-    const box = inner.parentElement!;
-    const w = inner.offsetWidth, h = inner.offsetHeight;
-    if (!w || !h) return;
-    inner.style.setProperty('--s', Math.min(1, box.clientWidth / w, box.clientHeight / h).toFixed(4));
-  };
-  const figs = Array.from(document.querySelectorAll<HTMLElement>('.px-fig-in'));
-  const ro = new ResizeObserver(() => figs.forEach(fit));
-  figs.forEach((f) => { ro.observe(f.parentElement!); ro.observe(f); fit(f); });
-
-  // Hand marks draw themselves once, as they come into view.
-  const marks = document.querySelectorAll<HTMLElement>('.mark');
-  if ('IntersectionObserver' in window && !document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('marks-on');
-    const mo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('drawn'); mo.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
-    marks.forEach((m) => mo.observe(m));
+  // The portrait's eyes follow the pointer, a little.
+  const me = document.querySelector<SVGElement>('.hx-me .face-badge');
+  if (me && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    addEventListener('pointermove', (e) => {
+      const b = me.getBoundingClientRect();
+      const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+      me.style.setProperty('--ex', `${((dx / d) * 13 * k).toFixed(1)}px`);
+      me.style.setProperty('--ey', `${((dy / d) * 9 * k).toFixed(1)}px`);
+    }, { passive: true });
   }
 </script>

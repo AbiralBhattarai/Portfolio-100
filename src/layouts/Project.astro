@@ -7,7 +7,6 @@ import NextProject from '../components/NextProject.astro';
 import BackButton from '../components/BackButton.astro';
 import '../styles/project.css';
 import { to, arrow } from '../lib/site';
-import { arrowCurve, underline } from '../lib/marks';
 import { project } from '../lib/projects';
 
 interface Props {
@@ -37,14 +36,13 @@ const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect 
     <div class="p-wash" aria-hidden="true"></div>
     <div class="wrap">
       <div class="p-head">
-        <h1 class="display p-title" id="p-title">{p.title}<span class="p-dot">.</span></h1>
-        <p class="p-hand hand"><span class="mark mark-arrow" aria-hidden="true" set:html={arrowCurve} />{p.note}</p>
+        <h1 class="display p-title" id="p-title">{p.title}</h1>
       </div>
       <p class="p-kinds serif">{kinds.join(' · ')}</p>
       <div class="p-hero-row">
         <div class="p-lead">
           <p class="sub">{p.line}</p>
-          <p class="p-built"><span class="hand">built with</span> {p.tags.join(', ')}</p>
+          <p class="p-built">Built with {p.tags.join(', ')}</p>
         </div>
         <div class="p-meta">
           <div class="p-links">
@@ -80,7 +78,7 @@ const copyIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect 
   <slot />
 
   <NextProject slug={slug} />
-  <Contact title="Want to talk about it?" lede="Questions, ideas, or something you'd build differently. Say hi. Based in Kathmandu, Nepal." />
+  <Contact title="Want to talk about it?" lede="Questions, ideas, or something you'd have built differently: send them over." />
 </Base>
 
 <script>

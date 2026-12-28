@@ -1,0 +1,25 @@
+---
+// A real screenshot, set on a soft panel in the project's colour so it belongs to the page.
+import { to } from '../lib/site';
+interface Props {
+  src: string; w: number; h: number; alt: string; caption?: string;
+  /** The same screen in the app's own dark theme, shown when the site is dark. */
+  dark?: string;
+  /** Plots and diagrams on white: the white drops out and the panel shows through. */
+  blend?: boolean;
+  /** Let the shot run off the bottom of the panel. */
+  bleed?: boolean;
+  /** Widest the picture may be, in px. */
+  max?: number;
+  eager?: boolean;
+}
+const { src, w, h, alt, caption, dark, blend = false, bleed = false, max, eager = false } = Astro.props;
+const img = { width: w, height: h, loading: eager ? 'eager' : 'lazy', decoding: 'async', alt } as const;
+---
+<figure class:list={['shot-fig', { blend, bleed }]}>
+  <div class="mat" style={max ? `--max:${max}px` : undefined}>
+    <img class:list={[dark && 'on-light']} src={to(src)} {...img} />
+    {dark && <img class="on-dark" src={to(dark)} {...img} loading="lazy" />}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -42,7 +42,7 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
   - Audio authenticity detection for AI-generated audio (Veel).
   - Auto captions, taken to production (Veel).
   - An agent shipped to production in 14 days (Veel).
-  - AI-driven editing features (Veel).
+  - AI edits: the legacy feature migrated to a chat-based agent, and the legacy version made up to 34% faster (Veel; Abiral, Dec 2026).
   - A skin tone classifier derived entirely from mathematics rather than a trained model, for accuracy at very low latency (Veel).
   - Face verification for creator profiles (Veel).
   - A Nepali-language dataset for content moderation, used to build an in-house moderation model (Veel).
@@ -54,6 +54,7 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
   - QuickStudio (Quickfox's n8n-style automation platform): custom nodes such as Google Sheets, OAuth, and automation nodes (Quickfox Consulting).
   - RPA tasks for banks and a banking RAG chatbot with LangChain and FastAPI (Quickfox Consulting).
 - Personal GitHub projects, led by Sectra:
+  - Why Sectra exists (Abiral, Dec 2026): clipping tools charge too much, so he built his own to avoid paying; it has since become more than a clipping tool.
   - Sectra: fully local clipping and narration software that turns long videos into short captioned clips.
   - It uses a local LLM through Ollama (or a cloud API), faster-whisper transcription, and Silero VAD.
   - Face tracking: YuNet finds faces and Light-ASD scores who is speaking, frame by frame; clips cut and crop to the active speaker.
@@ -99,12 +100,14 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
 - Veel work is shown (Abiral, Nov 2026, replacing the earlier "mention Veel as little as possible" rule): seven items in the "On the job." section, newest first, above the Quickfox ones. Each is deliberately vague: a title and one line saying what the system does, nothing about how it was built. Veel also appears as role titles in the timeline.
 - The Veel rows carry no tech tags, unlike the Quickfox ones: the stack behind that work is not Abiral's to publish, and inventing tags would be a fabricated claim.
 - The Lab Instructor role is not shown on the site.
-- No Veel internals: no architecture diagrams, internal service names, data flows, code, screenshots, team details, or metrics. The one number shown is the fourteen days to ship the agent, which Abiral gave.
+- No Veel internals: no architecture diagrams, internal service names, data flows, code, screenshots, team details, or metrics. The only numbers shown are ones Abiral gave: fourteen days to ship the agent, and up to 34% faster legacy AI edits.
 - Contact details on the site: email (abiralbh.101@gmail.com) and location (Kathmandu, Nepal); no phone number.
 - The site opens the current CV PDF in the browser, phone number included (Abiral's choice).
 - Main actions: Email and View CV, with equal weight. Email opens a chooser (Gmail, Outlook.com, Yahoo Mail, the visitor's mail app, or copy the address) rather than forcing the system mail app.
 - The contact line invites conversation ("Always up for talking AI, agents, open source and product."); no "hiring" or "open to work" language anywhere.
 - All outbound links and the CV open in a new tab.
+- Home page now (Abiral, 2026-12-28; overrides the older home notes below where they differ): a sticky profile on the left and a board of cards on the right, inspired by dinq.me/elonfeng and dinq.me/keith. Keep every project; no X data or network cards, because the site has no backend. The riny logo must be visible.
+- Sectra is shown as a clipper and an editor, separately. Do not show the narrator for now (Abiral, 2026-12-28).
 - The site is a personal portfolio. The home page (Abiral, Dec 2026, replacing the product-launch shape) leads with the person: "Namaste, I'm Abiral.", Email and CV, a live Kathmandu clock; then everything shipped as installable packages (Sectra, Retenos, Usus, riny) with copyable commands; then the other projects as rows led by the question each answers; the AI × product topics; about, skills and timeline; company work small; contact.
 - Home page order (user's call, 2026-12-27): hero, then featured projects as one compact section each, themed after the project (Sectra with sectra-mcp, riny, Retenos, Usus, Kawach, the marketing agent, face matching), then the research paper in its own section, then "More things I've built" rows (Nepanglish Whisper, SemanticRag), then Thinking, About, On the job, Contact. No list of every project before the sections.
 - Links to show wherever they exist: PyPI, docs (riny only: https://abiralbhattarai.github.io/riny/), and Awesome MCP listings (only Retenos's Glama URL is confirmed).
@@ -128,7 +131,7 @@ Delegated: Astro, because the site is mostly static and each project fits a Mark
 - CV: `veel_updated_resume.pdf`.
 - Experience: Veel (Jr. AI/ML Engineer, Aug 2026 – present; AI/ML Engineering Intern, May – Aug 2026), Quickfox Consulting (Software Engineer Intern, Aug – Nov 2025), Advanced College of Engineering and Management (Lab Instructor, Dec 2025 – Mar 2026).
 - Education: B.E. Computer Engineering, Tribhuvan University, 2021 – 2025.
-- Publication: "Comparative Study of Deep Learning Models for MHC-II and Epitope Binding Affinity Prediction" (JACEM, 2025): https://doi.org/10.3126/jacem.v11i1.84250.
+- Publication: "Comparative Analysis of LSTM, Transformer, and TCN in Predicting Peptide-MHC Class II Binding Affinity" (JACEM, 2025): https://doi.org/10.3126/jacem.v11i1.84250.
 - Certifications: DataCamp (ML Scientist in Python, Deep Learning with PyTorch, NLP in Python), IBM (Data Science Foundations).
 - Links: GitHub (https://github.com/abiralbhattarai), LinkedIn (https://www.linkedin.com/in/abiral-bhattarai/).
 - Sectra source and README: `../sectra` (local), https://github.com/AbiralBhattarai/sectra.

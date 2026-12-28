@@ -1,7 +1,18 @@
 ---
 import Project from '../../layouts/Project.astro';
 import PSection from '../../components/PSection.astro';
+import Output from '../../components/Output.astro';
 import FaceFig from '../../components/graphics/FaceFig.astro';
+
+const log = `Generated 800 pairs (half positive, half negative)
+...
+Epoch 29/100 | Train Loss: 0.0752 | Val Loss: 0.1168 | AUC: 0.9841
+Epoch 30/100 | Train Loss: 0.0771 | Val Loss: 0.1121 | AUC: 0.9849
+Early stopping triggered after 30 epochs
+Training complete! Best AUC: 0.9939
+...
+Test Loss: 0.0934
+Test AUC:  0.9721`;
 
 const links: [string, string, string][] = [
   ['Overview', '#top', 'top'],
@@ -19,10 +30,10 @@ const links: [string, string, string][] = [
 
   <PSection
     id="how" name="How it works"
-    title='Same <span class="hook">person</span>, or not?'
-    sub="Face verification as a learned distance: close embeddings mean the same face."
+    title='How it decides'
+    sub="The network turns each face into an embedding. If two embeddings are close, it's the same face."
     rows={[
-      ['Pairs, not classes', 'The training data is pairs from the Olivetti faces. For every image there is one pair with the same person and one with someone else.'],
+      ['Training pairs', 'The training data is pairs from the Olivetti faces. For every image there is one pair with the same person and one with someone else.'],
       ['One network, twice', 'Both faces go through the same CNN: three blocks of convolution, batch norm, ReLU and pooling, then a dense layer down to an embedding. Shared weights mean both faces are measured the same way.'],
       ['Contrastive loss', 'Training pulls embeddings of the same person together and pushes different people at least a margin apart.'],
       ['Verify', 'At the end, two faces count as the same person when their embeddings are closer than a threshold.'],
@@ -30,11 +41,13 @@ const links: [string, string, string][] = [
   />
 
   <PSection
-    id="tuning" name="Tuning" tone="ink"
-    title='Tuned, then <span class="hook">trained</span>.'
+    id="tuning" side name="Tuning" tone="ink"
+    title='Tuning'
     rows={[
       ['Optuna search', 'Optuna searched the embedding size, filter counts, dropout, learning rate, margin and weight decay. It scored each trial by validation ROC AUC and pruned weak ones early.'],
       ['Final model', 'The best settings were trained again with a learning-rate schedule and early stopping, keeping the best checkpoint.'],
     ]}
-  />
+  >
+    <Output text={log} label="Training output from the notebook" caption="From the notebook, shortened: the final training run and the test score." />
+  </PSection>
 </Project>

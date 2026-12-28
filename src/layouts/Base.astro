@@ -19,6 +19,8 @@ interface Props {
 }
 const { title, description, path, links, home = '#top', loader = false, hue } = Astro.props;
 const url = SITE + path;
+// Pages under the portfolio get a way back to it. Academic has its own Portfolio button.
+const up = home !== '#top' && path !== '/academic/';
 
 ---
 <!doctype html>
@@ -28,12 +30,12 @@ const url = SITE + path;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Abiral Bhattarai</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="theme-color" content="#f6f7f9" />
     <meta property="og:title" content="Abiral Bhattarai" />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={`${SITE}/og.png?v=2`} />
+    <meta property="og:image" content={`${SITE}/og.png?v=4`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,7 +57,7 @@ const url = SITE + path;
         if (new URLSearchParams(location.search).has('still')) d.classList.add('still');
         if (t !== 'light' && t !== 'dark') t = 'light';
         d.setAttribute('data-theme', t);
-        var c = t === 'dark' ? '#0b0b0c' : '#f4f0e6';
+        var c = t === 'dark' ? '#0b0b0c' : '#f6f7f9';
         document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); m.removeAttribute('media'); });
       })();
     </script>
@@ -70,11 +72,12 @@ const url = SITE + path;
           <BrandFace id="face-nav" />
           <span class="brand-name">Abiral Bhattarai</span>
         </a>
+        {up && <a class="nav-up" href={to('/')} aria-label="Back to the portfolio"><span aria-hidden="true">←</span><span class="nav-up-txt">Portfolio</span></a>}
         <nav class="nav-links" aria-label="Sections">
           <span class="nav-pill" aria-hidden="true"></span>
           {links.map(([label, href, ids]) => <a href={href} data-for={ids}>{label}</a>)}
         </nav>
-        <a class="nav-ac" href={path === '/academic/' ? to('/') : to('/academic/')}><span>{path === '/academic/' ? 'Portfolio' : 'Academic'}</span><svg viewBox="0 0 120 44" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M92 6 C 70 1, 24 3, 9 15 C -2 25, 18 41, 62 41 C 104 41, 122 30, 113 18 C 106 9, 84 4, 56 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <a class="nav-ac" href={path === '/academic/' ? to('/') : to('/academic/')}><span>{path === '/academic/' ? 'Portfolio' : 'Academic'}</span></a>
         <div class="nav-ext">
           <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub"><Fragment set:html={ghIcon} /></a>
           <a href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn"><Fragment set:html={inIcon} /></a>
@@ -98,8 +101,9 @@ const url = SITE + path;
         </button>
       </div>
       <nav class="sheet-links" aria-label="Sections">
-        {links.map(([label, href], i) => <a href={href} data-menu-link><span>{String(i + 1).padStart(2, '0')}</span>{label}</a>)}
-        <a class="sheet-ac" href={path === '/academic/' ? to('/') : to('/academic/')} data-menu-link><span>✎</span>{path === '/academic/' ? 'Portfolio' : 'Academic'}</a>
+        {up && <a class="sheet-ac" href={to('/')} data-menu-link>Portfolio</a>}
+        {links.map(([label, href]) => <a href={href} data-menu-link>{label}</a>)}
+        <a class="sheet-ac" href={path === '/academic/' ? to('/') : to('/academic/')} data-menu-link>{path === '/academic/' ? 'Portfolio' : 'Academic'}</a>
       </nav>
       <div class="sheet-foot">
         <div class="sheet-ext">

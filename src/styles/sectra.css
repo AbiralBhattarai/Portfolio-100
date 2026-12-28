@@ -377,52 +377,54 @@
 .s-run .run-notes li:first-child { padding-top: 0; }
 @media (max-width: 900px) { .s-run .run-body { grid-template-columns: 1fr; } }
 
-/* Notebook: the hand note and a plain serif facts line, in place of the chip row. */
+/* Notebook: a plain serif facts line, in place of the chip row. */
 .s-hero { --pen: #c8ff2e; --pen-mark: #c8ff2e; }
 .s-hero .p-head { margin-bottom: 0.5rem; }
 .s-facts-line { margin: 1.5rem 0 0; font-size: 1.0625rem; color: var(--stage-ink-2, #a3a3ab); max-width: 60rem; }
 
 /* ---------- Sectra on paper (light theme) ----------
    The page flows like the other case pages: the chapters sit on the notebook paper,
-   and Sectra's black stage lives only inside its figures, printed and taped in.
+   and Sectra's black stage lives only inside its figures, set straight on the page.
    Lime stays lime in the dark prints; on paper it deepens to olive so text stays readable. */
 :root:not([data-theme="dark"]) .sectra,
 :root:not([data-theme="dark"]) .band-signal {
-  background: transparent; color: #1b1915;
-  --stage-ink: #1b1915; --stage-ink-2: #5d574c; --stage-line: #d8d0bd; --stage-panel: #ebe5d6;
-  --ink: #1b1915; --ink-2: #5d574c; --line: #d8d0bd; --panel: #ebe5d6; --bg: #f4f0e6;
+  background: transparent; color: #15171c;
+  --stage-ink: #15171c; --stage-ink-2: #525863; --stage-line: #d4d9e0; --stage-panel: #e9ecf0;
+  --ink: #15171c; --ink-2: #525863; --line: #d4d9e0; --panel: #e9ecf0; --bg: #f6f7f9;
   --signal: #5c7400; --hl: #c8ff2e; --on-hl: #000; --accent: #6f8c00; --accent-ink: #4f6400; --on-accent: #fff;
-  --pen: #1b1915; --pen-mark: #ffab00;
-  border-block: 0; border-top: 1px solid #d8d0bd;
+  --pen: #15171c; --pen-mark: #f2b705;
+  border-block: 0; border-top: 1px solid #d4d9e0;
 }
 :root:not([data-theme="dark"]) .s-hero { border-top: 0; }
-:root:not([data-theme="dark"]) .sectra-title span { color: #8fb800; }
 :root:not([data-theme="dark"]) .s-hero .pill-signal { background: #c8ff2e; color: #000; }
 :root:not([data-theme="dark"]) .band-signal .score-bar i { background: #9cc400; }
 
-/* The figures: dark prints with a paper-white border. */
-:root:not([data-theme="dark"]) :is(.sectra .cutter, .sectra .stage, .sectra .rf-stage) {
+/* The figures: dark panels. */
+:root:not([data-theme="dark"]) :is(.sectra .stage, .sectra .rf-stage) {
   --stage: #000; --stage-panel: #121214; --stage-line: #2a2a2e; --stage-ink: #f5f5f7; --stage-ink-2: #a3a3ab;
   --ink: #f5f5f7; --ink-2: #a3a3ab; --line: #2a2a2e; --panel: #161618; --bg: #000;
   --signal: #c8ff2e; --accent: #c8ff2e; --accent-ink: #c8ff2e; --on-accent: #000;
   color: #f5f5f7; background: #0b0b0c;
-  border: clamp(0.6rem, 1.2vw, 0.9rem) solid #fffdf7; border-radius: 2px;
-  box-shadow: 0 1px 1px rgba(60, 45, 20, 0.08), 0 18px 40px -22px rgba(60, 45, 20, 0.5);
+  border: 0; border-radius: 16px;
 }
-:root:not([data-theme="dark"]) .sectra .cutter {
-  position: relative; padding: clamp(2.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2rem); transform: rotate(-0.3deg);
-}
-:root:not([data-theme="dark"]) .sectra .cutter::before,
-:root:not([data-theme="dark"]) .sectra .cutter::after {
-  content: ""; position: absolute; top: -1.6rem; width: 7rem; height: 1.7rem; z-index: 2;
-  background: rgba(236, 222, 180, 0.8); box-shadow: 0 1px 2px rgba(60, 45, 20, 0.12);
-}
-:root:not([data-theme="dark"]) .sectra .cutter::before { left: 8%; transform: rotate(-4deg); }
-:root:not([data-theme="dark"]) .sectra .cutter::after { right: 8%; transform: rotate(3deg); }
-:root:not([data-theme="dark"]) .sectra .stage { transform: rotate(0.25deg); }
-:root:not([data-theme="dark"]) .sectra .rf-stage { transform: rotate(-0.5deg); }
 :root:not([data-theme="dark"]) .sectra .tech { color: #4f6400; }
 /* Dark theme: the chapters sit on the night page too, not on separate black slabs. */
 :root[data-theme="dark"] .sectra { background: transparent; border-top: 1px solid var(--stage-line); }
 :root[data-theme="dark"] .s-hero { border-top: 0; }
 :root[data-theme="dark"] .band-signal { background: transparent; }
+
+/* A real screenshot of the editor. */
+.edit-shot { margin-bottom: clamp(2rem, 5vh, 3.5rem); }
+.pipe-shot { position: sticky; top: 6rem; max-width: 34rem; width: 100%; margin: 0; justify-self: end; }
+@media (max-width: 900px) { .pipe-shot { position: static; justify-self: start; } }
+.edit-body .edit-shot { margin: 0; }
+
+/* The hero: real clips under the video they came from. */
+.cutter { padding: clamp(2.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2rem); border-radius: 20px; background: var(--mat); }
+.cut-clip { display: grid; gap: 0.6rem; align-content: start; font-size: 0.9375rem; text-align: center; color: var(--stage-ink); }
+.cut-clip img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--mat-shadow); }
+.cut-note { font-size: 0.9375rem; }
+@media (max-width: 640px) { .cut-clip { font-size: 0.75rem; } .cut-clip img { border-radius: 9px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.still) .cut-clip { animation: deal 0.8s var(--ease) both; animation-delay: calc(1s + var(--j) * 0.35s); }
+}
