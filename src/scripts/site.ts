@@ -46,11 +46,12 @@ btn?.addEventListener('click', () => {
   const at = (s: number, u: number) => `${((dx * s + ex * u) * k).toFixed(1)}px ${((dy * s + ey * u) * k).toFixed(1)}px`;
   const POINTS = 110, FRAMES = 36;
   const amp = Math.min(60, Math.min(W, H) * 0.08);
-  const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // A gentle curve: a steeper one leaves the screen still after the click, then rushes.
+  const easeInOut = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
   const frames = Array.from({ length: FRAMES + 1 }, (_, f) => {
     const t = f / FRAMES;
     const swell = amp * Math.sin(Math.PI * Math.min(1, t * 1.15));
-    const edge = sMin - amp * 2 + easeInOut(t) * (sMax - sMin + amp * 4);
+    const edge = sMin - amp * 0.5 + easeInOut(t) * (sMax - sMin + amp);
     const pts: string[] = [];
     for (let i = 0; i <= POINTS; i++) {
       const v = i / POINTS;
@@ -68,7 +69,7 @@ btn?.addEventListener('click', () => {
   const vt = doc.startViewTransition(() => applyTheme(next));
   vt.ready.then(() => {
     document.documentElement.animate(frames, {
-      duration: 1150, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-new(root)',
+      duration: 950, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-new(root)',
     });
   }).catch(() => {});
   // Keep the default crossfade switched off until the whole transition is over;

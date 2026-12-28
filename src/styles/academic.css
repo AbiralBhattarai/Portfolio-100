@@ -182,6 +182,11 @@
 .ac-fig .px-world::after { content: none; }
 .ac-fig .px-fig { inset: 0; }
 .ac-fig .pep-outs b { color: inherit; }
+/* Small screens: the diagram's own stacked layout at real size, not a shrunken 1000px one. */
+@media (max-width: 860px) {
+  .ac-fig .px-world { aspect-ratio: auto; overflow: visible; }
+  .ac-fig .px-fig, .ac-fig .px-fig-in { position: static; width: auto; transform: none; }
+}
 .ac-fig figcaption { margin-top: 0.75rem; font-family: var(--paper-serif); font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
 .ac-fig figcaption b { color: var(--ink); }
 
