@@ -169,10 +169,10 @@ export const projects: Project[] = [
   {
     slug: 'malicious-url',
     hue: '#ffd400',
-    note: 'कवच means armour',
+    note: 'means armour',
     anchor: 'p-malicious-url',
     title: 'Kawach',
-    line: 'Kawach (कवच, armour) is an LSTM that reads a URL, and a Chrome extension that blocks the bad ones.',
+    line: 'Kawach (armour) is an LSTM that reads a URL, and a Chrome extension that blocks the bad ones.',
     kind: 'Personal project · Open source',
     tags: ['PyTorch', 'LSTM', 'Chrome extension'],
     repo: 'https://github.com/AbiralBhattarai/Malicious-URL-detection-Using-LSTM',

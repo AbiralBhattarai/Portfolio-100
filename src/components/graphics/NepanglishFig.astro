@@ -1,11 +1,11 @@
 ---
 // A code-switched banking sentence: a playhead sweeps the speech and each word
-// lands in the transcript tagged by language, Nepali in Devanagari, English as is.
+// lands in the transcript tagged by language, with the Nepali words romanised.
 import { wave } from '../../lib/site';
 
 const words: [string, 'NE' | 'EN'][] = [
-  ['मेरो', 'NE'], ['savings', 'EN'], ['account', 'EN'], ['मा', 'NE'],
-  ['balance', 'EN'], ['कति', 'NE'], ['छ', 'NE'], ['check', 'EN'], ['गर्नुस्', 'NE'],
+  ['mero', 'NE'], ['savings', 'EN'], ['account', 'EN'], ['ma', 'NE'],
+  ['balance', 'EN'], ['kati', 'NE'], ['chha', 'NE'], ['check', 'EN'], ['garnus', 'NE'],
 ];
 // Give each word a stretch of speech in proportion to its length, with short gaps.
 const gap = 2;
@@ -28,7 +28,7 @@ const sweep: [number, number] = [0.03, 0.7];
 const wordAt = spans.map(([, b]) => sweep[0] + ((b + 1) / N) * (sweep[1] - sweep[0]));
 ---
 <div class="np" data-timeline data-period="7000" data-rest="0.86" data-out="0.9" role="img"
-  aria-label="Illustration: a playhead sweeps a speech waveform and the transcript fills in word by word: मेरो savings account मा balance कति छ check गर्नुस्, with each word tagged Nepali or English.">
+  aria-label="Illustration: a playhead sweeps a speech waveform and the transcript fills in word by word: mero savings account ma balance kati chha check garnus, with each word tagged Nepali or English.">
   <div class="np-wave" aria-hidden="true">
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
       <g class="np-base">{bars.map((b, i) => { const r = rect(b, i); return <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.rx} />; })}</g>

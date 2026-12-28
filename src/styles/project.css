@@ -159,7 +159,6 @@
   font-size: clamp(1.25rem, 3vw, 2.5rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1;
   border: 2px solid var(--ink);
 }
-.np-words [lang="ne"] b { font-family: var(--font), "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", sans-serif; letter-spacing: 0; font-weight: 650; }
 .np-words .en b { background: var(--ink); color: var(--bg); }
 .np-words small { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); }
 .np-key { margin-top: 1.75rem; font-size: 0.875rem; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
