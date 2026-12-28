@@ -177,7 +177,11 @@
 
 /* Figure 1 */
 .ac-fig { margin: 2rem 0 0; }
-.ac-fig .px-world { aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 0; }
+/* Drawn straight on the page: no plate, and the page's own colours in both themes. */
+.ac-fig .px-world { --bg: inherit; --panel: inherit; --ink: inherit; --ink-2: inherit; --line: inherit; aspect-ratio: 16 / 9; background: none; }
+.ac-fig .px-world::after { content: none; }
+.ac-fig .px-fig { inset: 0; }
+.ac-fig .pep-outs b { color: inherit; }
 .ac-fig figcaption { margin-top: 0.75rem; font-family: var(--paper-serif); font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
 .ac-fig figcaption b { color: var(--ink); }
 
