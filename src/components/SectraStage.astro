@@ -3,10 +3,10 @@
 import Shot from './Shot.astro';
 
 const steps = [
-  { t: 'Paste a link.', p: 'Drop in a YouTube URL or a local file. Sectra pulls it in and caps it at 1080p.', tech: 'yt-dlp · ffmpeg' },
-  { t: 'Find the speech.', p: 'Voice activity detection marks where people talk, so only speech gets transcribed.', tech: 'Silero VAD' },
-  { t: 'Hear every word.', p: 'Speech becomes text with a timestamp on every single word.', tech: 'faster-whisper' },
+  { t: 'Paste a link.', p: 'Sectra reads the captions the video already has. It doesn’t download the video yet, and there’s nothing to transcribe.', tech: 'yt-dlp' },
+  { t: 'No captions? It listens.', p: 'It downloads just the audio, finds where people talk and transcribes that, with a time on every word. A file you upload is transcribed the same way.', tech: 'Silero VAD · faster-whisper' },
   { t: 'Pick the moments.', p: 'An LLM reads the transcript and proposes clips. Sectra snaps them to sentences and keeps them 15 to 60 seconds.', tech: 'Ollama, or any OpenAI-compatible or Anthropic API' },
+  { t: 'Download only those.', p: 'Now it gets the video, but only the parts it picked, with 20 seconds spare on each side so you can still trim a clip longer.', tech: 'yt-dlp · ffmpeg' },
   { t: 'Follow the speaker.', p: 'Sectra finds every face, works out who is talking frame by frame, and cuts and crops the vertical frame to them. Two people talking? It switches between them.', tech: 'YuNet faces · Light-ASD speaker detection' },
   { t: 'Edit and export.', p: 'Trim, crop, and restyle captions in the browser. Export a captioned MP4 in 9:16, 1:1 or 16:9.', tech: 'React editor · ffmpeg + libass' },
   { t: 'Post everywhere.', p: 'One click on a clip, and a browser on your machine uploads it to YouTube, TikTok, Instagram, X and Facebook.', tech: 'Playwright poster' },
@@ -22,5 +22,5 @@ const steps = [
       </li>
     ))}
   </ol>
-  <div class="edit-shot pipe-shot"><Shot bleed src="/images/sectra/working.webp" w={680} h={664} alt="Sectra's source panel with a video in it, halfway through transcribing" caption="Halfway through transcribing a video." /></div>
+  <div class="edit-shot pipe-shot"><Shot bleed src="/images/sectra/working.webp" w={680} h={664} alt="Sectra's source panel with a video in it, halfway through transcribing" caption="Transcribing a video that came without captions." /></div>
 </div>

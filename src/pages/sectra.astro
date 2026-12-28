@@ -46,9 +46,10 @@ const mcp = [
   ['Posting', 'With the posting extra, the outbox and each platform’s upload state.'],
 ];
 
-const clipFlow = [
-  ['URL / upload', ''], ['Ingest', 'yt-dlp'], ['Normalize', '≤1080p'], ['Prepare', 'proxy, audio, waveform'],
-  ['VAD', 'Silero'], ['Transcribe', 'Whisper'], ['Analyze', 'LLM'], ['Clips', ''],
+const clipFlows: [string, [string, string][]][] = [
+  ['A link with captions', [['Read captions', 'yt-dlp'], ['Analyze', 'LLM'], ['Fetch the parts', 'yt-dlp, ≤1080p'], ['Clips', '']]],
+  ['A link without', [['Audio only', 'yt-dlp'], ['VAD', 'Silero'], ['Transcribe', 'Whisper'], ['Analyze', 'LLM'], ['Fetch the parts', 'yt-dlp, ≤1080p'], ['Clips', '']]],
+  ['Your own file', [['Normalize', '≤1080p'], ['Prepare', 'proxy, audio, waveform'], ['VAD', 'Silero'], ['Transcribe', 'Whisper'], ['Analyze', 'LLM'], ['Clips', '']]],
 ];
 const services = [
   ['web', 'React + TypeScript (Vite)', 'The editor, in your browser.'],
@@ -64,7 +65,7 @@ const specs = [
   ['MCP server', 'sectra-mcp on PyPI: stdio or streamable HTTP, with library, pipeline, editing and posting tools'],
   ['Ingest', 'Transcript first: a link’s own captions are read, and only the chosen stretches are downloaded'],
   ['Language model', 'Local through Ollama, or any OpenAI-compatible or Anthropic API'],
-  ['Speech', 'Silero VAD, then faster-whisper, MLX Whisper on Apple GPUs, or a cloud API'],
+  ['Speech', 'The link’s own captions. Without them: Silero VAD, then faster-whisper, MLX Whisper on Apple GPUs, or a cloud API'],
   ['Face tracking', 'YuNet faces and Light-ASD active-speaker scores, on the CPU'],
   ['Editor', 'A layered timeline with keyframes, transitions, looks, beats and templates'],
   ['Output', '1080p H.264 MP4 with burned-in captions, plus SRT'],
@@ -168,7 +169,7 @@ const navLinks: [string, string, string][] = [
       <div class="score-foot">
         <div>
           <h3>Loud lines get flagged</h3>
-          <p>Lines where the audio is among the loudest 20% of the video are marked for the LLM, because shouting, celebrating and reactions are often the best moments.</p>
+          <p>When Sectra has the audio, lines among the loudest 20% are marked for the LLM, because shouting and reactions are often the best moments. A link with its own captions skips this.</p>
         </div>
         <div>
           <h3>The best ones are ranked</h3>
@@ -229,10 +230,12 @@ const navLinks: [string, string, string][] = [
       </div>
 
       <div class="flows" data-reveal>
-        <div class="flow">
-          <span class="flow-name">A video</span>
-          <ol>{clipFlow.map(([t, s], i) => <li style={`--d:${i}`}><b>{t}{s && <small>{s}</small>}</b></li>)}</ol>
-        </div>
+        {clipFlows.map(([name, stages]) => (
+          <div class="flow">
+            <span class="flow-name">{name}</span>
+            <ol>{stages.map(([t, s], i) => <li style={`--d:${i}`}><b>{t}{s && <small>{s}</small>}</b></li>)}</ol>
+          </div>
+        ))}
         <p class="flow-out">From there: <b>editor → export (ffmpeg + libass) → MP4 + SRT → poster</b>.</p>
       </div>
 
