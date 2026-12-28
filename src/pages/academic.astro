@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
+import BrandFace from '../components/BrandFace.astro';
 import '../styles/project.css';
 import '../styles/home.css';
 import '../styles/academic.css';
@@ -188,7 +189,7 @@ const by = (a: string) => a === 'Abiral Bhattarai' ? `<b>${a}</b>` : a;
 
       <aside class="ac-side" aria-label="At a glance">
         <div class="ac-card">
-          <img class="ac-avatar" src={to('/images/abiral-avatar-180.png')} alt="" width="72" height="72" />
+          <BrandFace id="face-card" />
           <dl class="ac-meta">
             <div><dt>Affiliation</dt><dd>Jr. AI/ML Engineer, <a href="https://veelapp.com" target="_blank" rel="noopener">Veel</a></dd></div>
             <div><dt>Degree</dt><dd>B.E. Computer Engineering, Tribhuvan University, 2025</dd></div>

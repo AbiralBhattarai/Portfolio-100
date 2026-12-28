@@ -385,7 +385,7 @@
   font-family: var(--font); font-size: 0.75rem; font-weight: 700;
   background: var(--accent); color: #fff; padding: 0.1rem 0.55rem; border-radius: 999px;
 }
-.rl-q { color: #5b83ff; }
+.rl-q { color: #ffc54f; }
 .rl-ask b { color: #fff; font-weight: 400; }
 .rl-done { color: #fff; }
 .rl-done .rl-mark { color: #fff; }
@@ -645,7 +645,7 @@
 /* Hook words: underlined by hand, in the pen. */
 .h2 .hook, .js:not(.still) .h2 .hook, .js:not(.still) .h2 .hook.in { position: relative; color: inherit; background: none; }
 .h2 .hook::after {
-  content: ""; position: absolute; left: -2%; right: -3%; bottom: -0.16em; height: 0.28em; background: var(--pen);
+  content: ""; position: absolute; left: -2%; right: -3%; bottom: -0.16em; height: 0.28em; background: var(--pen-mark);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 3, 70 12, 110 7 C 140 4, 170 6, 197 10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 3, 70 12, 110 7 C 140 4, 170 6, 197 10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }

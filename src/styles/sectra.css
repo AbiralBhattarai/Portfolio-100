@@ -378,7 +378,7 @@
 @media (max-width: 900px) { .s-run .run-body { grid-template-columns: 1fr; } }
 
 /* Notebook: the hand note and a plain serif facts line, in place of the chip row. */
-.s-hero { --pen: #c8ff2e; }
+.s-hero { --pen: #c8ff2e; --pen-mark: #c8ff2e; }
 .s-hero .p-head { margin-bottom: 0.5rem; }
 .s-facts-line { margin: 1.5rem 0 0; font-size: 1.0625rem; color: var(--stage-ink-2, #a3a3ab); max-width: 60rem; }
 
@@ -392,7 +392,7 @@
   --stage-ink: #1b1915; --stage-ink-2: #5d574c; --stage-line: #d8d0bd; --stage-panel: #ebe5d6;
   --ink: #1b1915; --ink-2: #5d574c; --line: #d8d0bd; --panel: #ebe5d6; --bg: #f4f0e6;
   --signal: #5c7400; --hl: #c8ff2e; --on-hl: #000; --accent: #6f8c00; --accent-ink: #4f6400; --on-accent: #fff;
-  --pen: #2347b5;
+  --pen: #1b1915; --pen-mark: #ffab00;
   border-block: 0; border-top: 1px solid #d8d0bd;
 }
 :root:not([data-theme="dark"]) .s-hero { border-top: 0; }

@@ -10,7 +10,7 @@
 .ac-statement b { color: var(--ink); font-weight: 650; }
 .ac-areas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0; margin-top: 1.5rem; font-size: 0.975rem; }
 .ac-areas .ac-k { margin-right: 0.9rem; color: var(--ink-2); font-size: 1.05rem; }
-.ac-areas span:not(.ac-k) + span::before { content: "·"; margin: 0 0.55rem; color: var(--pen); }
+.ac-areas span:not(.ac-k) + span::before { content: "·"; margin: 0 0.55rem; color: var(--pen-mark); }
 .ac-areas span:not(.ac-k) { font-weight: 600; }
 
 .ac-grid { display: grid; grid-template-columns: minmax(0, 1fr) 18.5rem; gap: 2rem clamp(2.5rem, 5vw, 4.5rem); align-items: start; padding-top: 0.5rem; }
@@ -18,14 +18,14 @@
 .ac-sec { padding: clamp(2rem, 5vh, 2.75rem) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
 .ac-sec > p, .ac-dirs li { font-size: 1.0625rem; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
 .ac-sec b { color: var(--ink); font-weight: 650; }
-.ac-sec a:not(.pill) { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pen) 55%, transparent); text-underline-offset: 0.2em; }
-.ac-sec a:not(.pill):hover { color: var(--pen); }
+.ac-sec a:not(.pill) { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pen-mark) 55%, transparent); text-underline-offset: 0.2em; }
+.ac-sec a:not(.pill):hover { color: var(--accent-ink); }
 .ac-h { display: flex; align-items: center; gap: 0.6rem; font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 1rem; }
-.ac-h::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 2px; background: var(--pen); transform: rotate(8deg); }
+.ac-h::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 2px; background: var(--pen-mark); transform: rotate(8deg); }
 .ac-lead { margin-bottom: 1.25rem; }
 .ac-dirs { display: grid; gap: 1rem; }
 .ac-dirs li { position: relative; padding-left: 1.4rem; }
-.ac-dirs li::before { content: ""; position: absolute; left: 0.1rem; top: 0.7em; width: 0.6rem; height: 2px; background: var(--pen); border-radius: 2px; }
+.ac-dirs li::before { content: ""; position: absolute; left: 0.1rem; top: 0.7em; width: 0.6rem; height: 2px; background: var(--pen-mark); border-radius: 2px; }
 .ac-in { display: inline; font-size: 0.9375rem; }
 .ac-in .hand { color: var(--pen); font-size: 1.05rem; margin: 0 0.15rem 0 0.25rem; }
 
@@ -42,7 +42,7 @@
 .ac-pub-t { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.025em; line-height: 1.25; text-wrap: balance; }
 .ac-pub-t a { text-decoration: none !important; }
 .ac-pub-a { margin-top: 0.5rem; font-size: 0.975rem; color: var(--ink-2); }
-.ac-pub-a b { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.ac-pub-a b { text-decoration: underline; text-decoration-color: var(--pen-mark); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .ac-pub-v { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--ink-2); line-height: 1.5; }
 .ac-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
 .ac-sec .ac-btns a {
@@ -51,7 +51,7 @@
   font-size: 0.875rem; font-weight: 600; text-decoration: none; color: var(--ink);
   transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
-.ac-sec .ac-btns a:hover { border-color: var(--pen); color: var(--pen); }
+.ac-sec .ac-btns a:hover { border-color: var(--accent-ink); color: var(--accent-ink); }
 .ac-btns svg { width: 0.85em; height: 0.85em; }
 .ac-abs { margin-top: 0.85rem; }
 .ac-abs summary { cursor: pointer; width: fit-content; font-size: 0.9375rem; font-weight: 650; color: var(--ink); list-style: none; }
@@ -77,7 +77,7 @@
 .ac-sub { margin-top: 1.75rem; font-size: 1rem; font-weight: 750; }
 .ac-certs { margin-top: 0.5rem; display: grid; gap: 0.35rem; }
 .ac-certs li { font-size: 0.975rem; color: var(--ink-2); padding-left: 1rem; position: relative; }
-.ac-certs li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 2px; background: var(--pen); }
+.ac-certs li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 2px; background: var(--pen-mark); }
 .ac-methods > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
 .ac-methods > div:first-child { border-top: 1px solid var(--line); }
 .ac-methods dt { font-weight: 650; font-size: 0.9375rem; }
@@ -87,29 +87,29 @@
 .ac-bib pre { margin: 0; padding: 1.1rem 1.25rem; overflow-x: auto; background: #fffdf7; border: 1px solid var(--line); border-radius: 6px; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.6; color: var(--ink); font-variant-ligatures: none; }
 :root[data-theme="dark"] .ac-bib pre { background: #131315; }
 .ac-copy { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.75rem; min-height: 2.25rem; padding: 0 0.85rem; border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
-.ac-copy:hover, .ac-copy.done { border-color: var(--pen); color: var(--pen); }
+.ac-copy:hover, .ac-copy.done { border-color: var(--accent-ink); color: var(--accent-ink); }
 .ac-copy svg { width: 0.95rem; height: 0.95rem; }
 
 .ac-side { position: sticky; top: 5.5rem; display: grid; gap: 1.25rem; padding-top: clamp(2rem, 5vh, 2.75rem); }
 .ac-card { padding: 1.25rem; background: #fffdf7; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 1px rgba(60, 45, 20, 0.06), 0 14px 30px -22px rgba(60, 45, 20, 0.4); display: grid; gap: 1rem; }
 :root[data-theme="dark"] .ac-card { background: #131315; box-shadow: none; }
-.ac-avatar { width: 4.5rem; height: 4.5rem; border-radius: 50%; }
+.ac-card .face-badge { width: 5.5rem; height: 5.5rem; }
 .ac-meta { display: grid; gap: 0.65rem; }
 .ac-meta dt { font-size: 0.75rem; font-weight: 650; color: var(--ink-2); }
 .ac-meta dd { font-size: 0.9375rem; line-height: 1.4; }
-.ac-meta a { text-decoration: underline; text-decoration-color: var(--pen); text-underline-offset: 0.2em; }
+.ac-meta a { text-decoration: underline; text-decoration-color: var(--pen-mark); text-underline-offset: 0.2em; }
 .ac-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 0.75rem 0; border-block: 1px solid var(--line); }
 .ac-counts b { display: block; font-size: 1.75rem; line-height: 1; color: var(--pen); font-weight: 400; }
 .ac-counts span { font-size: 0.75rem; color: var(--ink-2); line-height: 1.3; }
 .ac-cta { justify-content: center; min-height: 2.6rem; font-size: 0.9375rem; }
 .ac-ext { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.875rem; }
 .ac-ext a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
-.ac-ext a:hover { color: var(--pen); text-decoration-color: currentColor; }
+.ac-ext a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 .ac-toc { display: grid; padding-left: 0.25rem; }
 .ac-toc-h { font-size: 1.2rem; margin-bottom: 0.35rem; transform: rotate(-2deg); transform-origin: left; }
 .ac-toc a { padding: 0.35rem 0 0.35rem 0.85rem; border-left: 2px solid var(--line); font-size: 0.9rem; color: var(--ink-2); transition: color 0.2s, border-color 0.2s; }
 .ac-toc a:hover { color: var(--ink); }
-.ac-toc a.on { color: var(--ink); font-weight: 650; border-left-color: var(--pen); }
+.ac-toc a.on { color: var(--ink); font-weight: 650; border-left-color: var(--pen-mark); }
 .ac-updated { margin: 2rem 0 0; font-size: 0.975rem; color: var(--ink-2); }
 
 @media (max-width: 960px) {
@@ -136,7 +136,7 @@
 .ac-name { display: block; margin-top: clamp(2rem, 5vh, 3rem); font-family: var(--paper-serif); font-weight: 500; font-size: clamp(2.75rem, 5.6vw, 4.5rem); letter-spacing: -0.02em; line-height: 1; font-variation-settings: "opsz" 72; }
 .ac-affil { margin-top: 0.9rem; font-family: var(--paper-serif); font-style: italic; font-size: 1.125rem; color: var(--ink-2); }
 .ac-affil a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
-.ac-affil a:hover { color: var(--pen); }
+.ac-affil a:hover { color: var(--accent-ink); }
 .ac-abstract { margin-top: clamp(1.75rem, 4vh, 2.5rem); padding: 1.25rem 0 1.4rem; border-block: 1px solid var(--ink); max-width: 46rem; }
 .ac-label { font-weight: 700; font-variant-caps: small-caps; letter-spacing: 0.04em; color: var(--ink); margin-right: 0.35rem; }
 .ac-abstract .ac-statement { margin: 0; font-family: var(--paper-serif); font-size: clamp(1.125rem, 1.5vw, 1.25rem); line-height: 1.6; color: var(--ink); text-align: justify; hyphens: auto; }
@@ -149,7 +149,7 @@
 .ac-h::before { content: counter(sec); width: auto; height: auto; background: none; border-radius: 0; transform: none; font-variant-caps: normal; font-weight: 500; color: var(--pen); font-variant-numeric: lining-nums; }
 .ac-sec > p, .ac-dirs li, .ac-tools p, .ac-edu p, .ac-certs li { font-family: var(--paper-serif); font-size: 1.125rem; line-height: 1.6; }
 .ac-sec > p { text-align: justify; hyphens: auto; }
-.ac-dirs li::before { content: "▪"; width: auto; height: auto; background: none; top: 0; color: var(--pen); font-size: 0.8em; }
+.ac-dirs li::before { content: "▪"; width: auto; height: auto; background: none; top: 0; color: var(--pen-mark); font-size: 0.8em; }
 .ac-tools h3, .ac-edu h3 { font-family: var(--paper-serif); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em; }
 .ac-org, .ac-when { font-family: var(--paper-serif); font-style: italic; }
 
@@ -166,9 +166,9 @@
 /* References */
 .ac-pub-n { font-family: var(--paper-serif); font-size: 1.125rem; color: var(--ink); padding-top: 0; }
 .ac-ref { font-family: var(--paper-serif); font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); }
-.ac-ref b { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.ac-ref b { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--pen-mark); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
 .ac-ref .ac-pub-t { color: var(--ink); font-weight: 600; text-decoration: none !important; }
-.ac-ref .ac-pub-t:hover { color: var(--pen); }
+.ac-ref .ac-pub-t:hover { color: var(--accent-ink); }
 .ac-ref i { color: var(--ink); }
 .ac-pub-v { font-family: var(--paper-serif); font-style: italic; font-size: 1rem; }
 .ac-abs summary { font-family: var(--paper-serif); font-variant-caps: small-caps; letter-spacing: 0.04em; font-size: 1.0625rem; }
@@ -183,7 +183,7 @@
 
 .ac-methods dt { font-family: var(--paper-serif); font-weight: 600; font-size: 1.0625rem; }
 .ac-methods dd { font-family: var(--paper-serif); font-size: 1.0625rem; }
-.ac-bib pre { border-radius: 0; border-left: 3px solid var(--pen); }
+.ac-bib pre { border-radius: 0; border-left: 3px solid var(--pen-mark); }
 .ac-copy { border-radius: 3px; }
 .ac-card { border-radius: 0; }
 .ac-meta dt, .ac-counts span { font-family: var(--paper-serif); font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-size: 0.875rem; }

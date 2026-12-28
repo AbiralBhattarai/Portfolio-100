@@ -1,4 +1,4 @@
-/* Home: a page from a notebook. Warm paper, ink type, a blue ballpoint for hand-made marks.
+/* Home: a page from a notebook. Warm paper, ink type, handwriting in ink, drawn marks in marigold.
    Each project is a taped-in snapshot of its own world: the snapshot carries the
    project's palette and cloth (generated rules first, then the layout). */
 
@@ -165,7 +165,7 @@
 .px-cmd code span { color: var(--pen); }
 .px-cmd button { position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
 .px-cmd button:hover { color: var(--ink); background: var(--panel); }
-.px-cmd button.done { color: var(--pen); }
+.px-cmd button.done { color: var(--accent-ink); }
 .px-cmd button svg { width: 1rem; height: 1rem; }
 .px-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; margin-top: 0.35rem; font-size: 0.975rem; }
 .px-links a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
@@ -209,7 +209,7 @@
 .px-paper-title { font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; }
 .px-paper-title a { color: inherit; }
 .px-paper-title a:hover { color: var(--hue-ink); }
-.px-cite { font-size: 0.9375rem; color: var(--ink-2); padding-left: 0.9rem; border-left: 2px solid var(--pen); }
+.px-cite { font-size: 0.9375rem; color: var(--ink-2); padding-left: 0.9rem; border-left: 2px solid var(--pen-mark); }
 .px-cite a { color: var(--ink); }
 
 /* ---------- Smaller things ---------- */
@@ -274,7 +274,7 @@
 @media (prefers-reduced-motion: reduce) { .px-photo { transition: none; } }
 .sx-gloss { margin-top: 0.35rem; }
 
-.hx-now a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
-.hx-now a:hover { color: var(--pen); }
+.hx-now a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--pen-mark); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.hx-now a:hover { color: var(--accent-ink); }
 
 .hx-title-2 { text-wrap: balance; max-width: 22ch; }

@@ -1,13 +1,14 @@
 ---
 name: Abiral Bhattarai — AI/ML Engineer
-description: A page from an engineer's notebook. Warm paper, ink type and a blue ballpoint, with each project taped in as a snapshot of its own world, and an academic page set like the first page of a paper.
+description: A page from an engineer's notebook. Warm paper, ink type and a gold pen, with each project taped in as a snapshot of its own world, and an academic page set like the first page of a paper.
 colors:
   paper: "#f4f0e6"
   paper-panel: "#ebe5d6"
   ink: "#1b1915"
   ink-muted: "#5d574c"
   rule: "#d8d0bd"
-  pen: "#2347b5"
+  pen: "#1b1915"
+  pen-mark: "#ffab00"
   print: "#fffdf7"
   tape: "#ecdeb4"
   marigold: "#ffb627"
@@ -19,7 +20,7 @@ colors:
   night-ink: "#f4f4f1"
   night-ink-muted: "#b3b3ba"
   night-rule: "#26262b"
-  night-pen: "#8fb0ff"
+  night-pen: "#ffc54f"
   stage: "#000000"
   sectra-olive: "#5c7400"
   on-hue: "#0b0b0c"
@@ -160,9 +161,9 @@ Colors: primary: marigold #ffb627; secondary: hue-sectra #c8ff2e; tertiary: band
 Fonts: Schibsted Grotesk (display, headline, project-name, case-title, question, body); Newsreader (aside, paper-name, paper-body, paper-head); Kalam (hand); Fragment Mono (mono)
 Spacing: gutter clamp(1.25rem, 4vw, 3.5rem), container 1320px, section clamp(4rem, 10vh, 6.5rem), project clamp(3rem, 8vh, 5rem), case-section clamp(3.25rem, 7vh, 4.75rem) (+2 more in the frontmatter)
 Radius: print 0px, tag 3px, control 6px, action 12px, round 999px
-North Star: "The Engineer's Notebook."** The site is a page from a working notebook, not a product template. The ground is warm paper with a faint lokta-fibre grain; type is set in ink; the only hand on the page is a blue ballpoint that circles, underlines, points and writes m...
+North Star: "The Engineer's Notebook."** The site is a page from a working notebook, not a product template. The ground is warm paper with a faint lokta-fibre grain; type is set in ink; the only hand on the page is a gold pen that circles, underlines, points and writes m...
 Rules:
-- The One Pen Rule. Every hand-made mark is the same blue ink.
+- The One Pen Rule. Every hand-made mark is marigold (rings, arrows, underlines, bullets). Handwritten words are ink on paper and marigold on night; never brown or dark gold.
 - The Taped-In World Rule. A project's palette lives inside its snapshot.
 - The Olive Rule. Sectra's lime is unreadable on paper: on paper it deepens to olive (#5c7400 text, #4f6400 ink); inside dark prints it stays lime.
 - The Three Voices Rule. Grotesk builds, serif speaks, hand annotates.
@@ -173,7 +174,7 @@ Elevation:
 Don't:
 - Don't bring back the dark gradient terminal, rounded card stacks, rows of mono tag chips, "01" or "No.
 - Don't use orange, rust or any Claude-like orange for the pen, and no star or asterisk marks.
-- Don't put the avatar in the navbar.
+- The avatar is the one-ink drawing with glasses on a round marigold ground, in the navbar and on the academic card alike; never the full-colour face.
 - Don't animate the name between scripts; the name stays as written.
 - Don't use more than one hand mark per block, or set headings in the hand.
 - Don't let a project's palette leak onto the paper beyond its full stop, underline and dots.
